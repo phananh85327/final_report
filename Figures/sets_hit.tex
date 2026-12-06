@@ -1,0 +1,41 @@
+% Hình 4.2: Hit@10 lấy mẫu của HAN cho cả 24 tập meta-path với seed 1. The same data as Figure 3 of
+% paper_v2_vn (figures/f3_sets.tex), drawn in black and grey with every text at body size (13 pt),
+% as HUIT asks. Data: sets_hit_*.dat, copies of f3_*.dat written by make_numbers.py from results.csv.
+% In sets_hit_labels.dat the M7 and M8 labels are left out and M3/M5 are moved, because the labels
+% crowd at 13 pt (every marker is still drawn).
+% Recreated on 30 Nov 2026 from the description of the 27 Nov version, after the working copy was
+% lost in an environment reset. The data are byte for byte the paper's.
+\begin{tikzpicture}
+  \pgfkeys{/pgf/number format/use comma}
+  \begin{axis}[
+      width=0.95\linewidth, height=9.5cm,
+      xmin=0.45, xmax=3.6, ymin=0.612, ymax=0.712,
+      xtick={1,2,3}, xticklabels={2--3 meta-path, 4 meta-path, 6 meta-path},
+      ylabel={Hit@10 lấy mẫu của HAN},
+      ytick={0.62,0.64,0.66,0.68,0.70}, scaled y ticks=false,
+      yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill,
+        /pgf/number format/precision=2},
+      tick label style={font=\normalsize}, label style={font=\normalsize},
+      ymajorgrids, grid style={black!10}, axis line style={black}, tick style={black},
+      legend style={font=\normalsize, at={(0.02,0.98)}, anchor=north west, draw=none,
+        fill=white, fill opacity=0.85, text opacity=1},
+      legend cell align=left]
+    \draw[black!25] (axis cs:1.5,0.612) -- (axis cs:1.5,0.712);
+    \draw[black!25] (axis cs:2.5,0.612) -- (axis cs:2.5,0.712);
+    \addplot[only marks, mark=*, mark size=3pt, mark options={fill=black, draw=black}]
+      table[x=x, y=hit] {Figures/sets_hit_searched.dat};
+    \addlegendentry{tìm được (LMSPS)}
+    \addplot[only marks, mark=square*, mark size=2.8pt,
+        mark options={fill=white, draw=black, line width=0.6pt}]
+      table[x=x, y=hit] {Figures/sets_hit_manual.dat};
+    \addlegendentry{thủ công}
+    \addplot[only marks, mark=triangle*, mark size=3.4pt, mark options={fill=black!40, draw=black!70}]
+      table[x=x, y=hit] {Figures/sets_hit_random.dat};
+    \addlegendentry{chọn ngẫu nhiên}
+    \addplot[only marks, mark=none, point meta=explicit symbolic,
+        visualization depends on={value \thisrow{anchor}\as\labelanchor},
+        nodes near coords, nodes near coords style={font=\normalsize, text=black,
+          anchor=\labelanchor, inner sep=2.5pt}]
+      table[x=x, y=y, meta=label] {Figures/sets_hit_labels.dat};
+  \end{axis}
+\end{tikzpicture}

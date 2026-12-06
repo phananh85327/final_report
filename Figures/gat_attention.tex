@@ -1,0 +1,46 @@
+% Hình 2.3: cơ chế chú ý của GAT, vẽ lại phỏng theo Hình 1 của Veličković và cộng sự (2018) [GAT].
+% Written by figlib.py together with the .drawio file of the same name: same boxes, positions
+% and labels. 1 draw.io px = 1 pt, y downwards. Text is \normalsize (13 pt), as in the body.
+\begin{tikzpicture}[x=1pt, y=-1pt, >=latex, line width=0.6pt,
+  every node/.style={inner sep=2pt, align=center, text=black}]
+  \node[font={\setstretch{1}\normalsize}, anchor=west] (la) at (0, 10) {(a) Tính hệ số chú ý};
+  \node[draw, minimum width=80pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (whi) at (40, 44) {$\mathbf{W}\mathbf{h}_i$};
+  \node[draw, minimum width=80pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (whj) at (130, 44) {$\mathbf{W}\mathbf{h}_j$};
+  \node[draw, rounded corners=4pt, minimum width=150pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (cat) at (85, 96) {Nối: $[\mathbf{W}\mathbf{h}_i \,\Vert\, \mathbf{W}\mathbf{h}_j]$};
+  \node[draw, rounded corners=4pt, minimum width=150pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (lrelu) at (85, 148) {$\mathbf{a}^{\top}$, LeakyReLU};
+  \node[draw, rounded corners=4pt, minimum width=150pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (smax) at (85, 200) {$\mathrm{softmax}_j$};
+  \node[draw, minimum width=60pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (alpha) at (85, 252) {$\alpha_{ij}$};
+  \node[minimum width=36pt, minimum height=22pt, font={\setstretch{1}\normalsize}] (eij) at (110, 174) {$e_{ij}$};
+  \node[font={\setstretch{1}\normalsize}, anchor=west] (lb) at (190, 10) {(b) Chú ý đa đầu tại nút 1 ($K = 3$)};
+  \node[draw, circle, inner sep=0pt, minimum size=34pt, font={\setstretch{1}\normalsize}] (h1) at (305, 140) {$\mathbf{h}_1$};
+  \node[draw, circle, inner sep=0pt, minimum size=30pt, font={\setstretch{1}\normalsize}] (h2) at (305, 45) {$\mathbf{h}_2$};
+  \node[draw, circle, inner sep=0pt, minimum size=30pt, font={\setstretch{1}\normalsize}] (h3) at (225, 75) {$\mathbf{h}_3$};
+  \node[draw, circle, inner sep=0pt, minimum size=30pt, font={\setstretch{1}\normalsize}] (h4) at (210, 145) {$\mathbf{h}_4$};
+  \node[draw, circle, inner sep=0pt, minimum size=30pt, font={\setstretch{1}\normalsize}] (h5) at (235, 215) {$\mathbf{h}_5$};
+  \node[draw, circle, inner sep=0pt, minimum size=30pt, font={\setstretch{1}\normalsize}] (h6) at (315, 235) {$\mathbf{h}_6$};
+  \node[minimum width=44pt, minimum height=22pt, font={\setstretch{1}\normalsize}] (alab) at (340, 89) {$\alpha^{k}_{12}$};
+  \node[draw, minimum width=58pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (out) at (405, 140) {$\mathbf{h}'_1$};
+  \node[minimum width=70pt, minimum height=32pt, font={\setstretch{1}\normalsize}] (agg) at (403, 108) {nối hoặc\\ trung bình};
+  \node[minimum width=248pt, minimum height=20pt, font={\setstretch{1}\normalsize}] (leg) at (314, 268) {Mỗi kiểu nét ứng với một đầu chú ý};
+  \draw[->] (whi.south) -- (whi.south |- cat.north);
+  \draw[->] (whj.south) -- (whj.south |- cat.north);
+  \draw[->] (cat.south) -- (cat.south |- lrelu.north);
+  \draw[->] (lrelu.south) -- (lrelu.south |- smax.north);
+  \draw[->] (smax.south) -- (smax.south |- alpha.north);
+  \draw[->] (h1.east) -- (h1.east -| out.west);
+  \draw (309.0, 60.0) -- (309.0, 123.0);
+  \draw[dashed] (305.0, 60.0) -- (305.0, 123.0);
+  \draw[dotted, line width=0.9pt] (301.0, 60.0) -- (301.0, 123.0);
+  \draw (239.2, 81.4) -- (294.3, 126.2);
+  \draw[dashed] (236.6, 84.5) -- (291.8, 129.3);
+  \draw[dotted, line width=0.9pt] (234.1, 87.6) -- (289.3, 132.4);
+  \draw (224.8, 140.2) -- (287.8, 136.9);
+  \draw[dashed] (225.0, 144.2) -- (288.0, 140.9);
+  \draw[dotted, line width=0.9pt] (225.2, 148.2) -- (288.2, 144.9);
+  \draw (242.3, 201.3) -- (290.5, 149.7);
+  \draw[dashed] (245.2, 204.0) -- (293.4, 152.4);
+  \draw[dotted, line width=0.9pt] (248.2, 206.8) -- (296.3, 155.2);
+  \draw (309.5, 220.5) -- (302.8, 157.3);
+  \draw[dashed] (313.4, 220.1) -- (306.8, 156.9);
+  \draw[dotted, line width=0.9pt] (317.4, 219.7) -- (310.8, 156.5);
+\end{tikzpicture}

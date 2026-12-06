@@ -1,0 +1,30 @@
+% Hình 2.1: kiến trúc HAN, vẽ lại phỏng theo Hình 2 của Wang và cộng sự (2019) [HAN].
+% Written by figlib.py together with the .drawio file of the same name: same boxes, positions
+% and labels. 1 draw.io px = 1 pt, y downwards. Text is \normalsize (13 pt), as in the body.
+\begin{tikzpicture}[x=1pt, y=-1pt, >=latex, line width=0.6pt,
+  every node/.style={inner sep=2pt, align=center, text=black}]
+  \node[minimum width=190pt, minimum height=20pt, font={\setstretch{1}\normalsize}] (t1) at (95, 10) {Meta-path $\Phi_1$};
+  \node[draw, minimum width=190pt, minimum height=44pt, font={\setstretch{1}\normalsize}] (a1) at (95, 46) {Đặc trưng $\mathbf{h}_j$ của các\\ láng giềng $j \in \mathcal{N}_i^{\Phi_1}$};
+  \node[draw, rounded corners=4pt, minimum width=190pt, minimum height=44pt, font={\setstretch{1}\normalsize}] (b1) at (95, 106) {Chiếu theo loại nút\\ $\mathbf{h}'_j = \mathbf{W}_{\phi_j} \cdot \mathbf{h}_j$};
+  \node[draw, rounded corners=4pt, minimum width=190pt, minimum height=44pt, font={\setstretch{1}\normalsize}] (c1) at (95, 166) {Chú ý cấp độ nút $\alpha_{ij}^{\Phi_1}$\\ và tổng có trọng số};
+  \node[draw, minimum width=80pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (z1) at (95, 218) {$\mathbf{Z}_{\Phi_1}$};
+  \node[minimum width=190pt, minimum height=20pt, font={\setstretch{1}\normalsize}] (t2) at (343, 10) {Meta-path $\Phi_M$};
+  \node[draw, minimum width=190pt, minimum height=44pt, font={\setstretch{1}\normalsize}] (a2) at (343, 46) {Đặc trưng $\mathbf{h}_j$ của các\\ láng giềng $j \in \mathcal{N}_i^{\Phi_M}$};
+  \node[draw, rounded corners=4pt, minimum width=190pt, minimum height=44pt, font={\setstretch{1}\normalsize}] (b2) at (343, 106) {Chiếu theo loại nút\\ $\mathbf{h}'_j = \mathbf{W}_{\phi_j} \cdot \mathbf{h}_j$};
+  \node[draw, rounded corners=4pt, minimum width=190pt, minimum height=44pt, font={\setstretch{1}\normalsize}] (c2) at (343, 166) {Chú ý cấp độ nút $\alpha_{ij}^{\Phi_M}$\\ và tổng có trọng số};
+  \node[draw, minimum width=80pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (z2) at (343, 218) {$\mathbf{Z}_{\Phi_M}$};
+  \node[minimum width=58pt, minimum height=30pt, font={\setstretch{1}\Large}] (dots) at (219, 115) {$\cdots$};
+  \node[draw, rounded corners=4pt, minimum width=358pt, minimum height=30pt, font={\setstretch{1}\normalsize}] (sem) at (219, 265) {Chú ý cấp độ ngữ nghĩa: $\beta_{\Phi_1}, \ldots, \beta_{\Phi_M}$};
+  \node[draw, minimum width=170pt, minimum height=30pt, font={\setstretch{1}\normalsize}] (final) at (130, 313) {$\mathbf{Z} = \sum_{m} \beta_{\Phi_m} \cdot \mathbf{Z}_{\Phi_m}$};
+  \node[draw, rounded corners=4pt, minimum width=160pt, minimum height=40pt, font={\setstretch{1}\normalsize}] (task) at (358, 313) {Bài toán cụ thể\\ (ví dụ: phân loại nút)};
+  \draw[->] (a1.south) -- (a1.south |- b1.north);
+  \draw[->] (b1.south) -- (b1.south |- c1.north);
+  \draw[->] (c1.south) -- (c1.south |- z1.north);
+  \draw[->] (a2.south) -- (a2.south |- b2.north);
+  \draw[->] (b2.south) -- (b2.south |- c2.north);
+  \draw[->] (c2.south) -- (c2.south |- z2.north);
+  \draw[->] (z1.south) -- (z1.south |- sem.north);
+  \draw[->] (z2.south) -- (z2.south |- sem.north);
+  \draw[->] (final.north |- sem.south) -- (final.north);
+  \draw[->] (final.east) -- (final.east -| task.west);
+\end{tikzpicture}

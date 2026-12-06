@@ -1,0 +1,76 @@
+\babel@toc {english}{}\relax 
+\babel@toc {vietnamese}{}\relax 
+\contentsline {chapter}{LỜI CẢM ƠN}{ii}{section*.3}%
+\contentsline {chapter}{TÓM TẮT ĐỀ ÁN THẠC SĨ}{iii}{section*.5}%
+\contentsline {chapter}{ABSTRACT}{iv}{section*.7}%
+\contentsline {chapter}{LỜI CAM ĐOAN}{v}{section*.9}%
+\contentsline {chapter}{DANH MỤC CÁC CHỮ VIẾT TẮT}{ix}{section*.11}%
+\contentsline {chapter}{DANH MỤC BẢNG VÀ HÌNH ẢNH}{x}{section*.14}%
+\contentsline {chapter}{LỜI MỞ ĐẦU}{xii}{section*.16}%
+\contentsline {chapter}{CHƯƠNG 1: TỔNG QUAN}{1}{section*.18}%
+\contentsline {section}{1.1. Lý do chọn đề tài}{1}{section*.19}%
+\contentsline {section}{1.2. Tình hình nghiên cứu}{3}{section*.20}%
+\contentsline {subsection}{1.2.1. Hệ thống đề xuất dựa trên HIN}{3}{section*.21}%
+\contentsline {subsection}{1.2.2. Sự phát triển của mô hình HAN}{3}{section*.22}%
+\contentsline {subsection}{1.2.3. Bài toán khám phá và lựa chọn meta-path tự động}{4}{section*.23}%
+\contentsline {subsection}{1.2.4. Đánh giá chung và khoảng trống nghiên cứu}{5}{section*.24}%
+\contentsline {section}{1.3. Tính mới của đề án}{5}{section*.25}%
+\contentsline {section}{1.4. Mục tiêu và phạm vi nghiên cứu}{7}{section*.26}%
+\contentsline {section}{1.5. Phương pháp nghiên cứu}{8}{section*.27}%
+\contentsline {chapter}{CHƯƠNG 2: CƠ SỞ LÝ THUYẾT}{10}{section*.29}%
+\contentsline {section}{2.1. Tổng quan về hệ thống gợi ý}{10}{section*.30}%
+\contentsline {section}{2.2. Định nghĩa HIN và khái niệm meta-path}{12}{section*.31}%
+\contentsline {section}{2.3. Mô hình HAN}{14}{section*.32}%
+\contentsline {subsection}{2.3.1. Kiến trúc tổng quan}{14}{section*.33}%
+\contentsline {subsection}{2.3.2. Chú ý cấp độ nút}{15}{section*.35}%
+\contentsline {subsection}{2.3.3. Chú ý cấp độ ngữ nghĩa}{16}{section*.36}%
+\contentsline {subsection}{2.3.4. Huấn luyện và đặc điểm của mô hình}{17}{section*.37}%
+\contentsline {section}{2.4. Mô hình Metapath2Vec}{18}{section*.38}%
+\contentsline {subsection}{2.4.1. Bài toán học biểu diễn trên HIN}{18}{section*.39}%
+\contentsline {subsection}{2.4.2. Bước đi ngẫu nhiên theo meta-path}{18}{section*.40}%
+\contentsline {subsection}{2.4.3. Mô hình skip-gram dị thể}{20}{section*.42}%
+\contentsline {subsection}{2.4.4. Hạn chế và cách sử dụng trong đề án}{20}{section*.43}%
+\contentsline {section}{2.5. Mô hình GAT}{21}{section*.44}%
+\contentsline {subsection}{2.5.1. Tầng chú ý đồ thị}{21}{section*.45}%
+\contentsline {subsection}{2.5.2. Chú ý đa đầu}{22}{section*.47}%
+\contentsline {subsection}{2.5.3. Đặc điểm và cách sử dụng trong đề án}{23}{section*.48}%
+\contentsline {chapter}{CHƯƠNG 3: KIẾN TRÚC GIẢI PHÁP VÀ MÔ HÌNH ĐỀ XUẤT}{24}{section*.50}%
+\contentsline {section}{3.1. Kiến trúc tổng quan của hệ thống gợi ý sản phẩm}{24}{section*.51}%
+\contentsline {section}{3.2. Đề xuất phương pháp áp dụng tìm kiếm meta-path tự động}{26}{section*.53}%
+\contentsline {subsection}{3.2.1. Phương pháp tìm kiếm LMSPS}{26}{section*.54}%
+\contentsline {subsection}{3.2.2. Điều chỉnh LMSPS cho bài toán dự đoán liên kết}{28}{section*.55}%
+\contentsline {subsection}{3.2.3. Kết hợp kết quả của nhiều lần chạy}{31}{section*.57}%
+\contentsline {section}{3.3. Cách tích hợp meta-path tự động vào mô hình}{34}{section*.59}%
+\contentsline {subsection}{3.3.1. Chuyển giao các tập meta-path}{36}{section*.61}%
+\contentsline {subsection}{3.3.2. Tích hợp meta-path vào HAN}{36}{section*.62}%
+\contentsline {subsection}{3.3.3. Tích hợp meta-path vào Metapath2Vec}{37}{section*.63}%
+\contentsline {subsection}{3.3.4. Các mô hình cơ sở}{38}{section*.64}%
+\contentsline {chapter}{CHƯƠNG 4: THỰC NGHIỆM VÀ KẾT QUẢ}{39}{section*.66}%
+\contentsline {section}{4.1. Dữ liệu sử dụng}{39}{section*.67}%
+\contentsline {section}{4.2. Tiền xử lý dữ liệu}{41}{section*.70}%
+\contentsline {subsection}{4.2.1. Làm sạch dữ liệu}{41}{section*.71}%
+\contentsline {subsection}{4.2.2. Xây dựng đặc trưng}{44}{section*.73}%
+\contentsline {subsection}{4.2.3. Dựng đồ thị và chia dữ liệu}{44}{section*.74}%
+\contentsline {section}{4.3. Cài đặt mô hình}{45}{section*.76}%
+\contentsline {subsection}{4.3.1. Các tập meta-path}{46}{section*.77}%
+\contentsline {subsection}{4.3.2. Thiết lập huấn luyện}{47}{section*.80}%
+\contentsline {subsection}{4.3.3. Seed và kiểm định thống kê}{49}{section*.82}%
+\contentsline {subsection}{4.3.4. Môi trường thực nghiệm}{49}{section*.83}%
+\contentsline {section}{4.4. Đánh giá kết quả thực nghiệm}{51}{section*.84}%
+\contentsline {subsection}{4.4.1. Độ đo đánh giá}{51}{section*.85}%
+\contentsline {subsection}{4.4.2. Tập tìm được so với tập thủ công}{52}{section*.86}%
+\contentsline {subsection}{4.4.3. Đối chứng ngẫu nhiên}{54}{section*.88}%
+\contentsline {subsection}{4.4.4. Chi phí so với hiệu quả}{55}{section*.90}%
+\contentsline {subsection}{4.4.5. Cách HAN sử dụng các meta-path}{56}{section*.92}%
+\contentsline {subsection}{4.4.6. Các mô hình khác}{59}{section*.94}%
+\contentsline {subsection}{4.4.7. Độ nhạy}{59}{section*.95}%
+\contentsline {section}{4.5. Cài đặt giao diện ứng dụng}{60}{section*.96}%
+\contentsline {subsection}{4.5.1. Dịch vụ gợi ý}{60}{section*.97}%
+\contentsline {subsection}{4.5.2. Giao diện web}{62}{section*.99}%
+\contentsline {subsection}{4.5.3. Hạn chế của ứng dụng}{66}{section*.104}%
+\contentsline {chapter}{CHƯƠNG 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}{68}{section*.106}%
+\contentsline {section}{5.1. Kết luận}{68}{section*.107}%
+\contentsline {section}{5.2. Hạn chế}{70}{section*.108}%
+\contentsline {section}{5.3. Hướng phát triển}{71}{section*.109}%
+\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{73}{section*.110}%
+\contentsline {chapter}{LÝ LỊCH TRÍCH NGANG}{76}{section*.113}%

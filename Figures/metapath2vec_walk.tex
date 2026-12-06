@@ -1,0 +1,37 @@
+% Hình 2.2: bước đi ngẫu nhiên theo meta-path và ngữ cảnh skip-gram, vẽ lại phỏng theo Hình 2(a) của Dong và cộng sự (2017) [metapath2vec].
+% Written by figlib.py together with the .drawio file of the same name: same boxes, positions
+% and labels. 1 draw.io px = 1 pt, y downwards. Text is \normalsize (13 pt), as in the body.
+\begin{tikzpicture}[x=1pt, y=-1pt, >=latex, line width=0.6pt,
+  every node/.style={inner sep=2pt, align=center, text=black}]
+  \node[font={\setstretch{1}\normalsize}, anchor=west] (la) at (0, 10) {(a) Bước đi ngẫu nhiên theo meta-path PUP (mũi tên đậm) trên HIN};
+  \node[draw, minimum width=30pt, minimum height=30pt, font={\setstretch{1}\normalsize}] (U1) at (95, 55) {U$_1$};
+  \node[draw, minimum width=30pt, minimum height=30pt, font={\setstretch{1}\normalsize}] (U2) at (205, 55) {U$_2$};
+  \node[draw, minimum width=30pt, minimum height=30pt, font={\setstretch{1}\normalsize}] (U3) at (315, 55) {U$_3$};
+  \node[draw, circle, inner sep=0pt, minimum size=32pt, font={\setstretch{1}\normalsize}] (P1) at (40, 128) {P$_1$};
+  \node[draw, circle, inner sep=0pt, minimum size=32pt, font={\setstretch{1}\normalsize}] (P2) at (150, 128) {P$_2$};
+  \node[draw, circle, inner sep=0pt, minimum size=32pt, font={\setstretch{1}\normalsize}] (P3) at (260, 128) {P$_3$};
+  \node[draw, circle, inner sep=0pt, minimum size=32pt, font={\setstretch{1}\normalsize}] (P4) at (370, 128) {P$_4$};
+  \node[draw, rounded corners=4pt, minimum width=44pt, minimum height=26pt, font={\setstretch{1}\normalsize}] (C1) at (95, 198) {C$_1$};
+  \node[draw, rounded corners=4pt, minimum width=44pt, minimum height=26pt, font={\setstretch{1}\normalsize}] (C2) at (315, 198) {C$_2$};
+  \node[font={\setstretch{1}\normalsize}, anchor=west] (lb) at (0, 238) {(b) Chuỗi nút sinh ra và ngữ cảnh của P$_3$ trong cửa sổ kích thước 2};
+  \node[draw, dashed, rounded corners=5pt, minimum width=280pt, minimum height=40pt, font={\setstretch{1}\normalsize}] (win) at (275, 272) {};
+  \node[draw, minimum width=44pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (s0) at (51, 272) {P$_1$};
+  \node[draw, minimum width=44pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (s1) at (107, 272) {U$_1$};
+  \node[draw, minimum width=44pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (s2) at (163, 272) {P$_2$};
+  \node[draw, minimum width=44pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (s3) at (219, 272) {U$_2$};
+  \node[draw, line width=1.6pt, minimum width=44pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (s4) at (275, 272) {P$_3$};
+  \node[draw, minimum width=44pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (s5) at (331, 272) {U$_3$};
+  \node[draw, minimum width=44pt, minimum height=28pt, font={\setstretch{1}\normalsize}] (s6) at (387, 272) {P$_4$};
+  \node[minimum width=280pt, minimum height=20pt, font={\setstretch{1}\normalsize}] (ctx) at (275, 306) {Ngữ cảnh của P$_3$: P$_2$, U$_2$, U$_3$, P$_4$};
+  \draw (P1) -- (C1);
+  \draw (P2) -- (C1);
+  \draw (P3) -- (C2);
+  \draw (P4) -- (C2);
+  \draw (P2) -- (P3);
+  \draw[->, line width=1.6pt] (P1) -- (U1);
+  \draw[->, line width=1.6pt] (U1) -- (P2);
+  \draw[->, line width=1.6pt] (P2) -- (U2);
+  \draw[->, line width=1.6pt] (U2) -- (P3);
+  \draw[->, line width=1.6pt] (P3) -- (U3);
+  \draw[->, line width=1.6pt] (U3) -- (P4);
+\end{tikzpicture}
