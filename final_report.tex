@@ -155,6 +155,11 @@
 \setval{review-year-bulk-last}{2004}
 \setval{review-bulk-pct}{86,4}
 
+% Report-only numbers for the control run in Mục 4.4.6 (12 Dec 2026, after the main results):
+% numbers_check.tex, written by tools/make_check_vals.py from evidence/check_pcp/ (the two run logs and
+% the follow-up output), numbers.tex, the HAN repo and one LMSPS search record. Never type them by hand.
+\input{numbers_check}
+
 % English number format, for the English abstract only: \valen{key} prints the same value as
 % \val{key} with the Vietnamese separators swapped (48.883 -> 48,883 and 3,0 -> 3.0).
 \ExplSyntaxOn
@@ -521,6 +526,7 @@ Bảng \ref{tab:random}: Các tập chọn ngẫu nhiên. & \pageref{tab:random}
 Bảng \ref{tab:settings}: Thiết lập của phần tìm kiếm và của các mô hình. & \pageref{tab:settings} \\
 Bảng \ref{tab:main}: Tập tìm được so với tập thủ công. & \pageref{tab:main} \\
 Bảng \ref{tab:cost}: Chi phí và kết quả của từng cách chọn meta-path cho HAN. & \pageref{tab:cost} \\
+Bảng \ref{tab:check_pcp}: Lần chạy đối chứng khi thay PPCCPP bằng PCP trong tập \texttt{a1}. & \pageref{tab:check_pcp} \\
 Bảng \ref{tab:api}: Các yêu cầu mà dịch vụ gợi ý trả lời. & \pageref{tab:api} \\
 \end{tabular}
 
@@ -1630,10 +1636,41 @@ Sự thiếu vắng này phân biệt các tập tìm được với mọi tập
 
 \textbf{Nơi tập trung sự thua kém.} Một bước đơn lẻ trên cây danh mục (PCCP) nối \val{bg-pccp-reach-products-pct}\% số sản phẩm với một sản phẩm khác. Các sản phẩm này phần lớn là DVD và video và chiếm \val{bg-pccp-reach-test-pct}\% số cạnh thử nghiệm. Trên các sản phẩm mà PCCP không đến được, các tập tìm được kém các tập có meta-path danh mục dày đặc \val{bg-4-gapabs-no} Hit@10 với 4 meta-path và \val{bg-6-gapabs-no} với 6 meta-path ở seed 1. Trên các sản phẩm mà nó đến được, các tập tìm được chỉ kém \val{bg-4-gapabs-reach} và \val{bg-6-gapabs-reach}. Sự thua kém vì vậy chủ yếu nằm ở sách và nhạc, những sản phẩm mà các meta-path danh mục của các tập tìm được là rỗng.
 
-\textbf{Vì sao các tập tìm được thua.} Phép kiểm tra trên chỉ ra các meta-path danh mục gần rỗng. Trong tìm kiếm, một sản phẩm mà meta-path như vậy không đến được nhận một đặc trưng toàn số 0 cho meta-path đó. Số 0 ấy vẫn mang thông tin. Các sản phẩm mà một bước trên cây danh mục đến được chủ yếu là DVD và video. Chúng chiếm \val{pccp-reach-train-pct}\% số cạnh huấn luyện nhưng chỉ \val{bg-pccp-reach-products-pct}\% số sản phẩm nên cũng chỉ chiếm chừng ấy phần các mẫu âm ngẫu nhiên. Các meta-path rỗng vì vậy làm lộ nhóm sản phẩm và một phần độ phổ biến của sản phẩm. Trong HAN tín hiệu này phần lớn biến mất vì mỗi sản phẩm giữ đặc trưng riêng của nó qua một cạnh tự nối trong mọi đồ thị. Một kênh rỗng khi đó chỉ lặp lại các đặc trưng ấy và HAN loại bỏ phần lớn các kênh như vậy. Các tập tìm được vì thế thiếu một meta-path danh mục đến được sách và nhạc, đúng là nơi chúng thua nhiều nhất. Tìm kiếm cũng có thể tận dụng một meta-path dày đặc kém hơn HAN vì nó lấy trung bình đặc trưng của meta-path trên mọi điểm cuối, trong khi HAN chỉ chú ý trên \val{han-set-topk} láng giềng được chọn. Tuy nhiên, phép kiểm tra theo nhóm sản phẩm chỉ xác định được nơi xảy ra sự thua kém chứ chưa cho thấy việc thêm một meta-path danh mục dày đặc sẽ loại bỏ được nó.
+\textbf{Vì sao các tập tìm được thua.} Phép kiểm tra trên chỉ ra các meta-path danh mục gần rỗng. Trong tìm kiếm, một sản phẩm mà meta-path như vậy không đến được nhận một đặc trưng toàn số 0 cho meta-path đó. Số 0 ấy vẫn mang thông tin. Các sản phẩm mà một bước trên cây danh mục đến được chủ yếu là DVD và video. Chúng chiếm \val{pccp-reach-train-pct}\% số cạnh huấn luyện nhưng chỉ \val{bg-pccp-reach-products-pct}\% số sản phẩm nên cũng chỉ chiếm chừng ấy phần các mẫu âm ngẫu nhiên. Các meta-path rỗng vì vậy làm lộ nhóm sản phẩm và một phần độ phổ biến của sản phẩm. Trong HAN tín hiệu này phần lớn biến mất vì mỗi sản phẩm giữ đặc trưng riêng của nó qua một cạnh tự nối trong mọi đồ thị. Một kênh rỗng khi đó chỉ lặp lại các đặc trưng ấy và HAN loại bỏ phần lớn các kênh như vậy. Các tập tìm được vì thế thiếu một meta-path danh mục đến được sách và nhạc, đúng là nơi chúng thua nhiều nhất. Tìm kiếm cũng có thể tận dụng một meta-path dày đặc kém hơn HAN vì nó lấy trung bình đặc trưng của meta-path trên mọi điểm cuối, trong khi HAN chỉ chú ý trên \val{han-set-topk} láng giềng được chọn. Tuy nhiên, phép kiểm tra theo nhóm sản phẩm chỉ xác định được nơi xảy ra sự thua kém chứ chưa cho thấy việc thêm một meta-path danh mục dày đặc sẽ loại bỏ được nó. Mục 4.4.6 sẽ kiểm tra điều này bằng một lần chạy đối chứng.
 
-\subsection*{4.4.6. Các mô hình khác}
-\addcontentsline{toc}{subsection}{4.4.6. Các mô hình khác}
+\subsection*{4.4.6. Kiểm tra bổ sung: thêm một meta-path danh mục dày đặc}
+\addcontentsline{toc}{subsection}{4.4.6. Kiểm tra bổ sung: thêm một meta-path danh mục dày đặc}
+
+Để kiểm tra lời giải thích ở Mục 4.4.5, đề án chạy thêm một lần đối chứng sau khi đã có các kết quả trên. Trong tập \texttt{a1} của mỗi kích thước, PPCCPP được thay bằng PCP. PPCCPP là meta-path danh mục gần rỗng mà HAN loại bỏ ở mọi tập có nó, còn PCP là meta-path danh mục dày đặc mà M5 và M6 đều dùng. Dữ liệu, đồ thị meta-path và cấu hình huấn luyện ở Mục 4.3.2 được giữ nguyên với seed 1. Nếu lời giải thích đúng thì việc thay một meta-path này sẽ đưa các tập tìm được lên gần các tập thủ công.
+
+Bảng \ref{tab:check_pcp} cho thấy kết quả. Với 4 meta-path, Hit@10 của \texttt{a1} tăng \val{chk-f4-gain} từ \val{chk-a1-4-hit} lên \val{chk-f4-hit} và chỉ còn kém M5 \val{chk-f4-below-m5}. Mức này nằm trong khoảng của các tập ngẫu nhiên cùng kích thước. Với 6 meta-path, Hit@10 tăng \val{chk-f6-gain} từ \val{chk-a1-6-hit} lên \val{chk-f6-hit} nhưng vẫn kém M6 \val{chk-f6-below-m6}. Tập này chỉ còn 4 meta-path có tác dụng vì HAN vẫn loại \val{chk-f6-dropped} meta-path danh mục gần rỗng còn lại. Trong hai tập đã thay, HAN gán cho PCP trọng số gấp \val{chk-f4-pcp-w} và \val{chk-f6-pcp-w} lần mức chia đều. BPR xác thực cũng giảm từ \val{han-f4a1-val-s1} xuống \val{chk-f4-val} với 4 meta-path và từ \val{han-f6a1-val-s1} xuống \val{chk-f6-val} với 6 meta-path nên quy tắc chọn theo xác thực cũng ưu tiên các tập đã thay.
+
+\begin{table}[!htbp]
+\centering
+\caption{Lần chạy đối chứng khi thay PPCCPP bằng PCP trong tập \texttt{a1}: Hit@10 của HAN với seed 1. Cột ngẫu nhiên là khoảng của năm tập ngẫu nhiên cùng kích thước.}
+\label{tab:check_pcp}
+{\setstretch{1}\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.4cm}|>{\centering\arraybackslash}p{3.0cm}|}
+    \hline
+    \textbf{Kích thước và độ đo} & \textbf{\texttt{a1}} & \textbf{\texttt{a1} thay PPCCPP bằng PCP} & \textbf{Thủ công} & \textbf{Ngẫu nhiên} \\
+    \hline
+    4 meta-path, lấy mẫu & \val{chk-a1-4-hit} & \val{chk-f4-hit} & \val{chk-m5-hit} (M5) & \val{chk-r4-min}--\val{chk-r4-max} \\
+    4 meta-path, toàn bộ & \val{han-f4a1-fhit-s1} & \val{chk-f4-fhit} & \val{han-m5-fhit-s1} (M5) & \val{han-r4-fhit-min}--\val{han-r4-fhit-max} \\
+    \hline
+    6 meta-path, lấy mẫu & \val{chk-a1-6-hit} & \val{chk-f6-hit} & \val{chk-m6-hit} (M6) & \val{chk-r6-min}--\val{chk-r6-max} \\
+    6 meta-path, toàn bộ & \val{han-f6a1-fhit-s1} & \val{chk-f6-fhit} & \val{han-m6-fhit-s1} (M6) & \val{han-r6-fhit-min}--\val{han-r6-fhit-max} \\
+    \hline
+\end{tabularx}}
+\end{table}
+
+Phần tăng nằm đúng ở nơi Mục 4.4.5 đã chỉ ra. Phần lớn sản phẩm mà PCCP không đến được là sách và nhạc. Trên các sản phẩm này, khoảng cách với M5 giảm từ \val{chk-a1-4-gap-no} xuống \val{chk-f4-gap-no} và khoảng cách với M6 giảm từ \val{chk-a1-6-gap-no} xuống \val{chk-f6-gap-no}. Phần tăng cũng không đến từ việc gợi ý các sản phẩm phổ biến hơn. Với 4 meta-path, trong 10 sản phẩm đứng đầu khi xếp hạng toàn bộ có \val{chk-f4-top1}\% thuộc 1\% sản phẩm được nhận xét nhiều nhất so với \val{chk-a1-4-top1}\% của \texttt{a1} và \val{chk-m5-top1}\% của M5. Khi xếp hạng toàn bộ, tập đã thay với 4 meta-path còn vượt M5.
+
+Phép kiểm tra này cũng giải thích vì sao các tập chọn ngẫu nhiên đạt kết quả tốt (Mục 4.4.3). Có \val{chk-dense-n} trong \val{search-cands} ứng viên là meta-path danh mục đến được gần như mọi sản phẩm. Vì vậy \val{chk-dense-p4}\% số cách chọn 4 meta-path và \val{chk-dense-p6}\% số cách chọn 6 meta-path từ các ứng viên có ít nhất một meta-path như vậy. Cả \val{chk-rand-with} tập ngẫu nhiên của đề án đều có, còn không tập tìm được nào có.
+
+Phép kiểm tra này chỉ dùng một seed và được thực hiện sau khi có kết quả nên nó không thay đổi kết quả chính. Đề án cũng không thay các tập tìm được bằng các tập đã sửa vì sửa kết quả của tìm kiếm sau khi biết nó thua thì phép so sánh không còn kiểm tra LMSPS. Một phiên bản tìm kiếm được sửa theo phát hiện này cần một phép thử mới và độc lập (Mục 5.3).
+
+\subsection*{4.4.7. Các mô hình khác}
+\addcontentsline{toc}{subsection}{4.4.7. Các mô hình khác}
 
 GAT vượt cả hai mô hình dùng meta-path trên mọi độ đo và ở mọi nhóm người dùng. Nó đạt Hit@10 bằng \val{gat-hit-mean}, so với \val{han-r6d2-hit-s1} của tập chọn theo xác thực của HAN và \val{mtv-m5-hit-mean} của tập chọn theo xác thực của Metapath2Vec (M5). Khi xếp hạng toàn bộ, GAT đạt \val{gat-fhit-mean} so với \val{han-r6d2-fhit-s1} của HAN. Mức dẫn trước của GAT so với HAN lớn nhất với những người dùng có ít cạnh huấn luyện: \val{gat-lead-d1} với 1--5 cạnh, \val{gat-lead-d2} với 6--20 cạnh và \val{gat-lead-d3} từ 21 cạnh trở lên.
 
@@ -1641,12 +1678,12 @@ Khác với hai mô hình kia, GAT dựng mỗi người dùng từ các sản p
 
 Theo Hit@10 lấy mẫu, HAN vượt Metapath2Vec trên cả \val{han-wins-sampled} tập. Tuy vậy, khi xếp hạng toàn bộ thì Metapath2Vec thắng ở \val{mtv-wins-full} tập nên thứ tự của hai mô hình phụ thuộc vào độ đo. Mọi mô hình đều vượt mức sàn của mô hình gợi ý theo độ phổ biến, tức \val{pop-hit} khi lấy mẫu và \val{pop-fhit} khi xếp hạng toàn bộ. Ngoại lệ duy nhất là Metapath2Vec trên tập M4 với Hit@10 chỉ \val{mtv-m4-hit-s1}. Tập này không có meta-path nào qua người dùng nên vectơ của người dùng không được huấn luyện (Mục 3.3.3).
 
-\subsection*{4.4.7. Độ nhạy}
-\addcontentsline{toc}{subsection}{4.4.7. Độ nhạy}
+\subsection*{4.4.8. Độ nhạy}
+\addcontentsline{toc}{subsection}{4.4.8. Độ nhạy}
 
 Kết quả của HAN phụ thuộc vào giai đoạn khởi động của trọng số meta-path. Với giai đoạn khởi động \val{wu5-warmup} epoch thay vì \val{han-set-beta-warmup} epoch (seed 1 trên cả 24 tập), Hit@10 của HAN thay đổi trung bình \val{wu5-diff-mean} với mức thay đổi từ \val{wu5-diff-min} đến \val{wu5-diff-max}. HAN cũng loại nhiều meta-path hơn (\val{wu5-dropped} trọng số dưới \val{weight-drop} so với \val{han-dropped}) và sắp thứ tự các tập khác đi với hệ số Spearman \val{wu5-rho} so với các lần chạy chính. Khi đó các tập tìm được đứng \val{wu5-4-pos} trong tám tập ở cả hai kích thước thay vì đứng cuối. Với 6 meta-path, phép so sánh ở seed 1 đảo ngược: \texttt{a1} đạt \val{wu5-f6a1-hit} so với \val{wu5-m6-hit} của M6, vốn chỉ giữ \val{wu5-m6-kept} trong 6 meta-path của nó. Phép kiểm tra này dùng một seed và không được lên kế hoạch từ trước nên nó không thay đổi kết quả chính. Tuy nhiên, nó cho thấy phép so sánh phụ thuộc vào cách HAN học trọng số meta-path. Các kết luận của đề án sử dụng kết quả với giai đoạn khởi động \val{han-set-beta-warmup} epoch.
 
-\textbf{Tóm tắt.} Trên dữ liệu và lược đồ của đề án, tìm kiếm cho ra các tập meta-path gần với các tập thủ công nhưng chưa vượt chúng theo độ đo đã cố định từ trước, trong khi tốn khoảng \val{search-total-h} giờ GPU. Các tập chọn ngẫu nhiên cho thấy việc chọn meta-path chỉ ảnh hưởng ít đến HAN và việc chọn theo điểm xác thực là một cách rẻ và hiệu quả. Câu trả lời cho câu hỏi của đề án vì vậy phụ thuộc rất nhiều vào bối cảnh và sẽ được bàn rõ hơn ở Chương 5.
+\textbf{Tóm tắt.} Trên dữ liệu và lược đồ của đề án, tìm kiếm cho ra các tập meta-path gần với các tập thủ công nhưng chưa vượt chúng theo độ đo đã cố định từ trước, trong khi tốn khoảng \val{search-total-h} giờ GPU. Các tập chọn ngẫu nhiên cho thấy việc chọn meta-path chỉ ảnh hưởng ít đến HAN và việc chọn theo điểm xác thực là một cách rẻ và hiệu quả. Lần chạy đối chứng ở Mục 4.4.6 cho thấy các tập tìm được thua chủ yếu vì thiếu một meta-path danh mục đến được sách và nhạc, trong khi gần như tập ngẫu nhiên nào cũng có một meta-path như vậy. Câu trả lời cho câu hỏi của đề án vì vậy phụ thuộc rất nhiều vào bối cảnh và sẽ được bàn rõ hơn ở Chương 5.
 
 \section*{4.5. Cài đặt giao diện ứng dụng}
 \addcontentsline{toc}{section}{4.5. Cài đặt giao diện ứng dụng}
@@ -1797,13 +1834,13 @@ Chương này đối chiếu kết quả của đề án với các mục tiêu 
     \item \textbf{Ứng dụng:} Ứng dụng web hiển thị tên, mô tả danh mục và điểm đánh giá trung bình của sản phẩm cùng danh sách gợi ý của các mô hình khi đặt cạnh nhau (Mục 4.5).
 \end{itemize}
 
-\textbf{Trả lời câu hỏi nghiên cứu.} Câu hỏi chính của đề án là các meta-path do LMSPS tìm được có thể thay thế các meta-path chọn thủ công hay không. Trên dữ liệu và lược đồ của đề án, các tập tìm được gần với các tập thủ công nhưng chưa thực sự bằng. Trên HAN, tập \texttt{a1} kém M5 và M6 lần lượt \val{han-4-hit-relabs}\% và \val{han-6-hit-relabs}\% theo độ đo đã cố định từ trước. Khi xếp hạng toàn bộ thì hai bên ngang bằng nhau (Mục 4.4.2). Sự thua kém chủ yếu nằm ở sách và nhạc, những sản phẩm mà các meta-path danh mục của các tập tìm được không đến được (Mục 4.4.5). Trong khi đó toàn bộ \val{search-runs-total} lần chạy tìm kiếm tốn khoảng \val{search-total-h} giờ GPU.
+\textbf{Trả lời câu hỏi nghiên cứu.} Câu hỏi chính của đề án là các meta-path do LMSPS tìm được có thể thay thế các meta-path chọn thủ công hay không. Trên dữ liệu và lược đồ của đề án, các tập tìm được gần với các tập thủ công nhưng chưa thực sự bằng. Trên HAN, tập \texttt{a1} kém M5 và M6 lần lượt \val{han-4-hit-relabs}\% và \val{han-6-hit-relabs}\% theo độ đo đã cố định từ trước. Khi xếp hạng toàn bộ thì hai bên ngang bằng nhau (Mục 4.4.2). Sự thua kém chủ yếu nằm ở sách và nhạc, những sản phẩm mà các meta-path danh mục của các tập tìm được không đến được (Mục 4.4.5). Một lần chạy đối chứng cho thấy chỉ cần thay một meta-path gần rỗng bằng PCP là \texttt{a1} với 4 meta-path đã gần ngang M5 (Mục 4.4.6). Trong khi đó toàn bộ \val{search-runs-total} lần chạy tìm kiếm tốn khoảng \val{search-total-h} giờ GPU.
 
 Vì vậy nên chọn cách nào phụ thuộc rất nhiều vào bối cảnh. Nếu một chuyên gia thiết kế được meta-path trong thời gian tương tự hoặc ngắn hơn thời gian tìm kiếm thì thiết kế thủ công là lựa chọn tốt hơn. Điều này dễ đạt được trên một lược đồ chỉ có ba loại nút như của đề án. Nếu không có chuyên gia thì tìm kiếm tự động cho ra các tập gần với thiết kế thủ công mà không cần kiến thức về miền dữ liệu. Tuy nhiên, đối chứng ngẫu nhiên cho thấy trên lược đồ nhỏ này việc chọn meta-path ít ảnh hưởng đến HAN. Các tập chọn ngẫu nhiên từ cùng các ứng viên không tốn chi phí tìm kiếm nhưng đạt kết quả ít nhất ngang bằng cả hai cách (Mục 4.4.3 và 4.4.4). Nếu tìm kiếm có lợi thế thì lợi thế đó nhiều khả năng sẽ nằm ở các lược đồ lớn hơn, nơi cả thiết kế thủ công lẫn chọn ngẫu nhiên đều khó cho ra kết quả tốt. Do giới hạn về thời gian và quy mô nên đề án hiện chưa thể kiểm chứng điều này.
 
-\textbf{Các phát hiện khác.} Mô hình cơ sở GAT không dùng meta-path nhưng vượt cả HAN và Metapath2Vec trên mọi độ đo (Mục 4.4.6). Điều này gợi ý rằng trên dữ liệu này cách biểu diễn người dùng quan trọng hơn việc chọn meta-path phía sản phẩm. Ngoài ra các tập mà siêu mạng của LMSPS đánh giá cao nhất không phải là các tập tốt nhất đối với HAN (Mục 4.4.3 và 4.4.5). Mức cải thiện mà LMSPS mang lại cho HAN được đo trên bài toán phân loại nút \cite{li2024longrange}, nơi mỗi nút được mã hóa từ vùng lân cận của nó. Trong bài toán dự đoán liên kết của đề án, phần lớn tham số của HAN lại là các vectơ nhúng tự do của người dùng mà không meta-path nào định hình (Mục 3.3.2).
+\textbf{Các phát hiện khác.} Mô hình cơ sở GAT không dùng meta-path nhưng vượt cả HAN và Metapath2Vec trên mọi độ đo (Mục 4.4.7). Điều này gợi ý rằng trên dữ liệu này cách biểu diễn người dùng quan trọng hơn việc chọn meta-path phía sản phẩm. Ngoài ra các tập mà siêu mạng của LMSPS đánh giá cao nhất không phải là các tập tốt nhất đối với HAN (Mục 4.4.3 và 4.4.5). Mức cải thiện mà LMSPS mang lại cho HAN được đo trên bài toán phân loại nút \cite{li2024longrange}, nơi mỗi nút được mã hóa từ vùng lân cận của nó. Trong bài toán dự đoán liên kết của đề án, phần lớn tham số của HAN lại là các vectơ nhúng tự do của người dùng mà không meta-path nào định hình (Mục 3.3.2).
 
-Dù GAT đạt kết quả tốt nhất, HAN có một ưu điểm mà GAT không có: trọng số $\beta$ cho biết HAN dựa vào từng meta-path đến mức nào (Mục 4.4.5). Từ đó cho phép những người dù không phải chuyên gia vẫn có thể hiểu và tùy chỉnh lại được tập meta-path muốn áp dụng. Tuy vậy các trọng số này thay đổi theo cách huấn luyện (Mục 4.4.7) nên chúng chỉ là một chỉ dẫn về tầm quan trọng của meta-path chứ không phải một số đo chính xác.
+Dù GAT đạt kết quả tốt nhất, HAN có một ưu điểm mà GAT không có: trọng số $\beta$ cho biết HAN dựa vào từng meta-path đến mức nào (Mục 4.4.5). Từ đó cho phép những người dù không phải chuyên gia vẫn có thể hiểu và tùy chỉnh lại được tập meta-path muốn áp dụng. Tuy vậy các trọng số này thay đổi theo cách huấn luyện (Mục 4.4.8) nên chúng chỉ là một chỉ dẫn về tầm quan trọng của meta-path chứ không phải một số đo chính xác.
 
 Bài học chính của đề án là một phương pháp tìm kiếm meta-path cho bài toán gợi ý nên được đánh giá bằng chính mô hình gợi ý sẽ dùng các meta-path đó. RMS đã làm như vậy khi đánh giá các meta-path dựa trên kết quả của chính mô hình gợi ý \cite{ning2022automatic}. Ít nhất các tập tìm được cũng nên được so sánh với các tập chọn ngẫu nhiên từ chính các ứng viên của tìm kiếm.
 
@@ -1816,7 +1853,7 @@ Các kết luận trên có những giới hạn sau:
 
     \item \textbf{Phép chia dữ liệu:} Dữ liệu được chia ngẫu nhiên một lần và phép chia bỏ qua ngày nhận xét. Một phép chia như vậy cho phép mô hình học từ các tương tác xảy ra sau thời điểm cần dự đoán và làm thứ tự giữa các mô hình trở nên khó lường \cite{ji2023leakage}. Cách chia dữ liệu cũng có thể làm thay đổi rõ rệt thứ hạng của các mô hình gợi ý \cite{meng2020splitting}. Ngoài ra phép so sánh chính chỉ có ba seed nên khó phát hiện các chênh lệch nhỏ (Mục 4.3.3).
 
-    \item \textbf{Thiết lập thực nghiệm:} Mọi tập meta-path dùng chung một cấu hình không được tinh chỉnh. Kết quả của HAN phụ thuộc vào giai đoạn khởi động của trọng số meta-path. Với giai đoạn khởi động ngắn hơn, tập tìm được lại vượt tập thủ công với 6 meta-path trong một phép kiểm tra chỉ dùng một seed (Mục 4.4.7). Việc huấn luyện HAN cũng chưa hội tụ hẳn. Quy tắc dừng sớm ở Mục 4.3.2 xét mức cải thiện của từng epoch nên các mức cải thiện nhỏ hơn ngưỡng vẫn có thể cộng dồn. Trong mười epoch cuối, BPR xác thực của HAN còn cải thiện tới \val{han-gain-max} nhưng với các tập tìm được thì nhiều nhất chỉ \val{searched-gain-max}. Do đó huấn luyện lâu hơn nhiều khả năng sẽ nới rộng hơn là thu hẹp khoảng cách giữa các tập tìm được và các tập thủ công.
+    \item \textbf{Thiết lập thực nghiệm:} Mọi tập meta-path dùng chung một cấu hình không được tinh chỉnh. Kết quả của HAN phụ thuộc vào giai đoạn khởi động của trọng số meta-path. Với giai đoạn khởi động ngắn hơn, tập tìm được lại vượt tập thủ công với 6 meta-path trong một phép kiểm tra chỉ dùng một seed (Mục 4.4.8). Việc huấn luyện HAN cũng chưa hội tụ hẳn. Quy tắc dừng sớm ở Mục 4.3.2 xét mức cải thiện của từng epoch nên các mức cải thiện nhỏ hơn ngưỡng vẫn có thể cộng dồn. Trong mười epoch cuối, BPR xác thực của HAN còn cải thiện tới \val{han-gain-max} nhưng với các tập tìm được thì nhiều nhất chỉ \val{searched-gain-max}. Do đó huấn luyện lâu hơn nhiều khả năng sẽ nới rộng hơn là thu hẹp khoảng cách giữa các tập tìm được và các tập thủ công.
 
     \clearpage
 
@@ -1832,13 +1869,13 @@ Từ các kết quả và hạn chế trên, đề án đề xuất các hướn
 \begin{itemize}
     \item \textbf{Phương pháp top-$k$ của Zhu và cộng sự:} Đề cương dự kiến dùng truy vấn top-$k$ meta-path của Zhu và cộng sự làm phương pháp tìm kiếm thứ hai \cite{zhu2020topk}. Phương pháp này tìm các meta-path tốt nhất giữa hai nút cho trước nên cần một cách tổng hợp kết quả trên nhiều cặp nút để có một tập meta-path chung cho HAN. Tập này sau đó có thể được đánh giá theo cùng khung đối chứng với các tập thủ công và các tập chọn ngẫu nhiên của đề án.
 
-    \item \textbf{Vai trò của meta-path danh mục:} Sự thua kém của các tập tìm được tập trung ở những sản phẩm mà các meta-path danh mục của chúng không đến được (Mục 4.4.5). Một thực nghiệm tiếp theo có thể thêm một meta-path danh mục dày đặc vào các tập tìm được hoặc loại các meta-path gần rỗng khỏi tập ứng viên để xem khoảng cách có được thu hẹp hay không.
+    \item \textbf{Vai trò của meta-path danh mục:} Lần chạy đối chứng ở Mục 4.4.6 cho thấy thêm một meta-path danh mục dày đặc thu hẹp khoảng cách với các tập thủ công. Bước tiếp theo là sửa chính phép tìm kiếm bằng cách cho siêu mạng thấy đặc trưng của chính sản phẩm như LMSPS gốc hoặc loại các meta-path gần rỗng khỏi tập ứng viên. Cách sửa này cần một phép thử mới và độc lập.
 
     \clearpage
 
     \item \textbf{Đánh giá tìm kiếm bằng chính mô hình gợi ý:} Thay vì chỉ dựa vào siêu mạng của LMSPS, các tập đứng đầu của tìm kiếm có thể được xếp hạng lại bằng kết quả xác thực của chính HAN theo tinh thần của RMS \cite{ning2022automatic}. Cách này tốn thêm chi phí huấn luyện nhưng có thể khắc phục việc siêu mạng ưa thích những tập không tốt cho HAN.
 
-    \item \textbf{Meta-path phía người dùng:} Kết quả của GAT gợi ý rằng cách biểu diễn người dùng quan trọng hơn việc chọn meta-path phía sản phẩm (Mục 4.4.6). Một mô hình mã hóa cả người dùng bằng các meta-path như UPUP hay UPCP sẽ cho phép kiểm chứng điều này. Khi đó không gian tìm kiếm cũng cần gồm cả các meta-path phía người dùng.
+    \item \textbf{Meta-path phía người dùng:} Kết quả của GAT gợi ý rằng cách biểu diễn người dùng quan trọng hơn việc chọn meta-path phía sản phẩm (Mục 4.4.7). Một mô hình mã hóa cả người dùng bằng các meta-path như UPUP hay UPCP sẽ cho phép kiểm chứng điều này. Khi đó không gian tìm kiếm cũng cần gồm cả các meta-path phía người dùng.
 
     \item \textbf{Lược đồ lớn hơn và các bộ dữ liệu khác:} Tìm kiếm có thể có lợi thế trên các lược đồ có nhiều loại nút và quan hệ hơn, nơi thiết kế thủ công khó hơn. Việc lặp lại khung đối chứng của đề án trên các lược đồ và bộ dữ liệu như vậy sẽ cho biết khi nào tìm kiếm đáng với chi phí của nó.
 
