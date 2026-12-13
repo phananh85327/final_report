@@ -294,6 +294,7 @@ INPUT e:/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
 INPUT e:/texlive/2026/texmf-dist/tex/latex/tools/indentfirst.sty
 INPUT E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmroman12-regular.luc
 INPUT ./numbers.tex
+INPUT ./numbers_check.tex
 INPUT e:/texlive/2026/texmf-dist/tex/latex/newtx/TeXGyreTermesX.fontspec
 INPUT E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/texgyretermesx-regular.luc
 INPUT E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/texgyretermesx-bold.luc
@@ -554,6 +555,7 @@ INPUT e:/texlive/2026/texmf-dist/fonts/vf/public/newtx/ntxexa.vf
 INPUT e:/texlive/2026/texmf-dist/fonts/tfm/public/newtx/txexas.tfm
 INPUT ./main.toc
 OUTPUT main.toc
+INPUT E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmmono12-regular.luc
 INPUT e:/texlive/2026/texmf-dist/fonts/tfm/public/newtx/ntx-Bold-tlf-ot1.tfm
 INPUT e:/texlive/2026/texmf-dist/fonts/vf/public/newtx/ntx-Bold-tlf-ot1.vf
 INPUT e:/texlive/2026/texmf-dist/fonts/tfm/public/newtx/txbmiaX.tfm
@@ -663,7 +665,6 @@ INPUT ./Figures/search_ties_scores.dat
 INPUT ./Figures/search_ties_picks.dat
 INPUT ./Figures/search_ties_picks.dat
 INPUT ./Figures/search_ties_picks.dat
-INPUT E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmmono12-regular.luc
 INPUT ./Images/amazon_meta_bw.png
 INPUT ./Images/amazon_meta_bw.png
 INPUT ./Figures/sets_hit.tex
@@ -677,6 +678,7 @@ INPUT ./Figures/path_weights_empty.dat
 INPUT ./Figures/path_weights_cat.dat
 INPUT ./Figures/path_weights_pp.dat
 INPUT ./Figures/path_weights_labels.dat
+INPUT E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmmonolt10-bold.luc
 INPUT ./Images/app_home.png
 INPUT ./Images/app_home.png
 INPUT ./Images/app_user.png

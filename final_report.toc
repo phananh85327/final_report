@@ -62,15 +62,16 @@
 \contentsline {subsection}{4.4.3. Đối chứng ngẫu nhiên}{54}{section*.88}%
 \contentsline {subsection}{4.4.4. Chi phí so với hiệu quả}{55}{section*.90}%
 \contentsline {subsection}{4.4.5. Cách HAN sử dụng các meta-path}{56}{section*.92}%
-\contentsline {subsection}{4.4.6. Các mô hình khác}{59}{section*.94}%
-\contentsline {subsection}{4.4.7. Độ nhạy}{59}{section*.95}%
-\contentsline {section}{4.5. Cài đặt giao diện ứng dụng}{60}{section*.96}%
-\contentsline {subsection}{4.5.1. Dịch vụ gợi ý}{60}{section*.97}%
-\contentsline {subsection}{4.5.2. Giao diện web}{62}{section*.99}%
-\contentsline {subsection}{4.5.3. Hạn chế của ứng dụng}{66}{section*.104}%
-\contentsline {chapter}{CHƯƠNG 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}{68}{section*.106}%
-\contentsline {section}{5.1. Kết luận}{68}{section*.107}%
-\contentsline {section}{5.2. Hạn chế}{70}{section*.108}%
-\contentsline {section}{5.3. Hướng phát triển}{71}{section*.109}%
-\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{73}{section*.110}%
-\contentsline {chapter}{LÝ LỊCH TRÍCH NGANG}{76}{section*.113}%
+\contentsline {subsection}{4.4.6. Kiểm tra bổ sung: thêm một meta-path danh mục dày đặc}{59}{section*.94}%
+\contentsline {subsection}{4.4.7. Các mô hình khác}{60}{section*.96}%
+\contentsline {subsection}{4.4.8. Độ nhạy}{61}{section*.97}%
+\contentsline {section}{4.5. Cài đặt giao diện ứng dụng}{61}{section*.98}%
+\contentsline {subsection}{4.5.1. Dịch vụ gợi ý}{62}{section*.99}%
+\contentsline {subsection}{4.5.2. Giao diện web}{64}{section*.101}%
+\contentsline {subsection}{4.5.3. Hạn chế của ứng dụng}{68}{section*.106}%
+\contentsline {chapter}{CHƯƠNG 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}{69}{section*.108}%
+\contentsline {section}{5.1. Kết luận}{69}{section*.109}%
+\contentsline {section}{5.2. Hạn chế}{71}{section*.110}%
+\contentsline {section}{5.3. Hướng phát triển}{72}{section*.111}%
+\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{74}{section*.112}%
+\contentsline {chapter}{LÝ LỊCH TRÍCH NGANG}{77}{section*.115}%

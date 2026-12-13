@@ -1,16 +1,17 @@
 # Fdb version 4
-["bibtex main"] 1796574841.78639 "main.aux" "main.bbl" "main" 1796575029.36091 0
+["bibtex main"] 1797144020.6797 "main.aux" "main.bbl" "main" 1797144058.62004 0
   "./final_report_bstctl.bib" 1796567714 432 80436dd07e526e8adb876c40b076bebc ""
   "./final_report_extra.bib" 1796567717 3934 47c01be2ddede87c7183c5778005a91f ""
   "./references.bib" 1796567728 9809 ed900e59f97e8d77784b30af7fe0c67f ""
   "e:/texlive/2026/texmf-dist/bibtex/bst/ieeetran/IEEEtran.bst" 1795097253 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "main.aux" 1796575027 24481 162b4780995de25e401bae54a4e7cc74 "lualatex"
+  "main.aux" 1797144056 25220 768a0a8fe775266fc83e723dbc6e3495 "lualatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["lualatex"] 1796575023.41918 "e:/00 - Project/Veronica/final_report/main.tex" "main.pdf" "main" 1796575029.36154 0
+["lualatex"] 1797144052.64365 "e:/00 - Project/Veronica/final_report/main.tex" "main.pdf" "main" 1797144058.62067 0
   "E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmmono12-regular.luc" 1795613129 81764 b1b0f4440757418c6945255460c3d991 ""
+  "E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmmonolt10-bold.luc" 1797143272 82068 865b1b5d0953a76be0122993c3147a81 ""
   "E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-bold.luc" 1795613128 128402 e0b3752068f5b4733779c1931cedbc03 ""
   "E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-regular.luc" 1795101729 127319 780f84858f8b2267e91ce944d2ce6aa0 ""
   "E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmroman12-regular.luc" 1795613129 127662 8b5dbda1b6b552d86b9950f804e30273 ""
@@ -44,8 +45,9 @@
   "Images/app_product.png" 1796567754 194915 5b7badfb635c6c75b8d97e25fda7708c ""
   "Images/app_user.png" 1796567756 246150 dc49871fd15fc40ee9341f328ffde87d ""
   "Images/logo.png" 1796567757 31869 648f03cb0da1ff407fd2b7a4650fb2c6 ""
-  "e:/00 - Project/Veronica/final_report/main.tex" 1796575022 226732 6b3ac00e414bd4fb36dd12987970ec83 ""
+  "e:/00 - Project/Veronica/final_report/main.tex" 1797144051 232431 44e4c6403a637750e72e7cbb1bfb651e ""
   "e:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono12-regular.otf" 1795097459 63012 1fdab367e024aff50d5106788d146f84 ""
+  "e:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmonolt10-bold.otf" 1795097459 66332 57f887bab47f465bde5e494bf5572b94 ""
   "e:/texlive/2026/texmf-dist/fonts/opentype/public/newtx/TeXGyreTermesX-Bold.otf" 1795097719 209828 4795014c911e9e756949c8a471b35c95 ""
   "e:/texlive/2026/texmf-dist/fonts/opentype/public/newtx/TeXGyreTermesX-Italic.otf" 1795097719 217888 a216c30b87522abc4a95f09d613a415b ""
   "e:/texlive/2026/texmf-dist/fonts/opentype/public/newtx/TeXGyreTermesX-Regular.otf" 1795097719 226088 ba370b3a8da1d47380182d6837045e2c ""
@@ -388,12 +390,13 @@
   "e:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1795098787 5693474 3fb7c279fe871ca264a1deb4fe95cde7 ""
   "e:/texlive/2026/texmf-var/tex/generic/config/language.dat" 1795098770 7134 6c02f321be9f74bcb45a5c28dc8024b3 ""
   "e:/texlive/2026/texmf-var/web2c/luahbtex/lualatex.fmt" 1795098857 6871735 1efbc54db225cc2870df6145a6383fa4 ""
-  "main.aux" 1796575027 24481 162b4780995de25e401bae54a4e7cc74 "lualatex"
-  "main.bbl" 1796574842 6791 b758be20f6bcdebe4c8865f22985c8a1 "bibtex main"
-  "main.out" 1796575027 17334 b66445e221da43d49de1dee4bbc4153d "lualatex"
-  "main.tex" 1796575022 226732 6b3ac00e414bd4fb36dd12987970ec83 ""
-  "main.toc" 1796575027 6180 23e409f87da1b7ffe95ed47d8ac9441b "lualatex"
+  "main.aux" 1797144056 25220 768a0a8fe775266fc83e723dbc6e3495 "lualatex"
+  "main.bbl" 1797144021 6791 b758be20f6bcdebe4c8865f22985c8a1 "bibtex main"
+  "main.out" 1797144056 17754 2a48f6cda5c68748355e93e4a1febf49 "lualatex"
+  "main.tex" 1797144051 232431 44e4c6403a637750e72e7cbb1bfb651e ""
+  "main.toc" 1797144056 6301 cb9e5abd31a6810385ae109ee5a6154d "lualatex"
   "numbers.tex" 1796571190 59423 2e2ce50d38d10eeb72f076b704dc5b95 ""
+  "numbers_check.tex" 1797142989 2829 49c2d32afec66252fe9e93fe7312ffcc ""
   (generated)
   "main.aux"
   "main.fls"

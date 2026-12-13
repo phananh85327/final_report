@@ -1693,7 +1693,7 @@ Kết quả của HAN phụ thuộc vào giai đoạn khởi động của trọ
 \subsection*{4.5.1. Dịch vụ gợi ý}
 \addcontentsline{toc}{subsection}{4.5.1. Dịch vụ gợi ý}
 
-Dịch vụ gợi ý được khởi động bằng tệp lệnh \texttt{recommend\_api.bat}. Khi khởi động, dịch vụ đọc các tệp kết quả của các mô hình. Mỗi tệp chứa vectơ của mọi người dùng và mọi sản phẩm, các meta-path đã dùng và các độ đo của lần chạy đó. Dịch vụ cũng đọc tệp nút và tệp cạnh của đồ thị để biết mỗi nút ứng với sản phẩm nào và mỗi người dùng đã nhận xét tích cực những sản phẩm nào. Các bảng sản phẩm, người dùng và danh mục của bước trích xuất (Mục 4.1) cho biết tiêu đề, nhóm, thứ hạng bán chạy, điểm đánh giá trung bình và các chuỗi danh mục của mỗi sản phẩm cùng mã khách hàng của mỗi người dùng. Các bảng này chỉ được dùng để hiển thị nên không ảnh hưởng đến danh sách gợi ý. Dịch vụ đối chiếu số người dùng và số sản phẩm của mỗi tệp kết quả với dữ liệu để phát hiện sớm một tệp không khớp. Sau khi khởi động, dịch vụ trả lời các yêu cầu ở Bảng \ref{tab:api}.
+Dịch vụ gợi ý được khởi động bằng tệp lệnh \texttt{recommend\_api.bat}. Khi khởi động, dịch vụ đọc các tệp kết quả của các mô hình cùng tệp nút và tệp cạnh của đồ thị để biết mỗi nút ứng với sản phẩm nào và mỗi người dùng đã nhận xét tích cực những sản phẩm nào. Các bảng sản phẩm, người dùng và danh mục của bước trích xuất (Mục 4.1) cho biết tiêu đề, nhóm, thứ hạng bán chạy, điểm đánh giá trung bình và các chuỗi danh mục của mỗi sản phẩm cùng mã khách hàng của mỗi người dùng. Dịch vụ đối chiếu số người dùng và số sản phẩm của mỗi tệp kết quả với dữ liệu để phát hiện sớm một tệp không khớp. Sau khi khởi động, dịch vụ trả lời các yêu cầu ở Bảng \ref{tab:api}.
 
 \begin{table}[!htb]
 \centering
@@ -1736,6 +1736,8 @@ Giao diện web được viết bằng thư viện React và chạy trên trình
 
 Trang chủ ở Hình \ref{fig:app_home} là trang đầu tiên của ứng dụng. Trang này giới thiệu ngắn gọn ứng dụng và cho biết số sản phẩm, số người dùng cùng số mô hình đang được phục vụ. Hai ô nhập trên trang cho phép xem gợi ý cho một mã khách hàng hoặc tìm một sản phẩm. Bên dưới là năm sản phẩm mẫu kèm ảnh bìa, sáu người dùng mẫu và bốn bước tóm tắt cách hệ thống hoạt động. Các mẫu này được chọn sao cho người xem dễ nhận ra một danh sách gợi ý hợp lý. Chẳng hạn danh sách gợi ý cho một người dùng đã nhận xét nhiều sách lập trình C++ và Windows nên gồm các sách lập trình khác. Các sản phẩm tương tự với album Abbey Road nên là các album khác của The Beatles. Ảnh bìa của bốn cuốn sách được lấy từ Open Library \cite{openlibrary_covers}, còn ảnh bìa của album được lấy từ Cover Art Archive \cite{coverartarchive}. Các ảnh này chỉ được hiển thị chứ không được mô hình nào sử dụng. Khi máy không có kết nối Internet và ảnh chưa được lưu sẵn, mỗi sản phẩm hiện một ô có màu theo nhóm sản phẩm thay cho ảnh bìa.
 
+\clearpage
+
 \begin{figure}[!htb]
   \centering
   % Screenshot taken on the user's machine with han-recommend's scripts/shots.mjs (app_home.png). It
@@ -1750,6 +1752,8 @@ Trang chủ ở Hình \ref{fig:app_home} là trang đầu tiên của ứng dụ
 \end{figure}
 
 Trang người dùng ở Hình \ref{fig:app_user} là trang chính để xem danh sách gợi ý. Phần đầu trang cho biết người dùng đã nhận xét tích cực bao nhiêu sản phẩm thuộc mỗi nhóm và liệt kê các sản phẩm đó. Phần dưới đặt danh sách gợi ý của các mô hình cạnh nhau, mỗi mô hình một cột. Đầu mỗi cột ghi tên mô hình, loại tập meta-path và Hit@10 lấy mẫu của lần chạy đó (Mục 4.4.1). Mỗi sản phẩm trong danh sách hiện tên, nhóm, mã ASIN, điểm đánh giá trung bình trên Amazon, số người dùng đã nhận xét tích cực sản phẩm trong dữ liệu, chuỗi danh mục đầu tiên của sản phẩm và điểm mà mô hình cho nó. Chuỗi danh mục được rút gọn còn ba cấp cuối và hiện đầy đủ khi đưa con trỏ chuột vào. Một sản phẩm có mặt trong nhiều danh sách được ghi số danh sách chứa nó nên người xem thấy ngay các mô hình đồng ý với nhau đến đâu. Hình \ref{fig:app_user} là trang của người dùng đã nhận xét nhiều sách lập trình nói ở trên. Để dễ đọc, hình chỉ hiện bốn mô hình là HAN trên tập \texttt{a1}, trên M6 và trên một tập chọn ngẫu nhiên cùng GAT với danh sách 5 sản phẩm.
+
+\clearpage
 
 \begin{figure}[!htb]
   \centering
