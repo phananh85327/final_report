@@ -1,41 +1,59 @@
-% Hình 4.2: Hit@10 lấy mẫu của HAN cho cả 24 tập meta-path với seed 1. The same data as Figure 3 of
-% paper_v2_vn (figures/f3_sets.tex), drawn in black and grey with every text at body size (13 pt),
-% as HUIT asks. Data: sets_hit_*.dat, copies of f3_*.dat written by make_numbers.py from results.csv.
-% In sets_hit_labels.dat the M7 and M8 labels are left out and M3/M5 are moved, because the labels
-% crowd at 13 pt (every marker is still drawn).
-% Recreated on 30 Nov 2026 from the description of the 27 Nov version, after the working copy was
-% lost in an environment reset. The data are byte for byte the paper's.
+% Hình 4.2: Hit@10 thử nghiệm của HAN cho cả 12 tập (22 December 2026, the 12-set design): the same
+% data as Figure 3 of paper_v2_vn (figures/f3_sets.tex), mean and SD over three seeds, drawn in black
+% and grey with every text at body size (13 pt), as HUIT asks. The two panels of the paper (sampled,
+% full ranking) are stacked here, so that the twelve set names fit at 13 pt. Data: Figures/v3/f3_*.dat,
+% written by tools/make_v3_vals.py from results.csv; x = the set's slot (M2 M3 | M5 M7 M8 a1 a2 c |
+% M6 a1 a2 c), whose order the script checks.
+\pgfplotsset{setshitfr/.style={
+    width=0.97\linewidth, height=7.2cm, xmin=0.3, xmax=13.9, clip=false,
+    xtick={1,2,3.6,4.6,5.6,6.6,7.6,8.6,10.2,11.2,12.2,13.2},
+    xticklabels={M2,M3,M5,M7,M8,a1,a2,c,M6,a1,a2,c}, xtick style={draw=none},
+    tick label style={font=\normalsize}, label style={font=\normalsize},
+    title style={font=\normalsize, yshift=-2pt},
+    ymajorgrids, grid style={black!10}, axis line style={black}, ytick style={black},
+    error bars/y dir=both, error bars/y explicit,
+    error bars/error bar style={line width=0.7pt, black},
+    error bars/error mark options={rotate=90, mark size=2.2pt, line width=0.7pt, black}}}
 \begin{tikzpicture}
   \pgfkeys{/pgf/number format/use comma}
-  \begin{axis}[
-      width=0.95\linewidth, height=9.5cm,
-      xmin=0.45, xmax=3.6, ymin=0.612, ymax=0.712,
-      xtick={1,2,3}, xticklabels={2--3 meta-path, 4 meta-path, 6 meta-path},
-      ylabel={Hit@10 lấy mẫu của HAN},
-      ytick={0.62,0.64,0.66,0.68,0.70}, scaled y ticks=false,
+  \begin{axis}[setshitfr, ymin=0.628, ymax=0.695, ytick={0.63,0.64,0.65,0.66,0.67,0.68,0.69},
       yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill,
         /pgf/number format/precision=2},
-      tick label style={font=\normalsize}, label style={font=\normalsize},
-      ymajorgrids, grid style={black!10}, axis line style={black}, tick style={black},
-      legend style={font=\normalsize, at={(0.02,0.98)}, anchor=north west, draw=none,
-        fill=white, fill opacity=0.85, text opacity=1},
-      legend cell align=left]
-    \draw[black!25] (axis cs:1.5,0.612) -- (axis cs:1.5,0.712);
-    \draw[black!25] (axis cs:2.5,0.612) -- (axis cs:2.5,0.712);
+      ylabel={Hit@10 lấy mẫu}, title={Lấy mẫu (độ đo đã cố định từ trước)},
+      legend style={font=\normalsize, at={(0.02,0.97)}, anchor=north west, draw=none,
+        fill=white, fill opacity=0.85, text opacity=1}, legend cell align=left]
+    \draw[black!30] (axis cs:2.8,0.628) -- (axis cs:2.8,0.695);
+    \draw[black!30] (axis cs:9.4,0.628) -- (axis cs:9.4,0.695);
     \addplot[only marks, mark=*, mark size=3pt, mark options={fill=black, draw=black}]
-      table[x=x, y=hit] {Figures/sets_hit_searched.dat};
-    \addlegendentry{tìm được (LMSPS)}
+      table[x=x, y=hit, y error=hitsd] {Figures/v3/f3_searched.dat};
+    \addlegendentry{tự động (LMSPS)}
     \addplot[only marks, mark=square*, mark size=2.8pt,
         mark options={fill=white, draw=black, line width=0.6pt}]
-      table[x=x, y=hit] {Figures/sets_hit_manual.dat};
+      table[x=x, y=hit, y error=hitsd] {Figures/v3/f3_manual.dat};
     \addlegendentry{thủ công}
-    \addplot[only marks, mark=triangle*, mark size=3.4pt, mark options={fill=black!40, draw=black!70}]
-      table[x=x, y=hit] {Figures/sets_hit_random.dat};
-    \addlegendentry{chọn ngẫu nhiên}
-    \addplot[only marks, mark=none, point meta=explicit symbolic,
-        visualization depends on={value \thisrow{anchor}\as\labelanchor},
-        nodes near coords, nodes near coords style={font=\normalsize, text=black,
-          anchor=\labelanchor, inner sep=2.5pt}]
-      table[x=x, y=y, meta=label] {Figures/sets_hit_labels.dat};
+    \node[font=\normalsize, anchor=north] at (axis cs:1.5,0.628) [yshift=-16pt] {3 meta-path};
+    \node[font=\normalsize, anchor=north] at (axis cs:6.1,0.628) [yshift=-16pt] {4 meta-path};
+    \node[font=\normalsize, anchor=north] at (axis cs:11.7,0.628) [yshift=-16pt] {6 meta-path};
+  \end{axis}
+\end{tikzpicture}
+
+\vspace{0.6cm}
+\begin{tikzpicture}
+  \pgfkeys{/pgf/number format/use comma}
+  \begin{axis}[setshitfr, ymin=0.0160, ymax=0.0262, ytick={0.016,0.018,0.020,0.022,0.024,0.026},
+      scaled y ticks=false,
+      yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill,
+        /pgf/number format/precision=3},
+      ylabel={Hit@10 toàn bộ}, title={Xếp hạng toàn bộ}]
+    \draw[black!30] (axis cs:2.8,0.0160) -- (axis cs:2.8,0.0262);
+    \draw[black!30] (axis cs:9.4,0.0160) -- (axis cs:9.4,0.0262);
+    \addplot[only marks, mark=*, mark size=3pt, mark options={fill=black, draw=black}]
+      table[x=x, y=fhit, y error=fhitsd] {Figures/v3/f3_searched.dat};
+    \addplot[only marks, mark=square*, mark size=2.8pt,
+        mark options={fill=white, draw=black, line width=0.6pt}]
+      table[x=x, y=fhit, y error=fhitsd] {Figures/v3/f3_manual.dat};
+    \node[font=\normalsize, anchor=north] at (axis cs:1.5,0.0160) [yshift=-16pt] {3 meta-path};
+    \node[font=\normalsize, anchor=north] at (axis cs:6.1,0.0160) [yshift=-16pt] {4 meta-path};
+    \node[font=\normalsize, anchor=north] at (axis cs:11.7,0.0160) [yshift=-16pt] {6 meta-path};
   \end{axis}
 \end{tikzpicture}

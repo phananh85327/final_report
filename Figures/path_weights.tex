@@ -1,15 +1,13 @@
-% Hình 4.3: mức ưa thích của tìm kiếm và trọng số của HAN đối với từng meta-path. The same data as
-% Figure 4 of paper_v2_vn (figures/f4_weights.tex), drawn in black and grey with every text at body
-% size (13 pt), as HUIT asks. Data: path_weights_*.dat, copies of f4_*.dat written by make_numbers.py
-% (search records, HAN seed-1 logs).
-% Recreated on 30 Nov 2026 from the description of the 27 Nov version, after the working copy was
-% lost in an environment reset. The data are byte for byte the paper's.
+% Hình 4.3: mức ưa thích của tìm kiếm và trọng số của HAN đối với từng meta-path (22 December 2026, the
+% 12-set design): the same data as Figure 4 of paper_v2_vn (figures/f4_weights.tex), drawn in black and
+% grey with every text at body size (13 pt), as HUIT asks. Data: Figures/v3/f4_*.dat, written by
+% tools/make_v3_vals.py (search records; HAN seed-1 logs of the 12 sets).
 \begin{tikzpicture}
   \pgfkeys{/pgf/number format/use comma}
   \begin{axis}[
       width=0.95\linewidth, height=8.6cm,
       xmin=0, xmax=33, ymin=-0.1, ymax=2.05, xtick={1,8,16,24,32},
-      xlabel={Hạng $\alpha$ trung bình trong tìm kiếm (1 = tốt nhất trong \val{search-cands})},
+      xlabel={Mức ưa thích của tìm kiếm: hạng $\alpha$ trung bình (1 = tốt nhất trong \val{search-cands})},
       ylabel={Trọng số của HAN (1 = mức chia đều)},
       xlabel style={align=center, text width=0.85\linewidth},
       tick label style={font=\normalsize}, label style={font=\normalsize},
@@ -19,23 +17,23 @@
       legend cell align=left]
     \draw[black!60, dashed] (axis cs:0,1) -- (axis cs:33,1);
     \addplot[only marks, mark=*, mark size=3pt, mark options={fill=black, draw=black}]
-      table[x=rank, y=weight] {Figures/path_weights_users.dat};
-    \addlegendentry{qua người dùng (\val{kind-users-paths} meta-path)}
+      table[x=rank, y=weight] {Figures/v3/f4_users.dat};
+    \addlegendentry{qua người dùng (\val{v3-kind-users-paths} meta-path)}
     \addplot[only marks, mark=square*, mark size=2.8pt,
         mark options={fill=white, draw=black, line width=0.6pt}]
-      table[x=rank, y=weight] {Figures/path_weights_empty.dat};
-    \addlegendentry{danh mục gần rỗng (\val{kind-empty-paths})}
+      table[x=rank, y=weight] {Figures/v3/f4_empty.dat};
+    \addlegendentry{danh mục gần rỗng (\val{v3-kind-empty-paths})}
     \addplot[only marks, mark=triangle*, mark size=3.4pt, mark options={fill=black!40, draw=black!70}]
-      table[x=rank, y=weight] {Figures/path_weights_cat.dat};
-    \addlegendentry{danh mục khác (\val{kind-cat-paths})}
+      table[x=rank, y=weight] {Figures/v3/f4_cat.dat};
+    \addlegendentry{danh mục dày đặc (\val{v3-kind-cat-paths})}
     \addplot[only marks, mark=diamond*, mark size=3.4pt,
         mark options={fill=white, draw=black, line width=0.6pt}]
-      table[x=rank, y=weight] {Figures/path_weights_pp.dat};
-    \addlegendentry{chỉ sản phẩm (\val{kind-pp-paths})}
+      table[x=rank, y=weight] {Figures/v3/f4_pp.dat};
+    \addlegendentry{chỉ sản phẩm (\val{v3-kind-pp-paths})}
     \addplot[only marks, mark=none, point meta=explicit symbolic,
         visualization depends on={value \thisrow{anchor}\as\labelanchor},
         nodes near coords, nodes near coords style={font=\normalsize\ttfamily, text=black,
           anchor=\labelanchor, inner sep=2.5pt}]
-      table[x=x, y=y, meta=label] {Figures/path_weights_labels.dat};
+      table[x=x, y=y, meta=label] {Figures/v3/f4_labels.dat};
   \end{axis}
 \end{tikzpicture}
