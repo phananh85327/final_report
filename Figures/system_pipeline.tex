@@ -1,5 +1,7 @@
 % Hình 3.1: sơ đồ kiến trúc tổng quan của hệ thống, vẽ cho đề án (không phỏng theo nguồn nào).
 % Written by figlib.py together with the .drawio file of the same name: same boxes, positions
+% (22 December 2026: the random-draw and popularity boxes removed by hand in both files, the other
+% boxes of their rows re-centred, Metapath2Vec written metapath2vec as in the papers)
 % and labels. 1 draw.io px = 1 pt, y downwards. Text is \normalsize (13 pt), as in the body.
 \begin{tikzpicture}[x=1pt, y=-1pt, >=latex, line width=0.6pt,
   every node/.style={inner sep=2pt, align=center, text=black}]
@@ -11,16 +13,14 @@
   \node[draw, minimum width=230pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (files) at (265, 100) {Tệp bảng dữ liệu và tệp đồ thị\\ (HIN và phép chia cạnh)};
   \node[draw, dashed, rounded corners=5pt, minimum width=394pt, minimum height=68pt, font={\setstretch{1}\normalsize}] (s2) at (219, 166) {};
   \node[font={\setstretch{1}\normalsize}, anchor=west] (s2_t) at (30, 142) {\textbf{Chọn tập meta-path} từ \val{search-cands} ứng viên};
-  \node[draw, rounded corners=4pt, minimum width=120pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (lmsps) at (90, 173) {Tìm kiếm tự động\\ bằng LMSPS};
-  \node[draw, rounded corners=4pt, minimum width=120pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (manual) at (219, 173) {Thiết kế thủ công\\ theo các nguyên tắc};
-  \node[draw, rounded corners=4pt, minimum width=120pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (random) at (348, 173) {Chọn ngẫu nhiên\\ (đối chứng)};
+  \node[draw, rounded corners=4pt, minimum width=120pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (lmsps) at (147, 173) {Tìm kiếm tự động\\ bằng LMSPS};
+  \node[draw, rounded corners=4pt, minimum width=120pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (manual) at (291, 173) {Thiết kế thủ công\\ theo các nguyên tắc};
   \node[draw, minimum width=298pt, minimum height=24pt, font={\setstretch{1}\normalsize}] (sets) at (219, 225) {Các tập meta-path};
   \node[draw, dashed, rounded corners=5pt, minimum width=394pt, minimum height=68pt, font={\setstretch{1}\normalsize}] (s3) at (219, 284) {};
   \node[font={\setstretch{1}\normalsize}, anchor=west] (s3_t) at (30, 260) {\textbf{Huấn luyện mô hình}};
-  \node[draw, rounded corners=4pt, minimum width=87pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (gat) at (73.5, 291) {GAT\\ (cơ sở)};
-  \node[draw, rounded corners=4pt, minimum width=87pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (pop) at (170.5, 291) {Độ phổ biến\\ (cơ sở)};
-  \node[draw, rounded corners=4pt, minimum width=87pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (han) at (267.5, 291) {HAN\\ (chính)};
-  \node[draw, rounded corners=4pt, minimum width=87pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (m2v) at (364.5, 291) {Metapath2Vec};
+  \node[draw, rounded corners=4pt, minimum width=87pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (gat) at (122, 291) {GAT\\ (cơ sở)};
+  \node[draw, rounded corners=4pt, minimum width=87pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (han) at (219, 291) {HAN\\ (chính)};
+  \node[draw, rounded corners=4pt, minimum width=87pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (m2v) at (316, 291) {metapath2vec};
   \node[draw, minimum width=318pt, minimum height=24pt, font={\setstretch{1}\normalsize}] (vec) at (219, 343) {Vectơ người dùng và sản phẩm đã lưu};
   \node[draw, dashed, rounded corners=5pt, minimum width=190pt, minimum height=82pt, font={\setstretch{1}\normalsize}] (s4) at (117, 409) {};
   \node[font={\setstretch{1}\normalsize}, anchor=west] (s4_t) at (30, 378) {\textbf{Đánh giá}};
@@ -36,11 +36,9 @@
   \draw[->] (files.south) -- (files.south |- s2.north);
   \draw[->] (lmsps.south) -- (lmsps.south |- sets.north);
   \draw[->] (manual.south) -- (manual.south |- sets.north);
-  \draw[->] (random.south) -- (random.south |- sets.north);
   \draw[->] (han.north |- sets.south) -- (han.north);
   \draw[->] (m2v.north |- sets.south) -- (m2v.north);
   \draw[->] (gat.south) -- (gat.south |- vec.north);
-  \draw[->] (pop.south) -- (pop.south |- vec.north);
   \draw[->] (han.south) -- (han.south |- vec.north);
   \draw[->] (m2v.south) -- (m2v.south |- vec.north);
   \draw[->] (eval.north |- vec.south) -- (eval.north);
