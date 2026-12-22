@@ -160,6 +160,12 @@
 % the follow-up output), numbers.tex, the HAN repo and one LMSPS search record. Never type them by hand.
 \input{numbers_check}
 
+% The 12-set design (20-22 December 2026): numbers_v3.tex, the copy that paper_v2_vn uses, written by
+% tools/make_v3_vals.py --lang vi from the run records. Never type these numbers by hand. \valt{key} is
+% the value without trailing zeros after the decimal comma, for running text (numbers_trim.tex).
+\input{numbers_v3}
+\input{numbers_trim}
+
 % English number format, for the English abstract only: \valen{key} prints the same value as
 % \val{key} with the Vietnamese separators swapped (48.883 -> 48,883 and 3,0 -> 3.0).
 \ExplSyntaxOn
@@ -521,8 +527,7 @@ Bảng \ref{tab:model_changes}: Các thay đổi so với HAN, Metapath2Vec và 
 Bảng \ref{tab:raw_fields}: Các phần của một bản ghi Amazon-Meta và cách đề án sử dụng. & \pageref{tab:raw_fields} \\
 Bảng \ref{tab:clean_effect}: Dữ liệu trước và sau khi gộp ấn bản và loại tài khoản. & \pageref{tab:clean_effect} \\
 Bảng \ref{tab:graph}: Đồ thị dùng trong thực nghiệm. & \pageref{tab:graph} \\
-Bảng \ref{tab:sets}: Các tập tìm được và các tập thủ công. & \pageref{tab:sets} \\
-Bảng \ref{tab:random}: Các tập chọn ngẫu nhiên. & \pageref{tab:random} \\
+Bảng \ref{tab:sets}: Các tập tự động và các tập thủ công. & \pageref{tab:sets} \\
 Bảng \ref{tab:settings}: Thiết lập của phần tìm kiếm và của các mô hình. & \pageref{tab:settings} \\
 Bảng \ref{tab:main}: Tập tìm được so với tập thủ công. & \pageref{tab:main} \\
 Bảng \ref{tab:cost}: Chi phí và kết quả của từng cách chọn meta-path cho HAN. & \pageref{tab:cost} \\
@@ -1342,31 +1347,31 @@ Các bước làm sạch được thực hiện theo thứ tự dưới đây. B
 \section*{4.3. Cài đặt mô hình}
 \addcontentsline{toc}{section}{4.3. Cài đặt mô hình}
 
-Mục này trình bày các tập meta-path được so sánh, thiết lập của phần tìm kiếm và của từng mô hình, cách dùng seed và kiểm định thống kê, cùng môi trường chạy thực nghiệm. Như đã nêu ở Mục 3.3, mỗi mô hình nhận bất kỳ tập meta-path nào nên các tập tìm được, các tập thủ công và các tập chọn ngẫu nhiên đều được huấn luyện theo cùng một cách.
+Mục này trình bày các tập meta-path được so sánh, thiết lập của phần tìm kiếm và của từng mô hình, cách dùng seed và kiểm định thống kê, cùng môi trường chạy thực nghiệm. Như đã nêu ở Mục 3.3, mỗi mô hình nhận bất kỳ tập meta-path nào nên các tập tự động và các tập thủ công đều được huấn luyện theo cùng một cách.
 
 \subsection*{4.3.1. Các tập meta-path}
 \addcontentsline{toc}{subsection}{4.3.1. Các tập meta-path}
 
-Đề án so sánh tổng cộng 24 tập meta-path. Bảng \ref{tab:sets} liệt kê các tập tìm được và các tập thủ công, còn Bảng \ref{tab:random} liệt kê các tập chọn ngẫu nhiên. Mỗi meta-path được viết từ sản phẩm đi ra và đại diện cho cả chính nó lẫn meta-path ngược của nó. Chẳng hạn PUP nối hai sản phẩm được cùng một người dùng nhận xét.
+Đề án so sánh \val{v3-nsets-srch} tập tự động với \val{v3-nsets-man} tập thủ công, tổng cộng \val{v3-nsets} tập meta-path (Bảng \ref{tab:sets}). Mỗi meta-path được viết từ sản phẩm đi ra và đại diện cho cả chính nó lẫn meta-path ngược tương ứng. Chẳng hạn PUP nối hai sản phẩm được cùng một người dùng nhận xét.
 
-\textbf{Các tập tìm được.} Sáu tập tìm được gồm \texttt{a1}, \texttt{a2} và \texttt{c} cho mỗi kích thước 4 và 6 meta-path (Mục 3.2.3). Với 4 meta-path, cửa sổ một sai số chuẩn chỉ chứa \val{search-window-4} tập nên hai tập này là \texttt{a1} và \texttt{a2}. Với 6 meta-path, cửa sổ chứa \val{search-window-6} tập gần ngang nhau nên đề án sẽ chỉ lấy hai tập đơn giản nhất, do nếu thực hiện chạy tất cả sai số cũng sẽ nằm ở khoảng chênh lệch không đáng kể (Mục 4.4.3). Ở cả hai kích thước, tập \texttt{c} là tập đồng thuận của phép bỏ phiếu.
+\textbf{Các tập tự động.} Sáu tập tự động gồm \texttt{a1}, \texttt{a2} và \texttt{c} cho mỗi kích thước 4 và 6 meta-path (Mục 3.2.3). Với 4 meta-path, cửa sổ một sai số chuẩn chỉ chứa \val{search-window-4} tập nên hai tập này là \texttt{a1} và \texttt{a2}. Với 6 meta-path, cửa sổ chứa \val{search-window-6} tập gần ngang nhau nên đề án sẽ chỉ lấy hai tập đơn giản nhất, do nếu thực hiện chạy tất cả sai số cũng sẽ nằm ở khoảng chênh lệch không đáng kể (Mục 4.4.2). Ở cả hai kích thước, tập \texttt{c} là tập đồng thuận của phép bỏ phiếu.
 
-\textbf{Các tập thủ công.} Tám tập thủ công M1--M8 được thiết kế theo bốn nguyên tắc nêu rõ. Thứ nhất, mỗi loại liên kết giữa các sản phẩm sẽ có một meta-path: mua kèm (PP), đồng nhận xét (PUP) và cùng danh mục (PCP). Thứ hai, meta-path ngắn sẽ được ưu tiên. Thứ ba, các meta-path gần rỗng (Mục 4.2.3) cần được tránh nên PCCCP được dùng thay cho PCCP. Thứ tư, hai tập chính M5 và M6 có cùng kích thước với các tập tìm được. Mỗi tập trong sáu tập còn lại đóng vai trò thử nghiệm ý tưởng, chẳng hạn chỉ dùng hành vi (M3) hoặc chỉ dùng danh mục (M4).
+\textbf{Các tập thủ công.} Sáu tập thủ công \val{v3-man-list} được thiết kế theo bốn nguyên tắc nêu rõ nhằm mô phỏng cách một chuyên gia lựa chọn meta-path. Thứ nhất, mỗi loại liên kết giữa các sản phẩm sẽ có một meta-path: mua kèm (PP), đồng nhận xét (PUP) và cùng danh mục (PCP). Thứ hai, meta-path ngắn sẽ được ưu tiên. Thứ ba, các meta-path gần rỗng (Mục 4.2.3) cần được tránh nên PCCCP được dùng thay cho PCCP. Thứ tư, hai tập chính M5 và M6 có cùng kích thước với các tập tự động. Mỗi tập trong \val{v3-man-other-n} tập còn lại thử một ý tưởng, chẳng hạn chỉ dùng hành vi tiêu dùng (M3) hoặc mọi meta-path dài tối đa hai bước (M7). Các tập thủ công vì thế có kích thước đa dạng từ \val{v3-size-min} đến \val{v3-size-max} meta-path.
 
-\textbf{Các tập chọn ngẫu nhiên.} Mười tập chọn ngẫu nhiên gồm năm tập cho mỗi kích thước, được chọn đều và không lặp lại từ chính \val{search-cands} ứng viên của tìm kiếm. Các tập này là đối chứng để biết việc chọn meta-path ảnh hưởng đến kết quả nhiều hay ít.
+\textbf{Hai tập thủ công khác.} Mã nguồn còn hai tập thủ công M1 và M4 được thiết kế cùng lúc với các tập trên. M1 (\texttt{\val{set-m1}}) gồm một meta-path hành vi và một meta-path nội dung. M4 (\texttt{\val{set-m4}}) chỉ gồm meta-path danh mục. M1 là tập duy nhất có hai meta-path. M4 là tập duy nhất không có meta-path nào qua người dùng nên metapath2vec không huấn luyện được vectơ nhúng người dùng trên tập này (Mục 3.3.3). Sau khi đã có kết quả seed 1, phép so sánh được thu hẹp bằng cách bỏ hai tập này. Chúng chỉ được chạy với seed 1. Với seed này, HAN đạt Hit@10 lấy mẫu \val{han-m1-hit-s1} với M1 và \val{han-m4-hit-s1} với M4, so với khoảng \val{v3-han-hit-min}--\val{v3-han-hit-max} của \val{v3-nsets} tập (trung bình ba seed). metapath2vec đạt \valt{mtv-m1-hit-s1} với M1 và chỉ \val{mtv-m4-hit-s1} với M4. Vì vậy, đưa hai tập này vào so sánh sẽ làm trung bình Hit@10 của nhóm thủ công thấp đi trong cả hai mô hình. Phép so sánh cùng kích thước không dùng chúng.
 
-Các tập thủ công và các tập chọn ngẫu nhiên được cố định trước khi có bất kỳ kết quả tìm kiếm hay mô hình nào trên dữ liệu đã làm sạch. Các tập tìm được thì được cố định trước mọi lần chạy HAN. Cả \val{sets-distinct-paths} meta-path khác nhau trong 24 tập đều nằm trong \val{search-cands} ứng viên nên việc tìm kiếm đã có thể chọn bất kỳ meta-path nào trong số đó.
+Các tập thủ công được cố định trước khi có bất kỳ kết quả tìm kiếm hay mô hình nào trên dữ liệu đã làm sạch. Các tập tự động thì được cố định trước mọi lần chạy HAN. Cả \val{v3-distinct-paths} meta-path khác nhau trong \val{v3-nsets} tập đều nằm trong \val{search-cands} ứng viên nên việc tìm kiếm đã có thể chọn bất kỳ meta-path nào trong số đó. Tìm kiếm chỉ được chạy với $M = 4$ và $M = 6$ meta-path, mỗi kích thước \val{search-runs} lần (Mục 3.2.3). Vì vậy, M2 và M3 với \val{v3-size-min} meta-path không có tập tự động nào cùng kích thước. Đây cũng là chủ đích của đề án: các tập thủ công được thiết kế để so sánh nhiều kích thước và nhiều ý tưởng thay vì bám sát kích thước của các tập tự động.
 
 \begin{table}[!htbp]
 \centering
-\caption{Các tập tìm được và các tập thủ công.}
+\caption{Cả \val{v3-nsets} tập meta-path: \val{v3-nsets-srch} tập tự động và \val{v3-nsets-man} tập thủ công. Tên các tập thủ công giữ như trong mã nguồn. Dấu * đánh dấu tập chọn theo xác thực của HAN, dấu \dag{} của metapath2vec (Mục 4.4.3).}
 \label{tab:sets}
 {\setstretch{1}\renewcommand{\arraystretch}{1.3}
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}X|}
     \hline
     \textbf{Tập} & \textbf{Meta-path} & \textbf{Cách chọn} \\
     \hline
-    \multicolumn{3}{|l|}{\textit{Tìm được: LMSPS, \val{search-runs} lần chạy cho mỗi kích thước tập}} \\
+    \multicolumn{3}{|l|}{\textit{Tự động: LMSPS, \val{search-runs} lần chạy cho mỗi kích thước tập, kết hợp lại}} \\
     \hline
     \texttt{a1}, 4 meta-path & \texttt{\val{set-f4a1}} & Điểm trung bình tốt nhất trong cửa sổ \val{search-window-4} tập \\
     \hline
@@ -1380,45 +1385,19 @@ Các tập thủ công và các tập chọn ngẫu nhiên được cố định
     \hline
     \texttt{c}, 6 meta-path & \texttt{\val{set-f6c}} & Tập đồng thuận của bỏ phiếu \\
     \hline
-    \multicolumn{3}{|l|}{\textit{Thủ công: thiết kế theo các nguyên tắc nêu rõ, cố định từ trước}} \\
+    \multicolumn{3}{|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\textit{Thủ công: thiết kế theo các nguyên tắc nêu rõ nhằm mô phỏng cách một chuyên gia lựa chọn meta-path, cố định từ trước}} \\
     \hline
-    M1 & \texttt{\val{set-m1}} & Một meta-path hành vi và một meta-path nội dung \\
+    M2 & \texttt{\val{set-m2}} & Mỗi loại liên kết một meta-path: mua kèm, đồng nhận xét, danh mục \\
     \hline
-    M2 & \texttt{\val{set-m2}} & Mỗi loại liên kết một meta-path \\
+    M3 & \texttt{\val{set-m3}} & Chỉ hành vi tiêu dùng \\
     \hline
-    M3 & \texttt{\val{set-m3}} & Chỉ hành vi \\
+    M5\textsuperscript{\dag} & \texttt{\val{set-m5}} & M2 thêm PPUP, cùng kích thước với các tập tự động 4 meta-path \\
     \hline
-    M4 & \texttt{\val{set-m4}} & Chỉ danh mục \\
+    M6\textsuperscript{*} & \texttt{\val{set-m6}} & M5 thêm hai meta-path rộng hơn, cùng kích thước với các tập tự động 6 meta-path \\
     \hline
-    M5 & \texttt{\val{set-m5}} & M2 thêm PPUP, dùng cho so sánh chính với 4 meta-path \\
-    \hline
-    M6 & \texttt{\val{set-m6}} & M5 thêm hai meta-path rộng hơn, dùng cho so sánh chính với 6 meta-path \\
-    \hline
-    M7 & \texttt{\val{set-m7}} & Mọi meta-path dài tối đa hai bước \\
+    M7 & \texttt{\val{set-m7}} & Mọi meta-path dài tối đa hai bước, không chọn lọc \\
     \hline
     M8 & \texttt{\val{set-m8}} & Các meta-path dài qua người dùng như những lần tìm kiếm trước đó ưa thích \\
-    \hline
-\end{tabularx}}
-\end{table}
-
-\begin{table}[!htbp]
-\centering
-\caption{Các tập chọn ngẫu nhiên được chọn đều và không lặp lại từ \val{search-cands} ứng viên.}
-\label{tab:random}
-{\setstretch{1}\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{5.6cm}|>{\raggedright\arraybackslash}X|}
-    \hline
-    \textbf{Lần chọn} & \textbf{4 meta-path} & \textbf{6 meta-path} \\
-    \hline
-    1 & \texttt{\val{set-r4d1}} & \texttt{\val{set-r6d1}} \\
-    \hline
-    2 & \texttt{\val{set-r4d2}} & \texttt{\val{set-r6d2}} \\
-    \hline
-    3 & \texttt{\val{set-r4d3}} & \texttt{\val{set-r6d3}} \\
-    \hline
-    4 & \texttt{\val{set-r4d4}} & \texttt{\val{set-r6d4}} \\
-    \hline
-    5 & \texttt{\val{set-r4d5}} & \texttt{\val{set-r6d5}} \\
     \hline
 \end{tabularx}}
 \end{table}
@@ -1428,9 +1407,9 @@ Các tập thủ công và các tập chọn ngẫu nhiên được cố định
 
 Mỗi mô hình có một cấu hình duy nhất, cố định trước các lần chạy và dùng cho mọi tập meta-path. Không có thiết lập nào được tinh chỉnh theo từng tập hay theo kết quả thử nghiệm. Các thiết lập được chọn để vừa với một GPU \val{env-gpu-mem}~GB và để huấn luyện ổn định chứ không được dò tìm để đạt độ chính xác cao nhất. Bảng \ref{tab:settings} liệt kê các thiết lập chính. Các thiết lập đã nêu ở Mục 3.2 và 3.3 nên sẽ không được nhắc lại.
 
-So với bài báo gốc của HAN, đề án dùng tốc độ học nhỏ hơn (\val{han-set-lr} thay vì 0,005), không dùng suy giảm trọng số, dropout thấp hơn (\val{han-set-feat-drop} thay vì 0,6) và dừng sớm sau \val{han-set-patience} epoch thay vì 100. Vectơ nhúng của sản phẩm có \val{han-set-hidden} chiều gồm \val{han-set-num-heads} đầu chú ý \val{han-set-head-dim} chiều thay vì 8 đầu chú ý 8 chiều. GAT dùng cùng tốc độ học, dropout và số chiều này để phép so sánh giữa GAT và HAN chỉ khác nhau ở bộ mã hóa. Với Metapath2Vec, bài báo gốc dùng 1.000 bước đi dài 100 cho mỗi nút, cửa sổ 7 và vectơ nhúng 128 chiều. Đề án dùng \val{mtv-set-walks-per-node} bước đi dài \val{mtv-set-walk-length} cho mỗi sản phẩm và mỗi meta-path, cửa sổ \val{mtv-set-window} và vectơ nhúng \val{mtv-set-dim} chiều. Số bước đi nhỏ hơn để giảm chi phí, còn số chiều bằng với HAN để hai mô hình được so sánh trên cùng kích thước vectơ nhúng.
+So với bài báo gốc của HAN, đề án dùng tốc độ học nhỏ hơn (\val{han-set-lr} thay vì 0,005), không dùng suy giảm trọng số, dropout thấp hơn (\val{han-set-feat-drop} thay vì 0,6) và dừng sớm sau \val{han-set-patience} epoch thay vì 100. Vectơ nhúng của sản phẩm có \val{han-set-hidden} chiều gồm \val{han-set-num-heads} đầu chú ý \val{han-set-head-dim} chiều thay vì 8 đầu chú ý 8 chiều. GAT dùng cùng tốc độ học, dropout và số chiều này để phép so sánh giữa GAT và HAN chỉ khác nhau ở bộ mã hóa. Với metapath2vec, bài báo gốc dùng 1.000 bước đi dài 100 cho mỗi nút, cửa sổ 7 và vectơ nhúng 128 chiều. Đề án dùng \val{mtv-set-walks-per-node} bước đi dài \val{mtv-set-walk-length} cho mỗi sản phẩm và mỗi meta-path, cửa sổ \val{mtv-set-window} và vectơ nhúng \val{mtv-set-dim} chiều. Số bước đi nhỏ hơn để giảm chi phí, còn số chiều bằng với HAN để hai mô hình được so sánh trên cùng kích thước vectơ nhúng.
 
-Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá \val{han-set-min-delta} trong \val{han-set-patience} epoch, với Metapath2Vec là \val{mtv-set-patience} lần kiểm tra. Sau đó điểm lưu tốt nhất theo BPR xác thực được thử nghiệm một lần. Mọi lần chạy được báo cáo đều dừng sớm. HAN dừng ở epoch \val{han-stop-min}--\val{han-stop-max} trong tối đa \val{han-set-stage} epoch, GAT ở epoch \val{gat-stop-min}--\val{gat-stop-max} và Metapath2Vec sau \val{mtv-stop-min}--\val{mtv-stop-max} lượt qua các bước đi. Lần chạy GAT với seed \val{gat-rerun-seed} chạm mức trần \val{gat-cap} epoch nên được chạy lại với mức trần \val{gat-rerun-cap} và dừng ở epoch \val{gat-rerun-stop}.
+Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá \val{han-set-min-delta} trong \val{han-set-patience} epoch, với Metapath2Vec là \val{mtv-set-patience} lần kiểm tra. Sau đó điểm lưu tốt nhất theo BPR xác thực được thử nghiệm một lần. Mọi lần chạy được báo cáo đều dừng sớm. HAN dừng ở epoch \val{v3-han-stop-min}--\val{v3-han-stop-max} trong tối đa \val{han-set-stage} epoch, GAT ở epoch \val{gat-stop-min}--\val{gat-stop-max} và metapath2vec sau \val{v3-mtv-stop-min}--\val{v3-mtv-stop-max} lượt qua các bước đi. Lần chạy GAT với seed \val{gat-rerun-seed} chạm mức trần \val{gat-cap} epoch nên được chạy lại với mức trần \val{gat-rerun-cap} và dừng ở epoch \val{gat-rerun-stop}.
 
 \begin{table}[!htbp]
 \centering
@@ -1461,7 +1440,7 @@ Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá 
     \hline
     Dừng & Tối đa \val{han-set-stage} epoch. Dừng khi BPR xác thực không cải thiện quá \val{han-set-min-delta} trong \val{han-set-patience} epoch \\
     \hline
-    \multicolumn{2}{|l|}{\textit{Metapath2Vec}} \\
+    \multicolumn{2}{|l|}{\textit{metapath2vec}} \\
     \hline
     Bước đi & \val{mtv-set-walks-per-node} bước đi dài \val{mtv-set-walk-length} cho mỗi sản phẩm và mỗi meta-path \\
     \hline
@@ -1485,14 +1464,20 @@ Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá 
 \subsection*{4.3.3. Seed và kiểm định thống kê}
 \addcontentsline{toc}{subsection}{4.3.3. Seed và kiểm định thống kê}
 
-Phép chia được cố định nên seed chỉ thay đổi quá trình huấn luyện. Phép so sánh chính giữa \texttt{a1} và các tập thủ công cùng kích thước M5 và M6 được chạy với seed từ 1 đến 3 trong cả HAN và Metapath2Vec. GAT cũng được chạy với ba seed này. Các tập còn lại được chạy với seed 1. Qua ba seed, Hit@10 thử nghiệm của các lần chạy chính dao động nhiều nhất \val{main-hit-sd-max} theo độ lệch chuẩn. Vì vậy các chênh lệch nhỏ giữa những tập chỉ chạy với một seed nằm trong nhiễu giữa các seed.
+Phép chia được cố định nên seed chỉ thay đổi quá trình huấn luyện. Mỗi tập được huấn luyện trên HAN và metapath2vec với các seed từ 1 đến \val{v3-seeds}. GAT cũng được chạy với ba seed này. Đề án báo cáo trung bình cùng độ lệch chuẩn qua các seed. Seed 2 và 3 của \val{v3-later-sets} tập được chạy sau khi đã có kết quả seed 1, với cùng mã nguồn và cấu hình (Mục 4.3.4). Qua các seed, Hit@10 thử nghiệm của HAN dao động nhiều nhất \valt{v3-han-hit-sd-max} theo độ lệch chuẩn, với trung vị \val{v3-han-hit-sd-med}.
 
-Các tập chính được so sánh bằng kiểm định $t$ hai phía của Welch trên ba seed của mỗi bên \cite{welch1947generalization}. Kiểm định này không giả định hai bên có cùng phương sai. Với chỉ ba seed mỗi bên, kiểm định khó phát hiện các chênh lệch nhỏ nên mỗi chênh lệch cũng được nêu theo đơn vị độ lệch chuẩn giữa các seed. Chỉ Hit@10 lấy mẫu được cố định từ trước làm độ đo chính. Các độ đo khác và giá trị $p$ của chúng chỉ mang tính bổ trợ và không được hiệu chỉnh cho việc thực hiện nhiều phép so sánh. Mức độ tương quan giữa các kết quả được đo bằng hệ số tương quan Spearman với giá trị $p$ hoán vị từ \val{perm-shuffles} lần xáo trộn.
+Cả \val{v3-nsets} tập được so sánh theo trung bình của chúng. Trung bình của mỗi nhóm phụ thuộc vào việc nhóm đó có những kích thước nào: nhóm thủ công có M2 và M3 với \val{v3-size-min} meta-path còn nhóm tự động có ba tập $M = 6$. Vì vậy, phép so sánh còn đặt mỗi tập tự động cạnh mỗi tập thủ công có cùng số meta-path: \val{v3-han-4-hit-pairs} cặp với $M = 4$ (M5, M7 và M8 so với \texttt{a1}, \texttt{a2} và \texttt{c}) và \val{v3-han-6-hit-pairs} cặp với $M = 6$ (M6 so với \texttt{a1}, \texttt{a2} và \texttt{c}).
+
+Mỗi cặp được so sánh bằng kiểm định $t$ hai phía của Welch trên ba seed của mỗi bên \cite{welch1947generalization}. Kiểm định này không giả định hai bên có cùng phương sai. Với chỉ ba seed, một cặp không có $p < 0,05$ chưa chắc là hai tập ngang nhau. Các giá trị $p$ cũng không được hiệu chỉnh cho việc thực hiện nhiều phép so sánh. Vì Hit@10 lấy mẫu là độ đo duy nhất được cố định từ trước, các độ đo khác và giá trị $p$ của chúng chỉ mang tính bổ trợ. Mức độ tương quan giữa các kết quả được đo bằng hệ số tương quan Spearman với giá trị $p$ hoán vị từ \val{perm-shuffles} lần xáo trộn.
+
+Với mỗi mô hình, \emph{tập chọn theo xác thực} là tập có BPR xác thực trung bình thấp nhất trong \val{v3-nsets} tập. Đây là tập mà một người chỉ dựa vào dữ liệu xác thực sẽ chọn khi chưa biết kết quả thử nghiệm.
 
 \subsection*{4.3.4. Môi trường thực nghiệm}
 \addcontentsline{toc}{subsection}{4.3.4. Môi trường thực nghiệm}
 
 Mọi lần chạy dùng một GPU NVIDIA \val{env-gpu} (\val{env-gpu-mem}~GB) chạy Windows với Python \val{env-python}, PyTorch \val{env-torch} cho CUDA \val{env-cuda} và NumPy \val{env-numpy}. Phần tìm kiếm còn dùng thư viện Deep Graph Library \val{env-dgl} cho bước lan truyền đặc trưng, vốn chỉ chạy một lần và không dùng GPU. Các chương trình của cả hai bộ mã nguồn chạy trong cùng một môi trường conda. Trong bộ mã nguồn LMSPS, sẽ có một file bat giúp thực hiện chạy các lần tìm kiếm rồi kết hợp chúng thành các tập được chuyển giao. Trong bộ mã nguồn HAN, cũng có file bat tương tự giúp chạy thực nghiệm theo từng giai đoạn từ kiểm tra dữ liệu, dựng các đồ thị meta-path, huấn luyện các mô hình đến lập bảng kết quả.
+
+Giai đoạn seed bổ sung của tệp lệnh trong bộ mã nguồn HAN chạy seed 2 và 3 cho các tập liệt kê trong biến \texttt{HEADLINE}. Biến này chỉ gồm \texttt{a1} của hai kích thước cùng M5 và M6. Seed 2 và 3 của \val{v3-later-sets} tập còn lại được chạy sau bằng chính giai đoạn này, với \texttt{HEADLINE} được sửa tạm thời để liệt kê các tập đó. Bản sửa không nằm trong mã nguồn. Để chạy lại cả \val{v3-nsets} tập với ba seed, chỉ cần đặt \texttt{HEADLINE} thành danh sách \val{v3-nsets} tập. Giai đoạn này bỏ qua những lần chạy đã có mô hình lưu nên không ghi đè kết quả cũ. Toàn bộ \val{v3-runs-total} lần chạy được báo cáo của HAN và metapath2vec mất khoảng \val{v3-models-hours} giờ GPU: \val{v3-han-hours} giờ cho \val{v3-han-runs} lần chạy HAN và \val{v3-mtv-hours} giờ cho \val{v3-mtv-runs} lần chạy metapath2vec. GAT mất thêm \val{v3-gat-hours} giờ GPU cho \val{v3-gat-runs} lần chạy. Các kết quả đến từ commit \texttt{\val{repo-lmsps-commit}} của bộ mã nguồn LMSPS và commit \texttt{\val{v3-repo-han-commit}} của bộ mã nguồn HAN. Mã huấn luyện của bộ mã nguồn HAN không đổi kể từ commit \texttt{\val{repo-han-commit}} của các lần chạy đầu tiên. Các commit sau đó chỉ thêm nhật ký và kết quả của các lần chạy sau, cùng một số sửa đổi ở công cụ gợi ý và tài liệu.
 
 Phần tìm kiếm chạy ở chế độ buộc các kernel GPU luôn cho cùng một kết quả với cùng một đầu vào. Nhờ vậy seed quyết định hoàn toàn một lần chạy. Hai lần chạy thử với seed 1 trùng khớp về $\alpha$, về nhóm ứng viên cuối và ở cả \val{pilot-sets} tập được tính điểm. Việc huấn luyện HAN không lặp lại chính xác đến từng phần trên GPU nhưng khác biệt rất nhỏ. Một lần chạy lặp lại của HAN dừng ở cùng epoch tốt nhất với cùng BPR xác thực và cùng Hit@10 thử nghiệm.
 
@@ -1512,7 +1497,7 @@ Mỗi cạnh xác thực và thử nghiệm $(u, p)$ được xếp hạng so v�
 \end{equation}
 trong đó $[r \le 10]$ bằng 1 khi $r \le 10$ và bằng 0 trong trường hợp ngược lại. Hai độ đo được lấy trung bình trên \val{split-test} cạnh thử nghiệm. Hit@10 cho biết sản phẩm đúng có nằm trong mười sản phẩm đứng đầu hay không, còn NDCG@10 thưởng thêm cho các vị trí cao hơn. Như đã nêu ở Mục 1.5, mỗi lần xếp hạng chỉ có một sản phẩm liên quan nên Recall@10 bằng Hit@10 và Precision@10 bằng Hit@10 chia cho 10. Vì vậy hai độ đo này không được báo cáo riêng.
 
-Hit@10 lấy mẫu là độ đo chính đã được cố định từ trước. Tuy nhiên, khi so với \val{split-negatives} sản phẩm ngẫu nhiên thì một sản phẩm phổ biến dễ dàng thắng. Riêng mô hình gợi ý theo độ phổ biến đã đạt Hit@10 bằng \val{pop-hit}. Ngoài ra các độ đo lấy mẫu có thể xếp thứ tự các mô hình khác với phép xếp hạng toàn bộ \cite{krichene2022sampled}. Để kiểm tra, mỗi cạnh thử nghiệm còn được xếp hạng so với mọi sản phẩm mà người dùng của nó không có cạnh nối tới, tức gần như toàn bộ \val{after-products} sản phẩm. Trên phép xếp hạng toàn bộ này, đề án báo cáo Hit@10 theo cạnh và Recall@20 theo người dùng:
+Hit@10 lấy mẫu là độ đo chính đã được cố định từ trước. Tuy nhiên, khi so với \val{split-negatives} sản phẩm ngẫu nhiên thì một sản phẩm phổ biến dễ dàng thắng. Ngoài ra các độ đo lấy mẫu có thể xếp thứ tự các mô hình khác với phép xếp hạng toàn bộ \cite{krichene2022sampled}. Để kiểm tra, mỗi cạnh thử nghiệm còn được xếp hạng so với mọi sản phẩm mà người dùng của nó không có cạnh nối tới, tức gần như toàn bộ \val{after-products} sản phẩm. Trên phép xếp hạng toàn bộ này, đề án báo cáo Hit@10 theo cạnh và Recall@20 theo người dùng:
 
 \begin{equation}
   \mathrm{Recall@20}(u) = \frac{|P_u \cap T_{20}(u)|}{|P_u|}
@@ -1723,7 +1708,7 @@ Dịch vụ gợi ý được khởi động bằng tệp lệnh \texttt{recomme
 \end{tabularx}}
 \end{table}
 
-Mặc định dịch vụ phục vụ một kết quả đại diện cho mỗi loại tập meta-path. Ở mỗi kích thước 4 và 6 meta-path, HAN và Metapath2Vec được phục vụ trên tập \texttt{a1}, trên tập thủ công của phép so sánh chính (M5 hoặc M6) và trên một tập chọn ngẫu nhiên. GAT cũng được phục vụ cùng các mô hình này. Mọi kết quả đều là lần chạy với seed 1. Với mỗi mô hình và mỗi kích thước, tập chọn ngẫu nhiên được phục vụ là lần chọn đứng giữa trong năm lần chọn khi xếp theo hàm mất mát BPR xác thực của chính mô hình đó. Đó là một lần chọn điển hình chứ không phải lần chọn tốt nhất. HAN dùng lần chọn 4 với 4 meta-path và lần chọn 3 với 6 meta-path, còn Metapath2Vec dùng lần chọn 2 ở cả hai kích thước (Bảng \ref{tab:random}). Mô hình gợi ý theo độ phổ biến không được phục vụ mặc định vì nó gợi ý gần như cùng một danh sách sản phẩm phổ biến cho mọi người dùng. Khi cần, mô hình này cùng mọi kết quả khác có thể được phục vụ bằng một tùy chọn khi khởi động dịch vụ.
+Mặc định dịch vụ phục vụ một kết quả đại diện cho mỗi loại tập meta-path. Ở mỗi kích thước 4 và 6 meta-path, HAN và Metapath2Vec được phục vụ trên tập \texttt{a1}, trên tập thủ công của phép so sánh chính (M5 hoặc M6) và trên một tập chọn ngẫu nhiên. GAT cũng được phục vụ cùng các mô hình này. Mọi kết quả đều là lần chạy với seed 1. Với mỗi mô hình và mỗi kích thước, tập chọn ngẫu nhiên được phục vụ là lần chọn đứng giữa trong năm lần chọn khi xếp theo hàm mất mát BPR xác thực của chính mô hình đó. Đó là một lần chọn điển hình chứ không phải lần chọn tốt nhất. HAN dùng lần chọn 4 với 4 meta-path và lần chọn 3 với 6 meta-path, còn Metapath2Vec dùng lần chọn 2 ở cả hai kích thước. Mô hình gợi ý theo độ phổ biến không được phục vụ mặc định vì nó gợi ý gần như cùng một danh sách sản phẩm phổ biến cho mọi người dùng. Khi cần, mô hình này cùng mọi kết quả khác có thể được phục vụ bằng một tùy chọn khi khởi động dịch vụ.
 
 Danh sách gợi ý cho một người dùng được tính điểm như lúc huấn luyện và đánh giá. API (Application Programming Interface) tính điểm của người dùng với mọi sản phẩm bằng tích vô hướng ở công thức \eqref{eq:score} rồi giữ lại các sản phẩm có điểm cao nhất. Mặc định mọi sản phẩm mà người dùng đã nhận xét tích cực trong dữ liệu đều bị loại khỏi danh sách, kể cả các sản phẩm thuộc cạnh xác thực và cạnh thử nghiệm. Nhờ vậy danh sách cho thấy mô hình sẽ gợi ý gì tiếp theo chứ không cho biết mô hình có tìm lại được các sản phẩm bị giữ lại hay không. Khả năng đó đã được đo ở Mục 4.4. Các sản phẩm tương tự với một sản phẩm được xếp theo độ tương tự cosin giữa vectơ của chúng và vectơ của sản phẩm đó. Vectơ sản phẩm của mô hình gợi ý theo độ phổ biến chỉ có một chiều (Mục 3.3.4) nên phép tìm sản phẩm tương tự không áp dụng cho mô hình này. Các vectơ được đọc một lần khi khởi động nên mỗi truy vấn chỉ cần một phép nhân ma trận với vectơ trên \val{after-products} sản phẩm và không cần huấn luyện lại.
 
