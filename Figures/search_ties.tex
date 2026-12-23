@@ -22,7 +22,7 @@
       {Figures/search_ties_scores.dat};
     \addlegendentry{6 meta-path: \val{search-tie-seed1-6} tập trong ngưỡng $\delta$}
     \draw[black, dashed] (axis cs:0,0.010) -- (axis cs:211,0.010)
-      node[pos=0.3, above, font=\normalsize] {$\delta = \val{search-delta}$};
+      node[pos=0.3, above, font=\normalsize] {$\delta = \valt{search-delta}$};
   \end{axis}
   \begin{axis}[
       at={(scores.below south west)}, anchor=above north west, yshift=-0.45cm,
@@ -36,7 +36,7 @@
         legend columns=1},
       legend cell align=left, axis line style={black}, tick style={black}]
     \addplot[fill=black, draw=black] table[x=size, y=own] {Figures/search_ties_picks.dat};
-    \addlegendentry{tập thắng của từng lần chạy}
+    \addlegendentry{tập tốt nhất của từng lần chạy}
     \addplot[fill=black!35, draw=black] table[x=size, y=vote] {Figures/search_ties_picks.dat};
     \addlegendentry{bỏ phiếu}
     \addplot[fill=white, draw=black, error bars/.cd, y dir=both, y explicit,
