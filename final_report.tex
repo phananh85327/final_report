@@ -634,17 +634,17 @@ Xuất phát từ nhu cầu giảm bớt công sức của chuyên gia trong vi�
 
 Nghiên cứu về hệ thống gợi ý trên HIN và các kỹ thuật khám phá meta-path đã thu hút sự quan tâm lớn của cộng đồng học thuật trong những năm gần đây. Để làm rõ bối cảnh và giá trị của đề tài, các công trình nghiên cứu liên quan được phân tích theo các hướng tiếp cận chính và đúc kết thành khoảng trống nghiên cứu như sau:
 
-\subsection*{1.2.1. Hệ thống đề xuất dựa trên HIN}
-\addcontentsline{toc}{subsection}{1.2.1. Hệ thống đề xuất dựa trên HIN}
+\subsection*{1.2.1. Hệ thống gợi ý dựa trên HIN}
+\addcontentsline{toc}{subsection}{1.2.1. Hệ thống gợi ý dựa trên HIN}
 
-Trước sự hạn chế của các đồ thị đồng nhất trong việc biểu diễn dữ liệu thương mại điện tử thực tế, HIN ngày càng được quan tâm và sử dụng trong các hệ thống gợi ý \cite{yan2021attention}. Nhiều nghiên cứu đã khai thác HIN thông qua các mô hình học máy dựa trên ngữ cảnh meta-path. Tiêu biểu là mô hình MCRec do Hu và cộng sự đề xuất, dùng cơ chế đồng chú ý (co-attention) để kết hợp ngữ cảnh dựa trên meta-path của người dùng và sản phẩm, từ đó cải thiện chất lượng gợi ý \cite{hu2018leveraging}. Sau đó, Mu và Zha giới thiệu mô hình FHRec, dùng mạng nơ-ron đồ thị cho thông tin bậc một và tổng hợp ngữ nghĩa theo meta-path cho thông tin bậc cao, rồi dung hợp hai loại thông tin này để gợi ý \cite{mu2021fhrec}. Cả hai mô hình đều dùng một tập meta-path được chọn sẵn \cite{hu2018leveraging, mu2021fhrec}.
+Trước sự hạn chế của các đồ thị đồng nhất trong việc biểu diễn dữ liệu thương mại điện tử thực tế, HIN ngày càng được quan tâm và sử dụng trong các hệ thống gợi ý \cite{yan2021attention}. Nhiều nghiên cứu đã khai thác HIN thông qua các mô hình học máy dựa trên ngữ cảnh meta-path. Tiêu biểu là mô hình MCRec do Hu và cộng sự đề xuất. Mô hình này dùng cơ chế đồng chú ý (co-attention) giúp các biểu diễn của người dùng, sản phẩm và ngữ cảnh meta-path bổ trợ lẫn nhau, từ đó nâng cao chất lượng gợi ý \cite{hu2018leveraging}. Sau đó, Mu và Zha giới thiệu mô hình FHRec, dùng mạng nơ-ron đồ thị cho thông tin bậc một và tổng hợp ngữ nghĩa theo meta-path cho thông tin bậc cao, rồi dung hợp hai loại thông tin này để gợi ý \cite{mu2021fhrec}. Cả hai mô hình đều dùng một tập meta-path được chọn sẵn \cite{hu2018leveraging, mu2021fhrec}.
 
 \subsection*{1.2.2. Sự phát triển của mô hình HAN}
 \addcontentsline{toc}{subsection}{1.2.2. Sự phát triển của mô hình HAN}
 
 Mô hình HAN được Wang và cộng sự đề xuất năm 2019. Theo các tác giả, đây là công trình đầu tiên nghiên cứu mạng nơ-ron đồ thị dị thể dựa trên cơ chế chú ý \cite{wang2019heterogeneous}. HAN áp dụng cơ chế chú ý phân cấp (hierarchical attention) gồm cấp độ nút (node-level attention) và cấp độ ngữ nghĩa (semantic-level attention). Ở cấp độ nút, mô hình đánh giá và gán trọng số khác nhau cho các nút láng giềng theo một meta-path cụ thể. Trong khi đó, cấp độ ngữ nghĩa tự động học cách dung hợp thông tin từ nhiều meta-path khác nhau để tạo ra vectơ nhúng (embedding) cuối cùng \cite{wang2019heterogeneous}.
 
-Sau HAN, nhiều mô hình khác cũng dùng cơ chế chú ý trên các meta-path. HGRec tổng hợp các nút láng giềng nhiều bước theo meta-path và dung hợp nhiều meta-path bằng cơ chế chú ý \cite{shi2020hgrec}. AMERec của Yan và cộng sự xét cả sự khác biệt về ngữ nghĩa giữa các meta-path và sự khác biệt về ảnh hưởng giữa các cặp láng giềng trong từng meta-path cho bài toán dự đoán điểm đánh giá \cite{yan2021attention}. Tuy nhiên, các mô hình này đều nhận một tập meta-path cho sẵn làm đầu vào \cite{wang2019heterogeneous, shi2020hgrec, yan2021attention}. Theo Ning và cộng sự, các tập này thường được chọn thủ công dựa trên kiến thức của chuyên gia, trong khi độ phức tạp của việc tìm tập meta-path tốt nhất tăng theo cấp số mũ theo độ dài của meta-path, nên việc chọn đúng là rất khó \cite{ning2022automatic}.
+Sau HAN, nhiều mô hình khác cũng dùng cơ chế chú ý trên các meta-path. HGRec tổng hợp các nút láng giềng nhiều bước theo meta-path và dung hợp nhiều meta-path bằng cơ chế chú ý \cite{shi2020hgrec}. AMERec của Yan và cộng sự xét cả sự khác biệt về ngữ nghĩa giữa các meta-path và sự khác biệt về ảnh hưởng giữa các cặp láng giềng trong từng meta-path cho bài toán dự đoán điểm đánh giá \cite{yan2021attention}. Tuy nhiên, các mô hình này đều nhận một tập meta-path cho sẵn làm đầu vào \cite{wang2019heterogeneous, shi2020hgrec, yan2021attention}. Theo Ning và cộng sự, các tập này thường được chọn thủ công dựa trên kiến thức của chuyên gia. Việc chọn đúng rất khó vì độ phức tạp của việc tìm tập meta-path tốt nhất tăng theo hàm mũ của độ dài và số lượng meta-path \cite{ning2022automatic}.
 
 \subsection*{1.2.3. Bài toán khám phá và lựa chọn meta-path tự động}
 \addcontentsline{toc}{subsection}{1.2.3. Bài toán khám phá và lựa chọn meta-path tự động}
@@ -725,7 +725,7 @@ Từ khoảng trống nghiên cứu trên, đề án điều chỉnh phương ph
 
 Hệ thống gợi ý là một hướng nghiên cứu thuộc lĩnh vực học máy và khai phá dữ liệu, nhằm dự đoán sở thích, mức độ quan tâm hoặc đánh giá mà một người dùng cụ thể sẽ dành cho một sản phẩm hoặc dịch vụ. Trong thương mại điện tử hiện đại, khối lượng hàng hóa và nội dung số ngày càng lớn nên các hệ thống gợi ý đã trở thành một công cụ quan trọng. Chúng giúp giảm tình trạng quá tải thông tin đối với người tiêu dùng. Gợi ý cá nhân hóa có lợi cho cả hai phía: doanh nghiệp có thể tăng doanh số, còn khách hàng dễ tìm được nội dung phù hợp hơn \cite{rendle2009bpr}.
 
-Về mặt bản chất, quá trình gợi ý là việc ánh xạ thông tin từ không gian người dùng và không gian sản phẩm để tính một điểm số phù hợp cho từng cặp người dùng và sản phẩm. Khi người dùng chấm điểm sản phẩm, điểm họ cho được coi là phản hồi trực tiếp. Tuy nhiên, trong thực tế phần lớn phản hồi là phản hồi ngầm (như lượt nhấp hay lượt mua), vốn chỉ cho biết các tương tác tích cực. Khi đó, bài toán gợi ý được phát biểu thành bài toán xếp hạng cá nhân hóa, trong đó các sản phẩm được xếp hạng riêng cho từng người dùng \cite{rendle2009bpr}. Đề án xét dạng bài toán này, với các nhận xét tích cực được coi là tương tác giữa người dùng và sản phẩm. Khi dữ liệu được biểu diễn dưới dạng đồ thị, bài toán tương ứng với việc dự đoán liên kết giữa nút người dùng và nút sản phẩm.
+Về mặt bản chất, quá trình gợi ý là việc ánh xạ thông tin từ không gian người dùng và không gian sản phẩm để tính một điểm số phù hợp cho từng cặp người dùng và sản phẩm. Khi người dùng chấm điểm sản phẩm, điểm họ cho được coi là phản hồi tường minh (explicit feedback). Tuy nhiên, trong thực tế phần lớn phản hồi là phản hồi ngầm (implicit feedback) như lượt nhấp hay lượt mua, vốn chỉ cho biết các tương tác tích cực. Khi đó, bài toán gợi ý được phát biểu thành bài toán xếp hạng cá nhân hóa, trong đó các sản phẩm được xếp hạng riêng cho từng người dùng \cite{rendle2009bpr}. Đề án xét dạng bài toán này, với các nhận xét tích cực được coi là tương tác giữa người dùng và sản phẩm. Khi dữ liệu được biểu diễn dưới dạng đồ thị, bài toán tương ứng với việc dự đoán liên kết giữa nút người dùng và nút sản phẩm.
 
 Dựa trên cách tính điểm số, các hệ thống gợi ý truyền thống thường được phân loại thành các hướng tiếp cận chủ đạo sau:
 
@@ -737,7 +737,7 @@ Dựa trên cách tính điểm số, các hệ thống gợi ý truyền thốn
     \item \textbf{Hệ thống gợi ý lai:} Nhằm khắc phục những điểm yếu cố hữu của từng phương pháp, hệ thống lai kết hợp lọc cộng tác và lọc dựa trên nội dung. Các cách kết hợp phổ biến gồm gán trọng số cho điểm số của từng phương pháp rồi cộng lại, xếp tầng các phương pháp hoặc dùng đầu ra của mô hình này làm đầu vào cho mô hình kia. Nhờ đó, hệ thống lai có thể cá nhân hóa tốt hơn và giảm ảnh hưởng của việc thiếu hụt dữ liệu.
 \end{itemize}
 
-Mặc dù các phương pháp truyền thống đã đạt được những thành tựu nhất định, phần lớn chúng chỉ dùng ma trận tương tác giữa người dùng và sản phẩm (có thể kèm theo thuộc tính của từng đối tượng) mà không mô hình hóa trực tiếp quan hệ giữa các đối tượng với nhau. Trong thực tế môi trường thương mại điện tử, mạng lưới tương tác phức tạp hơn rất nhiều. Người dùng không chỉ “mua” mà còn “xem”, “đưa vào giỏ hàng” hay “đánh giá” sản phẩm. Các sản phẩm thì liên kết với nhau qua các quan hệ như “cùng danh mục”, “cùng thương hiệu” hoặc “được gợi ý mua kèm”.
+Mặc dù các phương pháp truyền thống đã đạt được những thành tựu nhất định, phần lớn chúng chỉ dùng ma trận tương tác giữa người dùng và sản phẩm (có thể kèm theo thuộc tính của từng đối tượng) mà không mô hình hóa trực tiếp quan hệ giữa các đối tượng với nhau. Trong môi trường thương mại điện tử thực tế, mạng lưới tương tác phức tạp hơn rất nhiều. Người dùng không chỉ “mua” mà còn “xem”, “đưa vào giỏ hàng” hay “đánh giá” sản phẩm. Các sản phẩm thì liên kết với nhau qua các quan hệ như “cùng danh mục”, “cùng thương hiệu” hoặc “được gợi ý mua kèm”.
 
 Việc thu gọn một hệ sinh thái dữ liệu phức tạp thành một ma trận tương tác đơn giản có thể đánh mất nhiều thông tin về cấu trúc và ngữ nghĩa. Biểu diễn dữ liệu dưới dạng HIN cho phép giữ lại các loại đối tượng và quan hệ này. Nhờ đó, các phương pháp gợi ý dựa trên HIN có thể giúp giảm khó khăn do dữ liệu thưa và khởi đầu lạnh \cite{yan2021attention}. Cấu trúc này và khái niệm meta-path sẽ được định nghĩa và phân tích trong Mục 2.2.
 
@@ -775,11 +775,11 @@ Cho một nút $i$ và một meta-path $\Phi$, tập láng giềng theo meta-pat
 Trong đề án, mọi meta-path đều bắt đầu và kết thúc tại nút sản phẩm, để mỗi meta-path cho một đồ thị trên tập sản phẩm. Ba meta-path tiêu biểu là:
 
 \begin{itemize}
-    \item \textbf{Meta-path PUP} ($P \rightarrow U \rightarrow P$): nối hai sản phẩm được cùng một người dùng đánh giá tích cực. Về ngữ nghĩa, những khách hàng quan tâm đến sản phẩm này cũng quan tâm đến sản phẩm kia. Meta-path này mô phỏng phương pháp lọc cộng tác dựa trên sản phẩm trên không gian đồ thị.
+    \item \textbf{Meta-path PUP} ($P \rightarrow U \rightarrow P$): nối hai sản phẩm được cùng một người dùng đánh giá tích cực. Về ngữ nghĩa, những khách hàng quan tâm đến sản phẩm này cũng quan tâm đến sản phẩm kia. Meta-path này gần với ý tưởng của lọc cộng tác dựa trên sản phẩm.
 
     \item \textbf{Meta-path PCP} ($P \rightarrow C \rightarrow P$): nối hai sản phẩm thuộc cùng một danh mục lá. Về ngữ nghĩa, đây là hai sản phẩm cùng loại. Meta-path này giúp mở rộng phạm vi gợi ý dựa trên thuộc tính của sản phẩm, gần với ý tưởng của lọc dựa trên nội dung.
 
-    \item \textbf{Meta-path PP} ($P \rightarrow P$): nối hai sản phẩm thường được mua kèm. Đây là meta-path có độ dài bằng một, dùng trực tiếp cho quan hệ mua kèm.
+    \item \textbf{Meta-path PP} ($P \rightarrow P$): nối hai sản phẩm thường được mua kèm. Đây là meta-path có độ dài bằng một, tức chính là quan hệ mua kèm.
 \end{itemize}
 
 Việc định nghĩa rõ ràng cấu trúc HIN và các meta-path là cơ sở để các mô hình như HAN phân biệt và tổng hợp thông tin theo từng loại ngữ nghĩa, như trình bày ở mục tiếp theo.
@@ -827,7 +827,7 @@ Vectơ nhúng của nút $i$ theo meta-path $\Phi$ là tổng có trọng số c
   \mathbf{z}^{\Phi}_i = \sigma\Bigl(\sum_{j \in \mathcal{N}^{\Phi}_i} \alpha^{\Phi}_{ij} \cdot \mathbf{h}'_j\Bigr)
 \end{equation}
 
-Vì đồ thị dị thể có tính phi tỉ lệ nên dữ liệu có phương sai lớn. Do đó HAN mở rộng chú ý cấp độ nút thành chú ý đa đầu (multi-head attention) để việc huấn luyện ổn định hơn. Phép chú ý được lặp lại $K$ lần và các vectơ nhúng thu được sẽ được nối với nhau \cite{wang2019heterogeneous}:
+Vì đồ thị dị thể có tính phi tỉ lệ (scale-free) nên dữ liệu có phương sai lớn. Do đó HAN mở rộng chú ý cấp độ nút thành chú ý đa đầu (multi-head attention) để việc huấn luyện ổn định hơn. Phép chú ý được lặp lại $K$ lần và các vectơ nhúng thu được sẽ được nối với nhau \cite{wang2019heterogeneous}:
 \begin{equation}
   \mathbf{z}^{\Phi}_i = \mathop{\Big\Vert}\limits_{k=1}^{K} \sigma\Bigl(\sum_{j \in \mathcal{N}^{\Phi}_i} \alpha^{\Phi,k}_{ij} \cdot \mathbf{h}'_j\Bigr)
 \end{equation}
@@ -854,7 +854,7 @@ Trọng số $\beta_{\Phi_m}$ có thể được hiểu là mức đóng góp c�
 \subsection*{2.3.4. Huấn luyện và đặc điểm của mô hình}
 \addcontentsline{toc}{subsection}{2.3.4. Huấn luyện và đặc điểm của mô hình}
 
-Vectơ nhúng cuối cùng có thể được dùng cho nhiều bài toán, mỗi bài toán sẽ có một hàm mất mát riêng. Trong bài báo gốc, HAN được huấn luyện cho bài toán phân loại nút bán giám sát bằng hàm mất mát entropy chéo trên các nút có nhãn \cite{wang2019heterogeneous}. Các tác giả cũng nêu ba đặc điểm của mô hình \cite{wang2019heterogeneous}. Thứ nhất, các phép chú ý có thể được tính độc lập trên từng nút và từng meta-path nên độ phức tạp tổng thể tăng tuyến tính theo số nút và số cặp nút được nối qua meta-path. Thứ hai, các tham số chú ý được dùng chung cho toàn đồ thị nên số tham số không phụ thuộc vào kích thước đồ thị và mô hình có thể tạo vectơ nhúng cho cả những nút chưa xuất hiện khi huấn luyện. Thứ ba, các hệ số chú ý giúp diễn giải mô hình vì chúng cho biết nút nào và meta-path nào đóng góp nhiều hay ít cho kết quả.
+Vectơ nhúng cuối cùng có thể được dùng cho nhiều bài toán, mỗi bài toán sẽ có một hàm mất mát riêng. Trong bài báo gốc, HAN được huấn luyện cho bài toán phân loại nút bán giám sát bằng hàm mất mát entropy chéo trên các nút có nhãn \cite{wang2019heterogeneous}. Các tác giả cũng nêu các đặc điểm của mô hình, trong đó có ba điểm sau \cite{wang2019heterogeneous}. Thứ nhất, các phép chú ý có thể được tính độc lập trên từng nút và từng meta-path nên mô hình dễ chạy song song. Độ phức tạp tổng thể tăng tuyến tính theo số nút và số cặp nút được nối qua meta-path. Thứ hai, các tham số chú ý được dùng chung cho toàn đồ thị nên số tham số không phụ thuộc vào kích thước đồ thị và mô hình có thể tạo vectơ nhúng cho cả những nút chưa xuất hiện khi huấn luyện. Thứ ba, các hệ số chú ý giúp diễn giải mô hình vì chúng cho biết nút nào và meta-path nào đóng góp nhiều hay ít cho kết quả.
 
 Trong đề án này HAN không được dùng để phân loại nút mà để học vectơ nhúng của các nút sản phẩm cho bài toán gợi ý. Vì mọi meta-path trong đề án đều bắt đầu và kết thúc tại nút sản phẩm (Mục 2.2) nên mỗi meta-path cho một đồ thị trên tập sản phẩm. HAN tổng hợp thông tin trên các đồ thị này. Hàm mất mát phân loại được thay bằng hàm mất mát Bayesian Personalized Ranking (BPR) cho bài toán xếp hạng \cite{rendle2009bpr}. Chi tiết sẽ được trình bày rõ hơn ở Chương 3.
 
@@ -866,7 +866,7 @@ Trong đề án này HAN không được dùng để phân loại nút mà để
 
 metapath2vec là phương pháp học biểu diễn cho các nút của HIN do Dong và cộng sự đề xuất \cite{dong2017metapath2vec}. Cho một HIN $G = (V, E)$, mục tiêu là học một ma trận $\mathbf{X} \in \mathbb{R}^{|V| \times d}$, trong đó hàng thứ $v$ (ký hiệu $\mathbf{X}_v$) là vectơ $d$ chiều biểu diễn nút $v$. Các nút thuộc mọi loại được ánh xạ vào cùng một không gian và các vectơ nhúng có thể được dùng làm đầu vào cho những bài toán khác như phân loại nút, phân cụm hay tìm kiếm nút tương tự \cite{dong2017metapath2vec}. Khác với HAN, metapath2vec không dùng đặc trưng của nút mà chỉ học từ cấu trúc của mạng.
 
-Ý tưởng của metapath2vec bắt nguồn từ mô hình word2vec trong xử lý ngôn ngữ. Trên đồ thị đồng nhất, DeepWalk và node2vec dùng cơ chế các bước đi ngẫu nhiên để tạo ra những chuỗi nút giống như các câu trong một văn bản rồi dùng mô hình skip-gram để học vectơ của mỗi nút sao cho dự đoán được các nút lân cận của nút đó trong chuỗi \cite{dong2017metapath2vec}. metapath2vec mở rộng cách làm này cho HIN bằng hai thành phần: bước đi ngẫu nhiên theo meta-path và mô hình skip-gram dị thể.
+Ý tưởng của metapath2vec bắt nguồn từ mô hình word2vec trong xử lý ngôn ngữ. Trên đồ thị đồng nhất, DeepWalk và node2vec dùng các bước đi ngẫu nhiên để tạo ra những chuỗi nút giống như các câu trong một văn bản rồi dùng mô hình skip-gram để học vectơ của mỗi nút sao cho dự đoán được các nút lân cận của nút đó trong chuỗi \cite{dong2017metapath2vec}. metapath2vec mở rộng cách làm này cho HIN bằng hai thành phần: bước đi ngẫu nhiên theo meta-path và mô hình skip-gram dị thể.
 
 \subsection*{2.4.2. Bước đi ngẫu nhiên theo meta-path}
 \addcontentsline{toc}{subsection}{2.4.2. Bước đi ngẫu nhiên theo meta-path}
@@ -966,7 +966,7 @@ trong đó $\alpha^{k}_{ij}$ là hệ số chú ý của cơ chế thứ $k$ và
 
 Các tác giả nêu ba ưu điểm chính của tầng chú ý đồ thị \cite{velickovic2018graph}. Thứ nhất, tầng này hiệu quả về tính toán vì phép chú ý có thể được tính song song trên mọi cạnh và đặc trưng đầu ra có thể được tính song song trên mọi nút. Thứ hai, GAT có thể gán mức độ quan trọng khác nhau cho các nút trong cùng một tập láng giềng, điều mà mạng tích chập đồ thị không làm được. Các trọng số chú ý cũng giúp diễn giải mô hình. Thứ ba, cơ chế chú ý được dùng chung cho mọi cạnh và không cần biết trước toàn bộ cấu trúc đồ thị nên mô hình áp dụng được cho học quy nạp kể cả trên những đồ thị chưa xuất hiện khi huấn luyện.
 
-Trong đề án, GAT là mô hình cơ sở không dùng meta-path. Mô hình chạy trên một đồ thị gồm mọi quan hệ của HIN: mua kèm, sản phẩm thuộc danh mục lá, cha và con giữa các danh mục, cùng các nhận xét tích cực trong tập huấn luyện. Mô hình bỏ qua loại nút, ngoại trừ một phép chiếu đặc trưng đầu vào riêng cho từng loại nút. Vectơ của người dùng và của sản phẩm cùng được tạo ra từ mạng này và được huấn luyện bằng hàm mất mát BPR \cite{rendle2009bpr}. Cách dùng này khác với thực nghiệm của HAN trong đó GAT được chạy trên đồ thị của từng meta-path và kết quả tốt nhất được báo cáo \cite{wang2019heterogeneous}. Phép so sánh với GAT cho biết các meta-path có giúp ích hay không so với một mô hình học trực tiếp trên toàn bộ đồ thị. Chi tiết sẽ được trình bày rõ hơn ở Chương 3.
+Trong đề án, GAT là mô hình cơ sở không dùng meta-path. Mô hình chạy trên một đồ thị gồm mọi quan hệ của HIN: mua kèm, sản phẩm thuộc danh mục lá, cha và con giữa các danh mục, cùng các nhận xét tích cực trong tập huấn luyện. Mô hình bỏ qua loại nút, ngoại trừ một phép chiếu đặc trưng đầu vào riêng cho từng loại nút. Vectơ của người dùng và của sản phẩm cùng được tạo ra từ mạng này và được huấn luyện bằng hàm mất mát BPR \cite{rendle2009bpr}. Cách dùng này khác với thực nghiệm trong bài báo gốc của HAN, nơi GAT được chạy trên đồ thị của từng meta-path và kết quả tốt nhất được báo cáo \cite{wang2019heterogeneous}. Kết quả của GAT cho biết một mô hình học trực tiếp trên toàn bộ đồ thị đạt được đến đâu khi không dùng meta-path. Chi tiết sẽ được trình bày rõ hơn ở Chương 3.
 
 \clearpage
 
@@ -1170,7 +1170,7 @@ Mục này trình bày cách các tập meta-path được đưa vào hai mô h�
     \hline
     \multicolumn{3}{|l|}{\textit{GAT}} \\
     \hline
-    Trong thực nghiệm của HAN, GAT chạy trên đồ thị của từng meta-path & Không phân biệt loại nút, chạy trên mọi quan hệ cùng lúc và không dùng meta-path & Mô hình cơ sở đồng nhất cho biết meta-path có giúp ích hay không \\
+    Trong thực nghiệm của HAN, GAT chạy trên đồ thị của từng meta-path & Không phân biệt loại nút, chạy trên mọi quan hệ cùng lúc và không dùng meta-path & Mô hình cơ sở đồng nhất cho biết kết quả đạt được khi không dùng meta-path \\
     \hline
 \end{tabularx}}
 \end{table}
