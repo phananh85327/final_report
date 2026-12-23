@@ -18,6 +18,8 @@
 % Vietnamese words are not hyphenated and names like metapath2vec cannot break, so a line can run
 % over the margin. This lets TeX stretch the spaces a little more, only in such paragraphs.
 \setlength{\emergencystretch}{1em}
+% The last line of a paragraph does not stand alone at the top of a page.
+\widowpenalty=10000
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{cite}   % sorts the numbers of a multiple citation
@@ -649,7 +651,7 @@ Sau HAN, nhiều mô hình khác cũng dùng cơ chế chú ý trên các meta-p
 
 Nhận thấy hạn chế của việc lựa chọn meta-path thủ công, nhiều nghiên cứu đã hướng tới việc tự động hóa quá trình này. Zhu và cộng sự đề xuất truy vấn top-$k$ meta-path: với hai nút cho trước, phương pháp tìm $k$ meta-path quan trọng nhất nối hai nút đó, dựa trên một hàm đánh giá kết hợp tần suất và độ hiếm của meta-path, cùng một khung xử lý nhiều bước để sớm loại bỏ những meta-path không thể nằm trong kết quả \cite{zhu2020topk}. Phương pháp này cho biết quan hệ giữa hai nút cụ thể, chứ không chọn một tập meta-path cho mô hình.
 
-Cho bài toán gợi ý, Ning và cộng sự đề xuất RMS (Reinforcement learning-based Meta-path Selection) dùng học tăng cường để mở rộng dần các meta-path và đánh giá chúng dựa trên kết quả của chính mô hình gợi ý \cite{ning2022automatic}. Trong thực nghiệm của các tác giả, các tập meta-path do RMS tìm được luôn tốt hơn các tập tìm được bằng tìm kiếm ngẫu nhiên hoặc tìm kiếm tham lam và cũng tốt hơn các tập meta-path thủ công được đem ra so sánh. Tuy nhiên, cách đánh giá này đòi hỏi huấn luyện mô hình gợi ý nhiều lần, nên các tác giả đề xuất thêm một chiến lược dừng sớm nhằm để rút ngắn thời gian huấn luyện \cite{ning2022automatic}.
+Cho bài toán gợi ý, Ning và cộng sự đề xuất RMS (Reinforcement learning-based Meta-path Selection) dùng học tăng cường để mở rộng dần các meta-path và đánh giá chúng dựa trên kết quả của chính mô hình gợi ý \cite{ning2022automatic}. Trong thực nghiệm của các tác giả, các tập meta-path do RMS tìm được luôn tốt hơn các tập tìm được bằng tìm kiếm ngẫu nhiên hoặc tìm kiếm tham lam và cũng tốt hơn các tập meta-path thủ công được đem ra so sánh. Tuy nhiên, cách đánh giá này đòi hỏi huấn luyện mô hình gợi ý nhiều lần, nên các tác giả đề xuất thêm một chiến lược dừng sớm nhằm rút ngắn thời gian huấn luyện \cite{ning2022automatic}.
 
 Gần đây hơn, Li và cộng sự đề xuất LMSPS (Long-range Meta-path Search through Progressive Sampling) \cite{li2024longrange}. Vì số meta-path tăng theo cấp số mũ khi số bước tối đa tăng, LMSPS xây dựng một không gian tìm kiếm gồm mọi meta-path liên quan đến loại nút mục tiêu rồi dùng thuật toán lấy mẫu lũy tiến để thu hẹp dần không gian này. Giai đoạn tìm kiếm chỉ huấn luyện một siêu mạng, sau đó mô hình được huấn luyện lại với một số lượng cố định các meta-path hiệu quả nhất \cite{li2024longrange}. LMSPS đã được kiểm chứng trên các đồ thị dị thể quy mô lớn, nhưng cho bài toán phân loại nút. Trên mô hình của chính LMSPS, các meta-path tìm được cho kết quả tốt hơn rõ rệt so với các meta-path chọn ngẫu nhiên. Khi áp dụng cho HAN, Li và cộng sự so sánh các meta-path tìm được với tập meta-path gốc được chọn thủ công của HAN rồi ghi nhận kết quả được cải thiện \cite[Bảng 4]{li2024longrange}.
 
@@ -773,9 +775,9 @@ Cho một nút $i$ và một meta-path $\Phi$, tập láng giềng theo meta-pat
 Trong đề án, mọi meta-path đều bắt đầu và kết thúc tại nút sản phẩm, để mỗi meta-path cho một đồ thị trên tập sản phẩm. Ba meta-path tiêu biểu là:
 
 \begin{itemize}
-    \item \textbf{Meta-path PUP} ($P \rightarrow U \rightarrow P$): nối hai sản phẩm được cùng một người dùng đánh giá tích cực. Ngữ nghĩa của nó là những khách hàng quan tâm đến sản phẩm này cũng quan tâm đến sản phẩm kia. Meta-path này mô phỏng phương pháp lọc cộng tác dựa trên sản phẩm trên không gian đồ thị.
+    \item \textbf{Meta-path PUP} ($P \rightarrow U \rightarrow P$): nối hai sản phẩm được cùng một người dùng đánh giá tích cực. Về ngữ nghĩa, những khách hàng quan tâm đến sản phẩm này cũng quan tâm đến sản phẩm kia. Meta-path này mô phỏng phương pháp lọc cộng tác dựa trên sản phẩm trên không gian đồ thị.
 
-    \item \textbf{Meta-path PCP} ($P \rightarrow C \rightarrow P$): nối hai sản phẩm thuộc cùng một danh mục lá. Ngữ nghĩa của nó là hai sản phẩm cùng loại. Meta-path này giúp mở rộng phạm vi gợi ý dựa trên thuộc tính của sản phẩm, gần với ý tưởng của lọc dựa trên nội dung.
+    \item \textbf{Meta-path PCP} ($P \rightarrow C \rightarrow P$): nối hai sản phẩm thuộc cùng một danh mục lá. Về ngữ nghĩa, đây là hai sản phẩm cùng loại. Meta-path này giúp mở rộng phạm vi gợi ý dựa trên thuộc tính của sản phẩm, gần với ý tưởng của lọc dựa trên nội dung.
 
     \item \textbf{Meta-path PP} ($P \rightarrow P$): nối hai sản phẩm thường được mua kèm. Đây là meta-path có độ dài bằng một, dùng trực tiếp cho quan hệ mua kèm.
 \end{itemize}
@@ -864,7 +866,7 @@ Trong đề án này HAN không được dùng để phân loại nút mà để
 
 metapath2vec là phương pháp học biểu diễn cho các nút của HIN do Dong và cộng sự đề xuất \cite{dong2017metapath2vec}. Cho một HIN $G = (V, E)$, mục tiêu là học một ma trận $\mathbf{X} \in \mathbb{R}^{|V| \times d}$, trong đó hàng thứ $v$ (ký hiệu $\mathbf{X}_v$) là vectơ $d$ chiều biểu diễn nút $v$. Các nút thuộc mọi loại được ánh xạ vào cùng một không gian và các vectơ nhúng có thể được dùng làm đầu vào cho những bài toán khác như phân loại nút, phân cụm hay tìm kiếm nút tương tự \cite{dong2017metapath2vec}. Khác với HAN, metapath2vec không dùng đặc trưng của nút mà chỉ học từ cấu trúc của mạng.
 
-Ý tưởng của metapath2vec bắt nguồn từ mô hình word2vec trong xử lý ngôn ngữ. Trên đồ thị đồng nhất, DeepWalk và node2vec dùng cơ chế các bước đi ngẫu nhiên để tạo ra những chuỗi nút giống như các câu trong một văn bản rồi dùng mô hình skip-gram để học vectơ của mỗi nút sao cho dự đoán được các nút lân cận của nó trong chuỗi \cite{dong2017metapath2vec}. metapath2vec mở rộng cách làm này cho HIN bằng hai thành phần: bước đi ngẫu nhiên theo meta-path và mô hình skip-gram dị thể.
+Ý tưởng của metapath2vec bắt nguồn từ mô hình word2vec trong xử lý ngôn ngữ. Trên đồ thị đồng nhất, DeepWalk và node2vec dùng cơ chế các bước đi ngẫu nhiên để tạo ra những chuỗi nút giống như các câu trong một văn bản rồi dùng mô hình skip-gram để học vectơ của mỗi nút sao cho dự đoán được các nút lân cận của nút đó trong chuỗi \cite{dong2017metapath2vec}. metapath2vec mở rộng cách làm này cho HIN bằng hai thành phần: bước đi ngẫu nhiên theo meta-path và mô hình skip-gram dị thể.
 
 \subsection*{2.4.2. Bước đi ngẫu nhiên theo meta-path}
 \addcontentsline{toc}{subsection}{2.4.2. Bước đi ngẫu nhiên theo meta-path}
@@ -1099,7 +1101,7 @@ trong đó $(u, p^{+})$ là một cạnh huấn luyện, $p^{-}$ là một sản
 
 \textbf{Biện pháp chống rò rỉ dữ liệu.} Các đặc trưng meta-path được tính trên đồ thị huấn luyện, vốn chứa chính các cạnh huấn luyện. Vì vậy đặc trưng theo một meta-path qua người dùng như PUP của sản phẩm trong một cạnh huấn luyện đã chứa sẵn người dùng của chính cạnh đó. Các cạnh xác thực và thử nghiệm không bao giờ nằm trong đồ thị nên không có lợi thế này. Nếu không xử lý, các meta-path qua người dùng có thể trông hữu ích hơn thực tế khi tìm kiếm. Bước học $\alpha$ dùng các cạnh xác thực nên không gặp vấn đề này. Ở bước học $\omega$, đặc trưng của các meta-path qua người dùng được tính \val{search-folds} lần. Mỗi lần tính bỏ đi một phần tư khác nhau của các cạnh huấn luyện rồi mỗi cạnh huấn luyện dùng đặc trưng từ lần tính không chứa cạnh đó.
 
-\textbf{Lịch huấn luyện và cách chọn tập.} Mỗi tập gồm $M = 4$ hoặc $M = 6$ meta-path. Nhóm ứng viên cuối gồm $V = \val{search-pool}$ meta-path để có thể tính điểm mọi tập gồm $M$ meta-path của nhóm này, tức \val{search-sets} tập với cả hai kích thước. Một lần chạy kéo dài \val{search-epochs} epoch. Nhóm ứng viên giữ nguyên cả $K$ meta-path trong \val{search-warmup} epoch đầu rồi thu hẹp dần còn $V$ meta-path ở epoch cuối. Chỉ số $\tau$ giảm dần từ \val{search-tau-max} xuống \val{search-tau-min} trong suốt lần chạy.
+\textbf{Lịch huấn luyện và cách chọn tập.} Mỗi tập gồm $M = 4$ hoặc $M = 6$ meta-path. Nhóm ứng viên cuối gồm $V = \val{search-pool}$ meta-path để có thể tính điểm mọi tập gồm $M$ meta-path của nhóm này, tức \val{search-sets} tập với cả hai kích thước. Một lần chạy kéo dài \val{search-epochs} epoch. Nhóm ứng viên giữ nguyên cả $K$ meta-path trong \val{search-warmup} epoch đầu rồi thu hẹp dần còn $V$ meta-path ở epoch cuối. Nhiệt độ $\tau$ giảm dần từ \val{search-tau-max} xuống \val{search-tau-min} trong suốt lần chạy.
 
 LMSPS gốc tính điểm các tập lấy mẫu với nhiễu Gumbel mới ở mỗi lần tính. Trên dữ liệu của đề án, nhiễu này làm điểm của cùng một tập thay đổi nhiều hơn chênh lệch giữa các tập. Vì vậy đề án tính điểm mỗi tập trong \val{search-sets} tập đúng một lần và không có nhiễu. Điểm của một tập là BPR xác thực, tức hàm mất mát BPR khi so sánh mỗi cạnh xác thực với \val{split-negatives} mẫu âm cố định. Điểm càng thấp thì tập càng tốt. Mỗi lần chạy cũng ghi lại các tập có điểm cách điểm của tập tốt nhất không quá ngưỡng $\delta = \valt{search-delta}$.
 
@@ -1344,7 +1346,7 @@ Các bước làm sạch được thực hiện theo thứ tự dưới đây. B
 \subsection*{4.2.3. Dựng đồ thị và chia dữ liệu}
 \addcontentsline{toc}{subsection}{4.2.3. Dựng đồ thị và chia dữ liệu}
 
-\textbf{Liên kết danh mục.} Mỗi sản phẩm chỉ được nối với các danh mục lá tương ứng. Nếu nối thêm mọi danh mục cha, sản phẩm trung vị sẽ có \val{cat-all-median} danh mục thay vì \val{after-leafcats-med} và \val{cat-all-largest-pct}\% số sản phẩm sẽ rơi vào cùng một danh mục. Khi đó các đường đi P--C--P sẽ dày đặc gấp \val{cat-pcp-ratio} lần. Với liên kết chỉ tới danh mục lá, meta-path PCP sẽ chỉ có \val{pcp-isolated} sản phẩm là không có láng giềng nào.
+\textbf{Liên kết danh mục.} Mỗi sản phẩm chỉ được nối với các danh mục lá tương ứng. Nếu nối thêm mọi danh mục cha, sản phẩm trung vị sẽ có \val{cat-all-median} danh mục thay vì \val{after-leafcats-med} và \val{cat-all-largest-pct}\% số sản phẩm sẽ rơi vào cùng một danh mục. Khi đó các đường đi P--C--P sẽ dày đặc gấp khoảng \val{cat-pcp-ratio} lần. Với liên kết chỉ tới danh mục lá, meta-path PCP sẽ chỉ có \val{pcp-isolated} sản phẩm là không có láng giềng nào.
 
 \textbf{Các meta-path gần rỗng.} Một bước đơn lẻ trên cây danh mục hiếm khi dẫn tới một sản phẩm khác. Meta-path PCCP nối một sản phẩm với một sản phẩm khác cho \val{pccp-reach-dvd-pct}\% số DVD và \val{pccp-reach-video-pct}\% số video nhưng chỉ cho \val{pccp-reach-book-pct}\% số sách và \val{pccp-reach-music-pct}\% số sản phẩm nhạc. Đề án gọi sáu meta-path ứng viên có một bước như vậy là \textit{gần rỗng}. Đó là PCCP, PCCPP, PCCPPP, PCCPCP, PCCPUP và PPCCPP. Trong các đồ thị của HAN, mỗi meta-path này để \val{empty-isolated-min-pct}--\val{empty-isolated-max-pct}\% số sản phẩm không có láng giềng nào. Ngược lại PCCCP đi qua danh mục cha để tới các danh mục anh em và cho ra \val{pcccp-graph-isolated} sản phẩm không có láng giềng. Sách và nhạc chiếm \val{group-bookmusic-pct}\% số sản phẩm và \val{test-bookmusic-pct}\% số cạnh thử nghiệm nên các meta-path gần rỗng sẽ được nhắc lại khi phân tích kết quả ở Mục 4.4.
 
@@ -1595,7 +1597,7 @@ Mục này so sánh mỗi mô hình khi dùng tập thủ công với chính mô
 \end{tabularx}}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[!htb]
   \centering
   \input{Figures/sets_hit}
   \caption{Hit@10 thử nghiệm của HAN cho cả \val{v3-nsets} tập, trung bình qua \val{v3-seeds} seed với thanh lỗi một độ lệch chuẩn, nhóm theo số meta-path. Trên: lấy mẫu, độ đo chính. Dưới: xếp hạng toàn bộ. Theo cả hai cách, \val{v3-han-6-nsets} tập 6 meta-path có kết quả cao nhất. Ở cùng kích thước, các tập thủ công cao hơn khi lấy mẫu, còn khi xếp hạng toàn bộ thì \texttt{c} và \texttt{a2} với 4 meta-path cao hơn mọi tập thủ công cùng kích thước.}
@@ -1604,7 +1606,7 @@ Mục này so sánh mỗi mô hình khi dùng tập thủ công với chính mô
 
 \textbf{metapath2vec.} Kết quả của metapath2vec+LMSPS theo độ đo chính thấp hơn của metapath2vec \val{v3-mtv-4-hit-relabs}\% với $M = 4$ và \valt{v3-mtv-6-hit-relabs}\% với $M = 6$ (Bảng \ref{tab:main_mtv}). Tập thủ công cao hơn trong \val{v3-mtv-same-hit-wins-man} trên \val{v3-mtv-same-hit-pairs} cặp cùng kích thước và cả \val{v3-mtv-same-hit-sig-man} cặp này đều có $p < 0,05$. Ở cặp còn lại, \texttt{c} cao hơn M8 với $p < 0,05$. Khi xếp hạng toàn bộ, hai kích thước cho kết quả ngược nhau. Với $M = 4$, các tập tự động cao hơn \val{v3-mtv-4-fhit-relabs}\% và cao hơn với $p < 0,05$ trong \val{v3-mtv-4-fhit-sig-srch} trên \val{v3-mtv-4-fhit-pairs} cặp. Với $M = 6$, các tập tự động thấp hơn \val{v3-mtv-6-fhit-relabs}\% và M6 cao hơn với $p < 0,05$ trong cả \val{v3-mtv-6-fhit-sig-man} cặp. Mục 4.4.7 sẽ đưa ra một cách giải thích.
 
-\begin{table}[!htbp]
+\begin{table}[!htb]
 \centering
 \caption{Cả \val{v3-nsets} tập trên metapath2vec, xếp theo Hit@10 lấy mẫu của metapath2vec từ cao xuống thấp. Các cột và các dòng như ở Bảng \ref{tab:main}.}
 \label{tab:main_mtv}
@@ -1645,7 +1647,7 @@ Tìm kiếm chọn các tập mà không cần kiến thức chuyên môn nên l
 
 Với chi phí này, các tập tự động thấp hơn các tập thủ công cùng kích thước \val{v3-han-4-hit-relabs}\% và \valt{v3-han-6-hit-relabs}\% trong HAN theo độ đo chính. Khi xếp hạng toàn bộ, chúng cao hơn \val{v3-han-4-fhit-relabs}\% với $M = 4$ và gần như bằng với $M = 6$. Với metapath2vec, khoảng cách theo độ đo chính rộng hơn (\val{v3-mtv-4-hit-relabs}\% và \valt{v3-mtv-6-hit-relabs}\%). Khi xếp hạng toàn bộ, các tập tự động của metapath2vec cao hơn \val{v3-mtv-4-fhit-relabs}\% với $M = 4$ nhưng thấp hơn \val{v3-mtv-6-fhit-relabs}\% với $M = 6$. Như vậy, các tập tự động đến gần nhưng chưa cao hơn các tập thủ công theo độ đo chính, dù dùng HAN hay metapath2vec. Chênh lệch rõ nhất theo hướng có lợi cho tìm kiếm là với metapath2vec khi xếp hạng toàn bộ ở $M = 4$ (\val{v3-mtv-4-fhit-sig-srch} trên \val{v3-mtv-4-fhit-pairs} cặp có $p < 0,05$).
 
-\begin{table}[!htbp]
+\begin{table}[!htb]
 \centering
 \caption{Chi phí và kết quả của hai cách chọn meta-path cho HAN: Hit@10 trên tập thử nghiệm, lấy mẫu và xếp hạng toàn bộ. Mỗi giá trị là trung bình của các tập cùng cách chọn và cùng kích thước, mỗi tập trung bình qua \val{v3-seeds} seed. Chênh lệch tương đối được tính so với các tập thủ công cùng kích thước.}
 \label{tab:cost}
@@ -1765,18 +1767,18 @@ Dịch vụ gợi ý được khởi động bằng tệp lệnh \texttt{recomme
     \hline
     \texttt{/api/products} & Các sản phẩm có tiêu đề hoặc mã ASIN chứa mọi từ tìm kiếm \\
     \hline
-    \texttt{/api/products/<asin>} & Thông tin của sản phẩm cùng mọi chuỗi danh mục của nó \\
+    \texttt{/api/products/<asin>} & Thông tin và mọi chuỗi danh mục của sản phẩm \\
     \hline
     \texttt{/api/products/<asin>/similar} & Các sản phẩm tương tự theo từng mô hình được chọn \\
     \hline
 \end{tabularx}}
 \end{table}
 
-Mặc định dịch vụ phục vụ một kết quả đại diện cho mỗi loại tập meta-path. Ở mỗi kích thước 4 và 6 meta-path, HAN và metapath2vec được phục vụ trên tập tự động \texttt{a1} và trên tập thủ công được thiết kế cùng kích thước với các tập tự động, tức M5 với 4 meta-path và M6 với 6 meta-path (Bảng \ref{tab:sets}). GAT cũng được phục vụ cùng các mô hình này. Mọi kết quả đều là lần chạy với seed 1. Khi cần, mọi kết quả khác có thể được phục vụ bằng một tùy chọn khi khởi động dịch vụ.
+Mặc định dịch vụ phục vụ một kết quả đại diện cho mỗi loại tập meta-path. Ở mỗi kích thước 4 và 6 meta-path, HAN và metapath2vec được phục vụ trên tập tự động \texttt{a1} và trên tập thủ công được thiết kế cùng kích thước với các tập tự động, tức M5 với 4 meta-path và M6 với 6 meta-path (Bảng \ref{tab:sets}). GAT cũng được phục vụ cùng các mô hình này. Mọi kết quả đều là lần chạy với seed 1. Khi cần, mọi kết quả khác có thể được phục vụ bằng một tùy chọn khi khởi động.
 
 Danh sách gợi ý cho một người dùng được tính điểm như lúc huấn luyện và đánh giá. API (Application Programming Interface) tính điểm của người dùng với mọi sản phẩm bằng tích vô hướng ở công thức \eqref{eq:score} rồi giữ lại các sản phẩm có điểm cao nhất. Mặc định mọi sản phẩm mà người dùng đã nhận xét tích cực trong dữ liệu đều bị loại khỏi danh sách, kể cả các sản phẩm thuộc cạnh xác thực và cạnh thử nghiệm. Nhờ vậy danh sách cho thấy mô hình sẽ gợi ý gì tiếp theo chứ không cho biết mô hình có tìm lại được các sản phẩm bị giữ lại hay không. Khả năng đó đã được đo ở Mục 4.4. Các sản phẩm tương tự với một sản phẩm được xếp theo độ tương tự cosin giữa vectơ của chúng và vectơ của sản phẩm đó. Các vectơ được đọc một lần khi khởi động nên mỗi truy vấn chỉ cần một phép nhân ma trận với vectơ trên \val{after-products} sản phẩm và không cần huấn luyện lại.
 
-Giao diện web và các chương trình khác gửi các yêu cầu này tới dịch vụ qua các địa chỉ ở Bảng \ref{tab:api}, trong đó \texttt{<id>} là mã khách hàng hoặc chỉ số của người dùng và \texttt{<asin>} là mã ASIN của sản phẩm. Yêu cầu danh sách gợi ý nhận thêm các mô hình cần dùng, độ dài danh sách và việc có loại các sản phẩm đã nhận xét hay không. Mỗi sản phẩm trong câu trả lời gồm mã ASIN, tiêu đề, nhóm, thứ hạng bán chạy, điểm đánh giá trung bình, số người dùng đã nhận xét tích cực sản phẩm trong dữ liệu và chuỗi danh mục đầu tiên của nó. API chỉ dùng thư viện chuẩn của Python cùng hai thư viện NumPy và PyTorch mà các mô hình đã dùng nên không cần cài thêm thư viện nào. Mặc định API chỉ nhận yêu cầu từ chính máy đang chạy nó.
+Giao diện web và các chương trình khác gửi các yêu cầu này tới dịch vụ qua các địa chỉ ở Bảng \ref{tab:api}, trong đó \texttt{<id>} là mã khách hàng hoặc chỉ số của người dùng và \texttt{<asin>} là mã ASIN của sản phẩm. Yêu cầu danh sách gợi ý nhận thêm các mô hình cần dùng, độ dài danh sách và việc có loại các sản phẩm đã nhận xét hay không. Mỗi sản phẩm trong câu trả lời gồm mã ASIN, tiêu đề, nhóm, thứ hạng bán chạy, điểm đánh giá trung bình, số người dùng đã nhận xét tích cực sản phẩm trong dữ liệu và chuỗi danh mục đầu tiên. API chỉ dùng thư viện chuẩn của Python cùng hai thư viện NumPy và PyTorch mà các mô hình đã dùng nên không cần cài thêm thư viện nào. Mặc định API chỉ nhận yêu cầu từ chính máy đang chạy dịch vụ.
 
 \subsection*{4.5.2. Giao diện web}
 \addcontentsline{toc}{subsection}{4.5.2. Giao diện web}
@@ -1784,8 +1786,6 @@ Giao diện web và các chương trình khác gửi các yêu cầu này tới 
 Giao diện web được viết bằng thư viện React và chạy trên trình duyệt. Giao diện không chứa dữ liệu riêng mà lấy mọi thông tin từ dịch vụ gợi ý. Các nhãn trên giao diện được viết bằng tiếng Việt. Tên sản phẩm và tên danh mục được giữ nguyên bằng tiếng Anh như trong dữ liệu. Thanh trên cùng có ba mục Người dùng, Sản phẩm và Mô hình cùng trạng thái của dịch vụ. Khi dịch vụ chưa chạy, giao diện hiện một thông báo cho biết cách khởi động dịch vụ cùng một nút để thử lại. Các lựa chọn trên mỗi trang được lưu trong địa chỉ của trang nên một cách xem có thể được lưu lại hoặc gửi cho người khác. Cả giao diện và dịch vụ gợi ý đều có các bộ kiểm thử tự động.
 
 Trang chủ ở Hình \ref{fig:app_home} là trang đầu tiên của ứng dụng. Trang này giới thiệu ngắn gọn ứng dụng và cho biết số sản phẩm, số người dùng cùng số mô hình đang được phục vụ. Hai ô nhập trên trang cho phép xem gợi ý cho một mã khách hàng hoặc tìm một sản phẩm. Bên dưới là năm sản phẩm mẫu kèm ảnh bìa, sáu người dùng mẫu và bốn bước tóm tắt cách hệ thống hoạt động. Các mẫu này được chọn sao cho người xem dễ nhận ra một danh sách gợi ý hợp lý. Chẳng hạn danh sách gợi ý cho một người dùng đã nhận xét nhiều sách lập trình C++ và Windows nên gồm các sách lập trình khác. Các sản phẩm tương tự với album Abbey Road nên là các album khác của The Beatles. Ảnh bìa của bốn cuốn sách được lấy từ Open Library \cite{openlibrary_covers}, còn ảnh bìa của album được lấy từ Cover Art Archive \cite{coverartarchive}. Các ảnh này chỉ được hiển thị chứ không được mô hình nào sử dụng. Khi máy không có kết nối Internet và ảnh chưa được lưu sẵn, mỗi sản phẩm hiện một ô có màu theo nhóm sản phẩm thay cho ảnh bìa.
-
-\clearpage
 
 \begin{figure}[!htb]
   \centering
@@ -1800,9 +1800,7 @@ Trang chủ ở Hình \ref{fig:app_home} là trang đầu tiên của ứng dụ
   \label{fig:app_home}
 \end{figure}
 
-Trang người dùng ở Hình \ref{fig:app_user} là trang chính để xem danh sách gợi ý. Phần đầu trang cho biết người dùng đã nhận xét tích cực bao nhiêu sản phẩm thuộc mỗi nhóm và liệt kê các sản phẩm đó. Phần dưới đặt danh sách gợi ý của các mô hình cạnh nhau, mỗi mô hình một cột. Đầu mỗi cột ghi tên mô hình, loại tập meta-path và Hit@10 lấy mẫu của lần chạy đó (Mục 4.4.1). Mỗi sản phẩm trong danh sách hiện tên, nhóm, mã ASIN, điểm đánh giá trung bình trên Amazon, số người dùng đã nhận xét tích cực sản phẩm trong dữ liệu, chuỗi danh mục đầu tiên của sản phẩm và điểm mà mô hình cho nó. Chuỗi danh mục được rút gọn còn ba cấp cuối và hiện đầy đủ khi đưa con trỏ chuột vào. Một sản phẩm có mặt trong nhiều danh sách được ghi số danh sách chứa nó nên người xem thấy ngay các mô hình đồng ý với nhau đến đâu. Hình \ref{fig:app_user} là trang của người dùng đã nhận xét nhiều sách lập trình nói ở trên. Để dễ đọc, hình chỉ hiện bốn mô hình là HAN trên tập \texttt{a1} và trên M6, metapath2vec trên M6 cùng GAT với danh sách 5 sản phẩm. Hai cột đầu so sánh hai tập trên cùng HAN, còn cột thứ hai và cột thứ ba so sánh hai mô hình trên cùng tập M6.
-
-\clearpage
+Trang người dùng ở Hình \ref{fig:app_user} là trang chính để xem danh sách gợi ý. Phần đầu trang cho biết người dùng đã nhận xét tích cực bao nhiêu sản phẩm thuộc mỗi nhóm và liệt kê các sản phẩm đó. Phần dưới đặt danh sách gợi ý của các mô hình cạnh nhau, mỗi mô hình một cột. Đầu mỗi cột ghi tên mô hình, loại tập meta-path và Hit@10 lấy mẫu của lần chạy đó (Mục 4.4.1). Mỗi sản phẩm trong danh sách hiện tên, nhóm, mã ASIN, điểm đánh giá trung bình trên Amazon, số người dùng đã nhận xét tích cực sản phẩm trong dữ liệu, chuỗi danh mục đầu tiên của sản phẩm và điểm mà mô hình chấm. Chuỗi danh mục được rút gọn còn ba cấp cuối và hiện đầy đủ khi đưa con trỏ chuột vào. Một sản phẩm có mặt trong nhiều danh sách được ghi kèm số danh sách đó nên người xem thấy ngay các mô hình đồng ý với nhau đến đâu. Hình \ref{fig:app_user} là trang của người dùng đã nhận xét nhiều sách lập trình nói ở trên. Để dễ đọc, hình chỉ hiện bốn mô hình là HAN trên tập \texttt{a1} và trên M6, metapath2vec trên M6 cùng GAT với danh sách 5 sản phẩm. Hai cột đầu so sánh hai tập trên cùng HAN, còn cột thứ hai và cột thứ ba so sánh hai mô hình trên cùng tập M6.
 
 \begin{figure}[!htb]
   \centering
@@ -1819,9 +1817,9 @@ Trang người dùng ở Hình \ref{fig:app_user} là trang chính để xem dan
 
 Người xem chọn các mô hình được hiển thị, độ dài danh sách và việc có đưa các sản phẩm người dùng đã nhận xét vào danh sách hay không. Các lựa chọn mô hình gồm các tập 6 meta-path cùng GAT (mặc định), các tập 4 meta-path cùng GAT, mọi mô hình đang được phục vụ hoặc một nhóm mô hình tự chọn. Danh sách gợi ý có độ dài 5, 10 hoặc 20 sản phẩm. Khi các sản phẩm đã nhận xét được đưa vào danh sách, chúng được đánh dấu. Các sản phẩm này gồm cả các sản phẩm thuộc cạnh thử nghiệm nên một mô hình nắm được sở thích của người dùng sẽ xếp nhiều sản phẩm trong số đó lên gần đầu danh sách.
 
-Trang Người dùng cho phép tìm một người dùng theo mã khách hàng hoặc lấy một mẫu ngẫu nhiên các người dùng có số sản phẩm đã nhận xét nằm trong một khoảng cho trước. Trang Sản phẩm tìm sản phẩm theo tiêu đề hoặc mã ASIN. Một sản phẩm khớp khi tiêu đề hoặc mã ASIN của nó chứa mọi từ tìm kiếm. Mỗi kết quả tìm kiếm hiện các thông tin như trong danh sách gợi ý và dẫn tới trang của sản phẩm đó.
+Trang Người dùng cho phép tìm một người dùng theo mã khách hàng hoặc lấy một mẫu ngẫu nhiên các người dùng có số sản phẩm đã nhận xét nằm trong một khoảng cho trước. Trang Sản phẩm tìm sản phẩm theo tiêu đề hoặc mã ASIN. Một sản phẩm khớp khi tiêu đề hoặc mã ASIN chứa mọi từ tìm kiếm. Mỗi kết quả tìm kiếm hiện các thông tin như trong danh sách gợi ý và dẫn tới trang của sản phẩm đó.
 
-Trang sản phẩm ở Hình \ref{fig:app_product} hiện tên, nhóm và mã ASIN của sản phẩm, số người dùng đã nhận xét tích cực nó trong dữ liệu, điểm đánh giá trung bình và thứ hạng bán trên Amazon. Trang cũng liệt kê đầy đủ mọi chuỗi danh mục của sản phẩm. Khi sản phẩm có nhiều chuỗi, các chuỗi đầu tiên được hiện trước cùng một nút để hiện tất cả. Điểm đánh giá trung bình, thứ hạng bán chạy và danh mục là giá trị của Amazon tại thời điểm thu thập dữ liệu \cite{leskovec2007viral}. Hai giá trị đầu chỉ được hiển thị chứ không được mô hình nào sử dụng (Mục 4.2.2). Phần dưới của trang đặt các sản phẩm tương tự theo từng mô hình cạnh nhau với cùng các lựa chọn mô hình và độ dài danh sách như trang người dùng. Hình \ref{fig:app_product} là trang của sách Effective C++ cùng bốn mô hình như Hình \ref{fig:app_user}.
+Trang sản phẩm ở Hình \ref{fig:app_product} hiện tên, nhóm, mã ASIN, số người dùng đã nhận xét tích cực trong dữ liệu, điểm đánh giá trung bình và thứ hạng bán trên Amazon của sản phẩm. Trang cũng liệt kê đầy đủ mọi chuỗi danh mục của sản phẩm. Khi sản phẩm có nhiều chuỗi, các chuỗi đầu tiên được hiện trước cùng một nút để hiện tất cả. Điểm đánh giá trung bình, thứ hạng bán chạy và danh mục là giá trị của Amazon tại thời điểm thu thập dữ liệu \cite{leskovec2007viral}. Hai giá trị đầu chỉ được hiển thị chứ không được mô hình nào sử dụng (Mục 4.2.2). Phần dưới của trang đặt các sản phẩm tương tự theo từng mô hình cạnh nhau với cùng các lựa chọn mô hình và độ dài danh sách như trang người dùng. Hình \ref{fig:app_product} là trang của sách Effective C++ cùng bốn mô hình như Hình \ref{fig:app_user}.
 
 \begin{figure}[!htb]
   \centering
@@ -1836,7 +1834,7 @@ Trang sản phẩm ở Hình \ref{fig:app_product} hiện tên, nhóm và mã AS
   \label{fig:app_product}
 \end{figure}
 
-Trang Mô hình ở Hình \ref{fig:app_models} liệt kê các kết quả đang được phục vụ. Mỗi dòng cho biết mô hình, loại tập meta-path, các meta-path, Hit@10 và NDCG@10 lấy mẫu cùng BPR xác thực của lần chạy đó. Các giá trị này được đọc từ chính các tệp kết quả của những lần chạy với seed 1 nên có thể khác một chút so với trung bình ba seed ở Mục 4.4.
+Trang Mô hình ở Hình \ref{fig:app_models} liệt kê các kết quả đang được phục vụ. Mỗi dòng cho biết mô hình, loại tập meta-path, các meta-path, Hit@10 và NDCG@10 lấy mẫu cùng BPR xác thực của lần chạy đó. Các giá trị này được đọc từ tệp kết quả của các lần chạy với seed 1 nên có thể khác một chút so với trung bình ba seed ở Mục 4.4.
 
 \begin{figure}[!htb]
   \centering
@@ -1851,7 +1849,7 @@ Trang Mô hình ở Hình \ref{fig:app_models} liệt kê các kết quả đang
   \label{fig:app_models}
 \end{figure}
 
-Đề cương dự kiến giao diện hiển thị tên sản phẩm, mô tả danh mục, chỉ số đánh giá trung bình và danh sách sản phẩm gợi ý. Ứng dụng hiển thị đủ bốn thông tin này. Mô tả danh mục của một sản phẩm là các chuỗi danh mục từ gốc đến lá của nó (Mục 4.1). Ngoài ra ứng dụng đặt kết quả của các mô hình và các tập meta-path cạnh nhau trên cùng một trang. Nhờ vậy người xem có thể so sánh trực tiếp các tập tự động với các tập thủ công trên cùng một người dùng hay một sản phẩm.
+Đề cương dự kiến giao diện hiển thị tên sản phẩm, mô tả danh mục, chỉ số đánh giá trung bình và danh sách sản phẩm gợi ý. Ứng dụng hiển thị đủ bốn thông tin này. Mô tả danh mục của một sản phẩm là các chuỗi danh mục từ gốc đến lá (Mục 4.1). Ngoài ra ứng dụng đặt kết quả của các mô hình và các tập meta-path cạnh nhau trên cùng một trang. Nhờ vậy người xem có thể so sánh trực tiếp các tập tự động với các tập thủ công trên cùng một người dùng hay một sản phẩm.
 
 \subsection*{4.5.3. Hạn chế của ứng dụng}
 \addcontentsline{toc}{subsection}{4.5.3. Hạn chế của ứng dụng}
@@ -1893,7 +1891,7 @@ Như vậy, trong HAN các tập do LMSPS chọn đến gần nhưng chưa cao h
 
 \textbf{Các phát hiện khác.} Chọn theo BPR xác thực đưa đến đúng tập có Hit@10 lấy mẫu cao nhất của mỗi mô hình (Mục 4.4.3). Mô hình cơ sở GAT không dùng meta-path nhưng cao hơn mọi tập của cả HAN và metapath2vec trên mọi độ đo (Mục 4.4.7). Điều này gợi ý rằng trên dữ liệu này, cách biểu diễn người dùng có thể quan trọng hơn việc chọn meta-path phía sản phẩm. Ngoài ra các tập mà siêu mạng của LMSPS đánh giá cao nhất không phải lúc nào cũng là các tập tốt nhất đối với HAN (Mục 4.4.5). Một nguyên nhân có thể là siêu mạng lấy trung bình đặc trưng dọc theo mỗi meta-path, trong khi HAN gán trọng số cho các láng giềng bằng cơ chế chú ý. Mức cải thiện mà LMSPS mang lại cho HAN được đo trên bài toán phân loại nút \cite{li2024longrange}, nơi mỗi nút được mã hóa từ vùng lân cận của nút đó. Trong bài toán dự đoán liên kết của đề án, phần lớn tham số của HAN lại là các vectơ nhúng tự do của người dùng mà không meta-path nào định hình (Mục 3.3.2).
 
-Dù GAT đạt kết quả cao nhất, HAN có một ưu điểm mà GAT không có: trọng số $\beta$ cho biết HAN dựa vào từng meta-path đến mức nào (Mục 4.4.5). Từ đó cho phép những người dù không phải chuyên gia vẫn có thể hiểu và tùy chỉnh lại được tập meta-path muốn áp dụng. Tuy vậy các trọng số này thay đổi theo cách huấn luyện (Mục 4.4.8) nên chúng chỉ là một chỉ dẫn về tầm quan trọng của meta-path chứ không phải một số đo chính xác.
+Dù GAT đạt kết quả cao nhất, HAN có một ưu điểm mà GAT không có: trọng số $\beta$ cho biết HAN dựa vào từng meta-path đến mức nào (Mục 4.4.5). Nhờ đó, những người không phải chuyên gia vẫn có thể hiểu và tùy chỉnh lại tập meta-path muốn áp dụng. Tuy vậy các trọng số này thay đổi theo cách huấn luyện (Mục 4.4.8) nên chúng chỉ là một chỉ dẫn về tầm quan trọng của meta-path chứ không phải một số đo chính xác.
 
 Bài học chính của đề án là một phương pháp tìm kiếm meta-path cho bài toán gợi ý nên được đánh giá bằng chính mô hình gợi ý sẽ dùng các meta-path đó. RMS đã làm như vậy khi đánh giá các meta-path dựa trên kết quả của chính mô hình gợi ý \cite{ning2022automatic}.
 
