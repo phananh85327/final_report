@@ -1,48 +1,50 @@
 % Hình 3.2: một lần chạy tìm kiếm không xếp hạng được các tập đứng đầu của nó. The same data as
 % Figure 2 of paper_v2_vn (figures/f2_ties.tex), drawn in black and grey with every text at body
-% size (13 pt), as HUIT asks. Data: search_ties_scores.dat and search_ties_picks.dat, copies of
-% f2_scores.dat and f2_picks.dat written by make_numbers.py from the search records.
-\begin{tikzpicture}
+% size (13 pt), as HUIT asks. The two panels stand side by side to save space. Data:
+% search_ties_scores.dat and search_ties_picks.dat, copies of f2_scores.dat and f2_picks.dat
+% written by make_numbers.py from the search records.
+\begin{tikzpicture}[every node/.append style={font=\normalsize}]
   \pgfkeys{/pgf/number format/use comma}
+  \def\sq#1{\tikz[baseline=-0.55ex]\draw[black, fill=#1] (0,-0.12) rectangle (0.42,0.12);}
   \begin{axis}[
-      name=scores, width=0.95\linewidth, height=5.2cm,
-      xlabel={Thứ hạng của tập trong lần chạy}, ylabel={Chênh lệch BPR xác thực},
+      name=scores, scale only axis, width=6.5cm, height=3.7cm,
+      title={(a) Chênh lệch BPR xác thực}, title style={yshift=-0.9ex},
+      xlabel={Thứ hạng của tập (seed 1)}, xlabel style={yshift=0.7ex},
       xmin=0, xmax=211, ymin=0, ymax=0.125, xtick={1,50,100,150,210}, ytick={0,0.05,0.1},
       yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill,
         /pgf/number format/precision=2},
-      scaled y ticks=false, tick label style={font=\normalsize}, label style={font=\normalsize},
-      title={(a) Một lần chạy (seed 1)}, title style={font=\normalsize},
-      legend style={font=\normalsize, at={(0.03,0.97)}, anchor=north west, draw=none,
-        fill=white, fill opacity=0.85, text opacity=1},
+      scaled y ticks=false,
+      legend style={at={(0.03,0.98)}, anchor=north west, draw=none, fill=none},
       legend cell align=left, axis line style={black}, tick style={black}]
     \fill[black!12] (axis cs:0,0) rectangle (axis cs:211,0.010);
     \addplot[black, line width=1pt] table[x=rank, y=gapfour] {Figures/search_ties_scores.dat};
-    \addlegendentry{4 meta-path: \val{search-tie-seed1-4} tập trong ngưỡng $\delta$}
+    \addlegendentry{4 meta-path: \val{search-tie-seed1-4} tập dưới $\delta$}
     \addplot[black!55, line width=1pt, densely dashed] table[x=rank, y=gapsix]
       {Figures/search_ties_scores.dat};
-    \addlegendentry{6 meta-path: \val{search-tie-seed1-6} tập trong ngưỡng $\delta$}
+    \addlegendentry{6 meta-path: \val{search-tie-seed1-6} tập dưới $\delta$}
     \draw[black, dashed] (axis cs:0,0.010) -- (axis cs:211,0.010)
-      node[pos=0.3, above, font=\normalsize] {$\delta = \valt{search-delta}$};
+      node[pos=0.17, above, inner sep=2pt] {$\delta = \valt{search-delta}$};
   \end{axis}
+  % each bar carries its own number, so this panel needs no vertical axis
   \begin{axis}[
-      at={(scores.below south west)}, anchor=above north west, yshift=-0.45cm,
-      width=0.95\linewidth, height=4.6cm,
-      ybar, bar width=16pt, area legend, ymin=0, ymax=32, ytick={0,10,20,30}, ylabel={Số tập khác nhau},
+      name=picks, at={(scores.south east)}, anchor=south west, xshift=0.8cm,
+      scale only axis, width=6.6cm, height=3.7cm,
+      title={(b) Số tập khác nhau}, title style={yshift=-0.9ex},
+      ybar=2pt, bar width=0.92cm, ymin=0, ymax=32, ytick=\empty,
       symbolic x coords={4,6}, xtick=data, xticklabels={4 meta-path, 6 meta-path},
-      enlarge x limits=0.5,
-      tick label style={font=\normalsize}, label style={font=\normalsize},
-      title={(b) \val{search-runs} lần chạy cho mỗi kích thước tập}, title style={font=\normalsize},
-      legend style={font=\normalsize, at={(0.5,-0.34)}, anchor=north, draw=none,
-        legend columns=1},
-      legend cell align=left, axis line style={black}, tick style={black}]
+      enlarge x limits=0.5, axis line style={black}, xtick style={draw=none}]
     \addplot[fill=black, draw=black] table[x=size, y=own] {Figures/search_ties_picks.dat};
-    \addlegendentry{tập tốt nhất của từng lần chạy}
     \addplot[fill=black!35, draw=black] table[x=size, y=vote] {Figures/search_ties_picks.dat};
-    \addlegendentry{bỏ phiếu}
     \addplot[fill=white, draw=black, error bars/.cd, y dir=both, y explicit,
         error bar style={black, line width=0.6pt}]
       table[x=size, y=nullmed, y error plus=errhi, y error minus=errlo]
       {Figures/search_ties_picks.dat};
-    \addlegendentry{bỏ phiếu trên điểm xáo trộn (trung vị và khoảng 90\%)}
+    \foreach \m/\s in {4/4,6/6} {
+      \edef\temp{\noexpand\node[white, anchor=south] at ([xshift=-0.99cm]axis cs:\m,0) {\noexpand\val{search-winners-\s}};
+        \noexpand\node[anchor=south] at (axis cs:\m,0) {\noexpand\val{search-vote-\s}};
+        \noexpand\node[anchor=south] at ([xshift=0.99cm]axis cs:\m,0) {\noexpand\val{search-null-med-\s}};}\temp}
   \end{axis}
+  \node[anchor=north, inner sep=0pt] at ([yshift=-0.12cm]current bounding box.south)
+    {(b): \sq{black}~tốt nhất của từng lần chạy\enspace \sq{black!35}~bỏ phiếu\enspace
+     \sq{white}~bỏ phiếu trên điểm xáo trộn};
 \end{tikzpicture}

@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 94 pages, counting every page, covers and CV included (25 December 2026, with the shorter Bảng 3.1).
+- **Now:** 93 pages, counting every page, covers and CV included (25 December 2026, with the shorter Bảng 3.1 and Hình 3.2).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for the new app screenshots and for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## The steps
@@ -12,20 +12,20 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 91 |
-| 2 | 4.5 | Describe the app in fewer words | 2 | 89 |
-| 3 | 4.1, 4.3, 4.4 | Cut text that is told twice or only describes files and scripts | 3 | 86 |
-| 4 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.3 | 1 | 85 |
-| 5 | Chapter 5 | Shorten the list of goals and the points about the app | 1 | 84 |
-| 6 | Chapter 1 | Shorten 1.5 and two opening paragraphs | 1 | 83 |
-| 7 | Chapter 2 | Shorten the general background in 2.1 | 1 | 82 |
+| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 90 |
+| 2 | 4.5 | Describe the app in fewer words | 2 | 88 |
+| 3 | 4.1, 4.3, 4.4 | Cut text that is told twice or only describes files and scripts | 3 | 85 |
+| 4 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.3 | 1 | 84 |
+| 5 | Chapter 5 | Shorten the list of goals and the points about the app | 1 | 83 |
+| 6 | Chapter 1 | Shorten 1.5 and two opening paragraphs | 1 | 82 |
+| 7 | Chapter 2 | Shorten the general background in 2.1 | 1 | 81 |
 
 - **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 and 2 give 89 pages.
+- **To be comfortable:** steps 1 and 2 give 88 pages.
 - The steps don't depend on each other. If only one is used, step 3 saves 2 pages instead of 3. The others save the same.
 - Steps 6 and 7 come last because Chapters 1 and 2 have already been reviewed.
 - No step changes a main result, a formula or a conclusion. Steps 2 to 7 only leave out details and repeated text.
-- **Easy extra pages:** after step 4, the last page of Chapter 3 has only 7 lines. After step 7, the last page of Chapter 2 has only 7 as well. Cutting that many more lines in the chapter saves another page.
+- **Easy extra page:** after step 7, the last page of Chapter 2 has only 7 lines. Cutting that many more lines in the chapter saves another page.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does
@@ -36,7 +36,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the main comparison) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its tables and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 5 pages. The whole file then has 96 pages, and 94 after step 2.
+- The appendix has 5 pages. The whole file then has 95 pages, and 93 after step 2.
 
 ### Step 2. The app (4.5)
 
