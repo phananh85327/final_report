@@ -203,14 +203,14 @@ end
 \newcommand{\mainrowfr}[5]{#1 & #2 & #3 & \mainvalfr{#4}{#5}{hit} & \mainvalfr{#4}{#5}{fhit} \\ \hline}
 % The group means and the same-size rows of one model (as in Table 3 of paper_v2_vn).
 \newcommand{\meanrowsfr}[1]{%
-  \multicolumn{5}{|l|}{\textit{Cùng số meta-path}} \\ \hline
+  \multicolumn{5}{|l|}{Cùng số meta-path} \\ \hline
   \multicolumn{3}{|l|}{Thủ công cao hơn} & \val{v3-#1-same-hit-hi-man} (\val{v3-#1-same-hit-sig-man})
     & \val{v3-#1-same-fhit-hi-man} (\val{v3-#1-same-fhit-sig-man}) \\ \hline
   \multicolumn{3}{|l|}{Tự động cao hơn} & \val{v3-#1-same-hit-hi-srch} (\val{v3-#1-same-hit-sig-srch})
     & \val{v3-#1-same-fhit-hi-srch} (\val{v3-#1-same-fhit-sig-srch}) \\ \hline
   \multicolumn{3}{|l|}{Chênh lệch, $M = 4$} & \val{v3-#1-4-hit-rel}\% & \val{v3-#1-4-fhit-rel}\% \\ \hline
   \multicolumn{3}{|l|}{Chênh lệch, $M = 6$} & \val{v3-#1-6-hit-rel}\% & \val{v3-#1-6-fhit-rel}\% \\ \hline
-  \multicolumn{5}{|l|}{\textit{Trung bình cả \val{v3-nsets-man} tập của mỗi nhóm, để tham khảo}} \\ \hline
+  \multicolumn{5}{|l|}{Trung bình cả \val{v3-nsets-man} tập của mỗi nhóm, để tham khảo} \\ \hline
   \multicolumn{3}{|l|}{Thủ công} & \val{v3-#1-hit-mean-man} & \val{v3-#1-fhit-mean-man} \\ \hline
   \multicolumn{3}{|l|}{Tự động} & \val{v3-#1-hit-mean-srch} & \val{v3-#1-fhit-mean-srch} \\ \hline}
 % One row of Bảng tab:groups: sampled and full Hit@10 over all test edges, then sampled by user group.
@@ -293,8 +293,8 @@ Công trình được hoàn thành tại:
 \textbf{Người hướng dẫn 1 \hfill Người hướng dẫn 2 \hfill Ủy viên phản biện}
 
 \noindent
-{\small \textit{(Ghi rõ họ, tên, học hàm, \hfill (Ghi rõ họ, tên, học hàm, \hfill (Ghi rõ họ, tên, học hàm,} \par}
-{\small \textit{học vị và chữ ký) \hfill học vị và chữ ký) \hfill học vị và chữ ký)} \par}
+{\small (Ghi rõ họ, tên, học hàm, \hfill (Ghi rõ họ, tên, học hàm, \hfill (Ghi rõ họ, tên, học hàm, \par}
+{\small học vị và chữ ký) \hfill học vị và chữ ký) \hfill học vị và chữ ký) \par}
 \vspace{4cm}
 
 %\noindent
@@ -396,14 +396,14 @@ Mục tiêu nghiên cứu là xây dựng ứng dụng gợi ý sản phẩm có
 \textbf{CÁN BỘ HƯỚNG DẪN 1 \hfill CÁN BỘ HƯỚNG DẪN 2}
 
 \noindent
-{\small \textit{(Ghi rõ họ, tên, học hàm, học vị và chữ ký) \hfill (Ghi rõ họ, tên, học hàm, học vị và chữ ký)} \par}
+{\small (Ghi rõ họ, tên, học hàm, học vị và chữ ký) \hfill (Ghi rõ họ, tên, học hàm, học vị và chữ ký) \par}
 \vspace{2.5cm}
 
 \noindent
 \textbf{CHỦ NHIỆM NGÀNH \hfill TRƯỞNG KHOA CNTT}
 
 \noindent
-{\small \textit{(Ghi rõ họ, tên, học hàm, học vị và chữ ký) \hfill (Ghi rõ họ, tên, học hàm, học vị và chữ ký)} \par}
+{\small (Ghi rõ họ, tên, học hàm, học vị và chữ ký) \hfill (Ghi rõ họ, tên, học hàm, học vị và chữ ký) \par}
 \endgroup
 
 \clearpage
@@ -732,7 +732,7 @@ Về mặt bản chất, quá trình gợi ý là việc ánh xạ thông tin t�
 Dựa trên cách tính điểm số, các hệ thống gợi ý truyền thống thường được phân loại thành các hướng tiếp cận chủ đạo sau:
 
 \begin{itemize}
-    \item Phương pháp lọc cộng tác: Đây là một trong những phương pháp phổ biến nhất trong các hệ thống gợi ý thương mại điện tử. Nguyên lý cốt lõi dựa trên giả định rằng những người dùng có hành vi hoặc sở thích tương đồng trong quá khứ sẽ có xu hướng đưa ra những quyết định giống nhau trong tương lai. Lọc cộng tác gồm hai nhóm. Nhóm dựa trên bộ nhớ gồm lọc \textit{dựa trên người dùng} và lọc \textit{dựa trên sản phẩm}. Nhóm dựa trên mô hình học các vectơ tiềm ẩn cho người dùng và sản phẩm, tiêu biểu là phân rã ma trận. Mặc dù mang lại hiệu quả cao, phương pháp này tồn tại hai nhược điểm lớn là vấn đề khởi đầu lạnh (người dùng hoặc sản phẩm mới chưa có lịch sử tương tác) và tính thưa thớt của dữ liệu tương tác thực tế.
+    \item Phương pháp lọc cộng tác: Đây là một trong những phương pháp phổ biến nhất trong các hệ thống gợi ý thương mại điện tử. Nguyên lý cốt lõi dựa trên giả định rằng những người dùng có hành vi hoặc sở thích tương đồng trong quá khứ sẽ có xu hướng đưa ra những quyết định giống nhau trong tương lai. Lọc cộng tác gồm hai nhóm. Nhóm dựa trên bộ nhớ gồm lọc dựa trên người dùng và lọc dựa trên sản phẩm. Nhóm dựa trên mô hình học các vectơ tiềm ẩn cho người dùng và sản phẩm, tiêu biểu là phân rã ma trận. Mặc dù mang lại hiệu quả cao, phương pháp này tồn tại hai nhược điểm lớn là vấn đề khởi đầu lạnh (người dùng hoặc sản phẩm mới chưa có lịch sử tương tác) và tính thưa thớt của dữ liệu tương tác thực tế.
 
     \item Phương pháp lọc dựa trên nội dung: Khác với lọc cộng tác, phương pháp này không phụ thuộc vào hành vi của những người dùng khác mà tập trung phân tích các thuộc tính mô tả của sản phẩm (danh mục, từ khóa, mức giá) kết hợp với hồ sơ sở thích của từng người dùng. Hệ thống thường xây dựng vectơ hồ sơ của người dùng từ đặc trưng của các sản phẩm mà người đó đã quan tâm rồi so sánh vectơ này với vectơ đặc trưng của từng sản phẩm để tính độ tương đồng. Ưu điểm lớn nhất là khả năng gợi ý cả những sản phẩm mới chưa có lịch sử tương tác. Tuy nhiên, phương pháp này bị giới hạn bởi tính quá chuyên biệt, khiến hệ thống chủ yếu gợi ý những sản phẩm giống với những gì người dùng đã biết, từ đó hạn chế khả năng khám phá những mối quan tâm mới của người dùng.
 
@@ -763,7 +763,7 @@ Trong đề án, HIN được xây dựng từ tập dữ liệu Amazon-Meta \ci
 \noindent
 Định nghĩa 2: Khái niệm meta-path
 
-Vì HIN chứa nhiều loại nút và cạnh khác nhau, hai nút bất kỳ có thể được nối với nhau qua nhiều đường đi mang ngữ nghĩa khác nhau. Để phân biệt các ngữ nghĩa này, khái niệm \textit{meta-path} được định nghĩa. Một meta-path $\Phi$ là một đường đi trên lược đồ mạng, từ loại nút bắt đầu $A_1$ đến loại nút kết thúc $A_{l+1}$, có dạng:
+Vì HIN chứa nhiều loại nút và cạnh khác nhau, hai nút bất kỳ có thể được nối với nhau qua nhiều đường đi mang ngữ nghĩa khác nhau. Để phân biệt các ngữ nghĩa này, khái niệm meta-path được định nghĩa. Một meta-path $\Phi$ là một đường đi trên lược đồ mạng, từ loại nút bắt đầu $A_1$ đến loại nút kết thúc $A_{l+1}$, có dạng:
 \begin{equation}
   A_{1} \xrightarrow{R_{1}} A_{2} \xrightarrow{R_{2}} \cdots \xrightarrow{R_{l}} A_{l+1}
 \end{equation}
@@ -1156,7 +1156,7 @@ Cách gọi: Đề án gọi HAN dùng một tập thủ công là HAN và HAN d
     \hline
     \textbf{Mô hình gốc} & \textbf{Trong đề án} & \textbf{Lý do} \\
     \hline
-    \multicolumn{3}{|l|}{\textit{HAN}} \\
+    \multicolumn{3}{|l|}{HAN} \\
     \hline
     Phân loại nút với hàm mất mát entropy chéo & Dự đoán liên kết với hàm mất mát BPR. HAN tạo vectơ nhúng cho sản phẩm, mỗi người dùng là một vectơ nhúng tự do & Mọi tập meta-path có cùng phía người dùng \\
     \hline
@@ -1164,13 +1164,13 @@ Cách gọi: Đề án gọi HAN dùng một tập thủ công là HAN và HAN d
     \hline
     Tầng chú ý của mỗi meta-path được khởi tạo ngẫu nhiên riêng và trọng số meta-path được học từ epoch đầu & Cùng một khởi tạo cho mọi meta-path và trọng số được giữ bằng nhau trong \val{han-set-beta-warmup} epoch đầu & Trọng số không phụ thuộc vào vị trí của meta-path trong danh sách và không bị một meta-path chiếm hết \\
     \hline
-    \multicolumn{3}{|l|}{\textit{metapath2vec}} \\
+    \multicolumn{3}{|l|}{metapath2vec} \\
     \hline
     Mỗi mô hình dùng một meta-path & Mọi meta-path của một tập được đi cùng nhau & Mỗi tập cho một bộ vectơ nhúng như với HAN \\
     \hline
     Mẫu âm rút theo phân phối $P(u)$ trên mọi loại nút & Mẫu âm rút đều trong cùng loại với nút ngữ cảnh & Mô hình không thể chỉ học cách phân biệt các loại nút \\
     \hline
-    \multicolumn{3}{|l|}{\textit{GAT}} \\
+    \multicolumn{3}{|l|}{GAT} \\
     \hline
     Trong thực nghiệm của HAN, GAT chạy trên đồ thị của từng meta-path & Không phân biệt loại nút, chạy trên mọi quan hệ cùng lúc và không dùng meta-path & Mô hình cơ sở đồng nhất cho biết kết quả đạt được khi không dùng meta-path \\
     \hline
@@ -1302,7 +1302,7 @@ Chọn các tương tác tích cực: Một nhận xét từ \val{rule-pos-ratin
 
 Lọc $k$-core: Cuối cùng đề án lọc $k$-core với $k = \val{rule-kcore}$, tức chỉ giữ lại những người dùng và sản phẩm có ít nhất \val{rule-kcore} tương tác. Việc lọc được lặp lại cho đến khi không còn nút nào bị loại, sau \val{kcore-iterations} vòng. Bước này giống với đề cương nhưng được thực hiện sau bước gộp ấn bản và bước loại tài khoản để chỉ đếm các tương tác khác nhau.
 
-Tác động: Bảng \ref{tab:clean_effect} so sánh dữ liệu khi không gộp ấn bản và không loại tài khoản (\textit{trước}) với dữ liệu dùng trong đề án (\textit{sau}). Cả hai phiên bản đều qua các bước còn lại. Hai bước này thu nhỏ đồ thị từ \val{before-edges} xuống \val{after-edges} cạnh người dùng--sản phẩm và giảm tỷ lệ cạnh thử nghiệm có bản sao trong tập huấn luyện từ \valt{before-testleak-pct}\% xuống \valt{after-testleak-pct}\%. Một phép kiểm tra thứ hai tìm các sản phẩm có tập người nhận xét giống hệt nhau. Phép kiểm tra này thấy \val{twin-test} cạnh thử nghiệm có một sản phẩm như vậy trong tập huấn luyện. Bỏ các cạnh này không làm Hit@10 thử nghiệm của lần chạy nào thay đổi quá \val{twin-maxdiff}.
+Tác động: Bảng \ref{tab:clean_effect} so sánh dữ liệu khi không gộp ấn bản và không loại tài khoản (trước) với dữ liệu dùng trong đề án (sau). Cả hai phiên bản đều qua các bước còn lại. Hai bước này thu nhỏ đồ thị từ \val{before-edges} xuống \val{after-edges} cạnh người dùng--sản phẩm và giảm tỷ lệ cạnh thử nghiệm có bản sao trong tập huấn luyện từ \valt{before-testleak-pct}\% xuống \valt{after-testleak-pct}\%. Một phép kiểm tra thứ hai tìm các sản phẩm có tập người nhận xét giống hệt nhau. Phép kiểm tra này thấy \val{twin-test} cạnh thử nghiệm có một sản phẩm như vậy trong tập huấn luyện. Bỏ các cạnh này không làm Hit@10 thử nghiệm của lần chạy nào thay đổi quá \val{twin-maxdiff}.
 
 \begin{table}[!htb]
 \centering
@@ -1350,7 +1350,7 @@ Khác biệt so với đề cương: Đề cương dự kiến dùng thêm thứ
 
 Liên kết danh mục: Mỗi sản phẩm chỉ được nối với các danh mục lá tương ứng. Nếu nối thêm mọi danh mục cha, sản phẩm trung vị sẽ có \val{cat-all-median} danh mục thay vì \val{after-leafcats-med} và \val{cat-all-largest-pct}\% số sản phẩm sẽ rơi vào cùng một danh mục. Khi đó các đường đi P--C--P sẽ dày đặc gấp khoảng \val{cat-pcp-ratio} lần. Với liên kết chỉ tới danh mục lá, chỉ \val{pcp-isolated} sản phẩm không có láng giềng nào theo meta-path PCP.
 
-Các meta-path gần rỗng: Một bước đơn lẻ trên cây danh mục hiếm khi dẫn tới một sản phẩm khác. Theo meta-path PCCP, \val{pccp-reach-dvd-pct}\% số DVD và \val{pccp-reach-video-pct}\% số video có láng giềng là một sản phẩm khác. Tỷ lệ này chỉ là \val{pccp-reach-book-pct}\% với sách và \val{pccp-reach-music-pct}\% với nhạc. Đề án gọi sáu meta-path ứng viên có một bước như vậy là \textit{gần rỗng}. Đó là PCCP, PCCPP, PCCPPP, PCCPCP, PCCPUP và PPCCPP. Trong các đồ thị của HAN, mỗi meta-path này để \val{empty-isolated-min-pct}--\val{empty-isolated-max-pct}\% số sản phẩm không có láng giềng nào. Ngược lại, PCCCP đi qua danh mục cha để tới các danh mục anh em nên mọi sản phẩm đều có láng giềng. Sách và nhạc chiếm \val{group-bookmusic-pct}\% số sản phẩm và \val{test-bookmusic-pct}\% số cạnh thử nghiệm nên các meta-path gần rỗng sẽ được nhắc lại khi phân tích kết quả ở Mục 4.4.
+Các meta-path gần rỗng: Một bước đơn lẻ trên cây danh mục hiếm khi dẫn tới một sản phẩm khác. Theo meta-path PCCP, \val{pccp-reach-dvd-pct}\% số DVD và \val{pccp-reach-video-pct}\% số video có láng giềng là một sản phẩm khác. Tỷ lệ này chỉ là \val{pccp-reach-book-pct}\% với sách và \val{pccp-reach-music-pct}\% với nhạc. Đề án gọi sáu meta-path ứng viên có một bước như vậy là gần rỗng. Đó là PCCP, PCCPP, PCCPPP, PCCPCP, PCCPUP và PPCCPP. Trong các đồ thị của HAN, mỗi meta-path này để \val{empty-isolated-min-pct}--\val{empty-isolated-max-pct}\% số sản phẩm không có láng giềng nào. Ngược lại, PCCCP đi qua danh mục cha để tới các danh mục anh em nên mọi sản phẩm đều có láng giềng. Sách và nhạc chiếm \val{group-bookmusic-pct}\% số sản phẩm và \val{test-bookmusic-pct}\% số cạnh thử nghiệm nên các meta-path gần rỗng sẽ được nhắc lại khi phân tích kết quả ở Mục 4.4.
 
 Phép chia dữ liệu: Đề án chia ngẫu nhiên một lần \val{after-edges} cạnh người dùng--sản phẩm thành \val{split-train} cạnh huấn luyện, \val{split-val} cạnh xác thực và \val{split-test} cạnh thử nghiệm theo tỷ lệ 80/10/10 với seed của phép chia là \val{split-seed}. Mọi đồ thị và mọi bước đi ngẫu nhiên chỉ dùng các cạnh huấn luyện. Các cạnh xác thực dẫn dắt việc tìm kiếm tự động và mọi lựa chọn trong quá trình huấn luyện, còn các cạnh thử nghiệm chỉ dùng để báo cáo kết quả. Mỗi người dùng có trung vị \val{train-deg-med} cạnh huấn luyện, trung bình \val{train-deg-mean} và lớn nhất \val{train-deg-max}. Các cạnh người dùng--sản phẩm là các nhận xét tích cực có ngày từ năm \val{review-year-first} đến năm \val{review-year-last}, trong đó \val{review-bulk-pct}\% thuộc các năm \val{review-year-bulk-first}--\val{review-year-bulk-last}. Phép chia bỏ qua ngày nhận xét. Đây là một hạn chế sẽ được nói thêm ở Chương 5. Bảng \ref{tab:graph} tóm tắt đồ thị dùng trong thực nghiệm.
 
@@ -1409,7 +1409,7 @@ Các tập thủ công được cố định trước khi có bất kỳ kết q
     \hline
     \textbf{Tập} & \textbf{Meta-path} & \textbf{Cách chọn} \\
     \hline
-    \multicolumn{3}{|l|}{\textit{Tự động: LMSPS, \val{search-runs} lần chạy cho mỗi kích thước tập, kết hợp lại}} \\
+    \multicolumn{3}{|l|}{Tự động: LMSPS, \val{search-runs} lần chạy cho mỗi kích thước tập, kết hợp lại} \\
     \hline
     \texttt{a1}, 4 meta-path & \texttt{\val{set-f4a1}} & Điểm trung bình tốt nhất trong \val{search-window-4} tập được giữ lại \\
     \hline
@@ -1423,7 +1423,7 @@ Các tập thủ công được cố định trước khi có bất kỳ kết q
     \hline
     \texttt{c}, 6 meta-path & \texttt{\val{set-f6c}} & Tập đồng thuận của bỏ phiếu \\
     \hline
-    \multicolumn{3}{|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\textit{Thủ công: phần lớn theo các nguyên tắc nêu rõ nhằm mô phỏng cách một chuyên gia lựa chọn meta-path, cố định trước khi có kết quả trên dữ liệu đã làm sạch}} \\
+    \multicolumn{3}{|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{Thủ công: phần lớn theo các nguyên tắc nêu rõ nhằm mô phỏng cách một chuyên gia lựa chọn meta-path, cố định trước khi có kết quả trên dữ liệu đã làm sạch} \\
     \hline
     M2 & \texttt{\val{set-m2}} & Mỗi loại liên kết một meta-path: mua kèm, đồng nhận xét, danh mục \\
     \hline
@@ -1458,7 +1458,7 @@ Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá 
     \hline
     \textbf{Thiết lập} & \textbf{Giá trị} \\
     \hline
-    \multicolumn{2}{|l|}{\textit{Tìm kiếm tự động (LMSPS cho dự đoán liên kết)}} \\
+    \multicolumn{2}{|l|}{Tìm kiếm tự động (LMSPS cho dự đoán liên kết)} \\
     \hline
     Tập và nhóm ứng viên & $M = 4$ hoặc 6 meta-path. Nhóm ứng viên cuối gồm $V = \val{search-pool}$ meta-path nên cả \val{search-sets} tập được tính điểm \\
     \hline
@@ -1468,7 +1468,7 @@ Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá 
     \hline
     Bộ tối ưu & Adam với tốc độ học \val{search-lr} cho trọng số và \val{search-alr} cho $\alpha$, không suy giảm trọng số. Lô gồm \val{search-batch} cạnh \\
     \hline
-    \multicolumn{2}{|l|}{\textit{HAN}} \\
+    \multicolumn{2}{|l|}{HAN} \\
     \hline
     Bộ mã hóa & Đặc trưng sản phẩm \val{han-set-in-dim} chiều. Mỗi meta-path một tầng chú ý gồm \val{han-set-num-heads} đầu chú ý \val{han-set-head-dim} chiều \\
     \hline
@@ -1478,7 +1478,7 @@ Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá 
     \hline
     Dừng & Tối đa \val{han-set-stage} epoch. Dừng khi BPR xác thực không cải thiện quá \val{han-set-min-delta} trong \val{han-set-patience} epoch \\
     \hline
-    \multicolumn{2}{|l|}{\textit{metapath2vec}} \\
+    \multicolumn{2}{|l|}{metapath2vec} \\
     \hline
     Bước đi & \val{mtv-set-walks-per-node} bước đi dài \val{mtv-set-walk-length} cho mỗi sản phẩm và mỗi meta-path \\
     \hline
@@ -1488,7 +1488,7 @@ Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá 
     \hline
     Dừng & Tối đa \val{mtv-set-epochs} lượt qua các bước đi. Kiểm tra BPR xác thực \val{mtv-set-evals-per-epoch} lần mỗi lượt và dừng sau \val{mtv-set-patience} lần không cải thiện quá \val{mtv-set-min-delta} \\
     \hline
-    \multicolumn{2}{|l|}{\textit{GAT}} \\
+    \multicolumn{2}{|l|}{GAT} \\
     \hline
     Bộ mã hóa & Mỗi loại nút một phép chiếu về \val{gat-set-in-dim} chiều, sau đó \val{gat-set-layers} tầng với \val{gat-set-num-heads} đầu chú ý (tổng cộng \val{gat-set-hidden} chiều) \\
     \hline
@@ -1508,7 +1508,7 @@ Phép so sánh chính đặt mỗi tập tự động cạnh mỗi tập thủ c
 
 Mỗi cặp được so sánh bằng kiểm định $t$ hai phía của Welch trên ba seed của mỗi bên \cite{welch1947generalization}. Kiểm định này không giả định hai bên có cùng phương sai. Với chỉ ba seed, một cặp không có $p < 0,05$ chưa chắc là hai tập ngang nhau. Các giá trị $p$ cũng không được hiệu chỉnh cho việc thực hiện nhiều phép so sánh. Vì Hit@10 lấy mẫu là độ đo duy nhất được cố định từ trước, các độ đo khác và giá trị $p$ của chúng chỉ mang tính bổ trợ. Mức độ tương quan giữa các kết quả được đo bằng hệ số tương quan Spearman với giá trị $p$ hoán vị từ \val{perm-shuffles} lần xáo trộn.
 
-Với mỗi mô hình, \emph{tập chọn theo xác thực} là tập có BPR xác thực trung bình thấp nhất trong \val{v3-nsets} tập. Đây là tập mà một người chỉ dựa vào dữ liệu xác thực sẽ chọn khi chưa biết kết quả thử nghiệm.
+Với mỗi mô hình, tập chọn theo xác thực là tập có BPR xác thực trung bình thấp nhất trong \val{v3-nsets} tập. Đây là tập mà một người chỉ dựa vào dữ liệu xác thực sẽ chọn khi chưa biết kết quả thử nghiệm.
 
 \subsection*{4.3.4. Môi trường thực nghiệm}
 \addcontentsline{toc}{subsection}{4.3.4. Môi trường thực nghiệm}
@@ -1979,7 +1979,7 @@ Ngày, tháng, năm sinh: 17/10/2000 \hspace{2cm} Nơi sinh: TP. Hồ Chí Minh
 
 \vspace{0.5cm}
 \noindent
-\textbf{QUÁ TRÌNH ĐÀO TẠO} \textit{(Bắt đầu từ Đại học đến nay)}
+\textbf{QUÁ TRÌNH ĐÀO TẠO} (Bắt đầu từ Đại học đến nay)
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}p{3.8cm}>{\raggedright\arraybackslash}X@{}}
@@ -1989,7 +1989,7 @@ Ngày, tháng, năm sinh: 17/10/2000 \hspace{2cm} Nơi sinh: TP. Hồ Chí Minh
 
 \vspace{0.5cm}
 \noindent
-\textbf{QUÁ TRÌNH CÔNG TÁC} \textit{(Bắt đầu từ khi đi làm đến nay)}
+\textbf{QUÁ TRÌNH CÔNG TÁC} (Bắt đầu từ khi đi làm đến nay)
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}p{3.8cm}>{\raggedright\arraybackslash}X@{}}
