@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 97 pages, counting every page, covers and CV included (25 December 2026, with the shorter Bảng 3.1).
+- **Now:** 97 pages, counting every page, covers and CV included (25 December 2026, with the shorter Bảng 3.1 and Hình 3.2).
 - **Good target:** 95 pages or fewer. This leaves room for the new app screenshots and for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## The steps
