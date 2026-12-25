@@ -927,16 +927,7 @@ Trong đề án, metapath2vec là mô hình thứ hai dùng cùng các tập met
 \section*{3.1. Kiến trúc tổng quan của hệ thống gợi ý sản phẩm}
 \addcontentsline{toc}{section}{3.1. Kiến trúc tổng quan của hệ thống gợi ý sản phẩm}
 
-Để đi từ dữ liệu thô đến một ứng dụng gợi ý sản phẩm, đề án xây dựng một hệ thống gồm năm giai đoạn như ở Hình \ref{fig:system_pipeline}. Mỗi giai đoạn dùng kết quả đã lưu của các giai đoạn trước. Bốn giai đoạn đầu được viết bằng Python, còn ứng dụng gợi ý gồm một dịch vụ web và một giao diện web. Mỗi khung nét đứt trong hình là một giai đoạn. Các khối có góc bo tròn là các bước xử lý hoặc các mô hình, còn các khối có góc vuông là dữ liệu được lưu lại.
-
-\begin{figure}[!htb]
-  \centering
-  % Drawn for this report (no source to adapt from). Figures/system_pipeline.tex (TikZ) and
-  % Figures/system_pipeline.drawio (draw.io) come from the same description (figlib.py).
-  \input{Figures/system_pipeline}
-  \caption{Sơ đồ kiến trúc tổng quan của hệ thống gợi ý sản phẩm.}
-  \label{fig:system_pipeline}
-\end{figure}
+Để đi từ dữ liệu thô đến một ứng dụng gợi ý sản phẩm, đề án xây dựng một hệ thống gồm năm giai đoạn như ở Hình \ref{fig:system_pipeline}. Mỗi giai đoạn dùng kết quả đã lưu của các giai đoạn trước. Bốn giai đoạn đầu được viết bằng Python, còn ứng dụng gợi ý gồm một dịch vụ web và một giao diện web.
 
 \begin{itemize}
     \item Xử lý dữ liệu và dựng đồ thị: Tệp dữ liệu thô của Amazon-Meta SNAP \cite{leskovec2007viral} được trích xuất và làm sạch thành các bảng sản phẩm, danh mục, người dùng và nhận xét. Từ các bảng này, hệ thống dựng một HIN gồm ba loại nút là sản phẩm, danh mục và người dùng cùng bốn loại quan hệ (Mục 2.2). Các cạnh người dùng--sản phẩm được chia ngẫu nhiên một lần thành tập huấn luyện, tập xác thực và tập thử nghiệm theo tỷ lệ 80/10/10. Mọi đồ thị dùng cho việc học chỉ được dựng từ các cạnh huấn luyện. Chi tiết sẽ được trình bày ở Mục 4.1 và 4.2.
@@ -945,12 +936,23 @@ Trong đề án, metapath2vec là mô hình thứ hai dùng cùng các tập met
 
     \item Huấn luyện mô hình: Mỗi tập meta-path được dùng để huấn luyện hai mô hình là HAN và metapath2vec với ba seed (Mục 3.3). Mọi mô hình chỉ dùng các cạnh huấn luyện và đều lưu kết quả theo cùng một dạng gồm một vectơ cho mỗi người dùng và một vectơ cho mỗi sản phẩm. Điểm của một cặp người dùng và sản phẩm là tích vô hướng của hai vectơ này. Nhờ vậy, phần đánh giá và ứng dụng gợi ý xử lý mọi mô hình theo cùng một cách.
 
-    \item Đánh giá: Mọi mô hình được đánh giá trên cùng các cạnh thử nghiệm. Độ đo chính được cố định từ trước là Hit@10 khi xếp hạng mỗi cạnh thử nghiệm cùng \val{split-negatives} sản phẩm mẫu âm. Kết quả được kiểm tra thêm bằng NDCG@10 và bằng phép xếp hạng trên toàn bộ sản phẩm. Chi phí của việc tìm kiếm tự động được đo bằng số giờ chạy trên bộ xử lý đồ họa (GPU). Cách đánh giá sẽ được trình bày ở Mục 4.4.
+    \item Đánh giá: Mọi mô hình được đánh giá trên cùng các cạnh thử nghiệm. Độ đo chính được cố định từ trước là Hit@10 khi xếp hạng mỗi cạnh thử nghiệm cùng \val{split-negatives} sản phẩm mẫu âm. Kết quả được kiểm tra thêm bằng NDCG@10 và bằng phép xếp hạng trên toàn bộ sản phẩm. Chi phí của việc tìm kiếm tự động được đo bằng số giờ chạy trên bộ xử lý đồ họa (GPU). Chi tiết sẽ được trình bày ở Mục 4.4.
 
     \item Ứng dụng gợi ý: Một dịch vụ web viết bằng Python đọc các vectơ đã lưu của các mô hình cùng các bảng người dùng, sản phẩm và danh mục. Dịch vụ này trả về danh sách sản phẩm gợi ý cho một người dùng và các sản phẩm tương tự với một sản phẩm. Giao diện web gọi dịch vụ này để hiển thị thông tin và danh mục của sản phẩm, các sản phẩm người dùng đã nhận xét cùng danh sách gợi ý của các mô hình đặt cạnh nhau. Vì ứng dụng dùng kết quả đã lưu nên không cần huấn luyện lại mô hình khi có truy vấn. Ứng dụng này sẽ được trình bày ở Mục 4.5.
 \end{itemize}
 
 Hệ thống được cài đặt trong ba bộ mã nguồn. Bộ thứ nhất được xây dựng từ mã nguồn gốc của LMSPS \cite{li2024longrange} và chứa phần xử lý dữ liệu cùng phần tìm kiếm meta-path tự động. Bộ thứ hai cài đặt lại HAN \cite{wang2019heterogeneous} bằng PyTorch và chứa các mô hình, phần đánh giá cùng dịch vụ gợi ý. Bộ thứ ba chứa giao diện web. Dữ liệu đồ thị và các tập meta-path do LMSPS chọn được chép từ bộ thứ nhất sang bộ thứ hai. Sau đó, một bước kiểm tra bảo đảm các mô hình dùng đúng dữ liệu và phép chia của bước tìm kiếm (Mục 3.3).
+
+Hình \ref{fig:system_pipeline} tóm tắt năm giai đoạn trên. Mỗi khung nét đứt là một giai đoạn. Các khối có góc bo tròn là các bước xử lý hoặc các mô hình, còn các khối có góc vuông là dữ liệu được lưu lại.
+
+\begin{figure}[H]
+  \centering
+  % Drawn for this report (no source to adapt from). Figures/system_pipeline.tex (TikZ) and
+  % Figures/system_pipeline.drawio (draw.io) come from the same description (figlib.py).
+  \input{Figures/system_pipeline}
+  \caption{Sơ đồ kiến trúc tổng quan của hệ thống gợi ý sản phẩm.}
+  \label{fig:system_pipeline}
+\end{figure}
 
 \section*{3.2. Đề xuất phương pháp áp dụng tìm kiếm meta-path tự động}
 \addcontentsline{toc}{section}{3.2. Đề xuất phương pháp áp dụng tìm kiếm meta-path tự động}

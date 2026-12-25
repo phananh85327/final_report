@@ -3,7 +3,8 @@
 % (22 December 2026: the random-draw and popularity boxes removed by hand in both files, the other
 % boxes of their rows re-centred, Metapath2Vec written metapath2vec as in the papers; in the version
 % without GAT the GAT box and its arrow removed too, HAN and metapath2vec re-centred)
-% and labels. 1 draw.io px = 1 pt, y downwards. Text is \normalsize (13 pt), as in the body.
+% and labels. 25 December 2026: the box of the saved files no longer names the edge split, which is not
+% saved but rebuilt from the fixed seed in every run (link_data.py). 1 draw.io px = 1 pt, y downwards. Text is \normalsize (13 pt), as in the body.
 \begin{tikzpicture}[x=1pt, y=-1pt, >=latex, line width=0.6pt,
   every node/.style={inner sep=2pt, align=center, text=black}]
   \node[draw, dashed, rounded corners=5pt, minimum width=394pt, minimum height=68pt, font={\setstretch{1}\normalsize}] (s1) at (219, 34) {};
@@ -11,7 +12,7 @@
   \node[draw, minimum width=112pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (raw) at (86, 41) {Tệp dữ liệu thô\\ Amazon-Meta};
   \node[draw, rounded corners=4pt, minimum width=112pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (ext) at (219, 41) {Trích xuất\\ và làm sạch};
   \node[draw, rounded corners=4pt, minimum width=112pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (hin) at (352, 41) {Dựng HIN và chia\\ cạnh 80/10/10};
-  \node[draw, minimum width=230pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (files) at (265, 100) {Tệp bảng dữ liệu và tệp đồ thị\\ (HIN và phép chia cạnh)};
+  \node[draw, minimum width=230pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (files) at (265, 100) {Tệp bảng dữ liệu\\ và tệp đồ thị (HIN)};
   \node[draw, dashed, rounded corners=5pt, minimum width=394pt, minimum height=68pt, font={\setstretch{1}\normalsize}] (s2) at (219, 166) {};
   \node[font={\setstretch{1}\normalsize}, anchor=west] (s2_t) at (30, 142) {\textbf{Chọn tập meta-path} từ \val{search-cands} ứng viên};
   \node[draw, rounded corners=4pt, minimum width=120pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (lmsps) at (147, 173) {Tìm kiếm tự động\\ bằng LMSPS};
