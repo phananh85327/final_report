@@ -724,7 +724,7 @@ Phạm vi nghiên cứu và đánh giá: Đề án chỉ xét bài toán dự đ
 
 Hệ thống gợi ý là một hướng nghiên cứu thuộc lĩnh vực học máy và khai phá dữ liệu, nhằm dự đoán sở thích, mức độ quan tâm hoặc đánh giá mà một người dùng cụ thể sẽ dành cho một sản phẩm hoặc dịch vụ. Trong thương mại điện tử hiện đại, khối lượng hàng hóa và nội dung số ngày càng lớn nên các hệ thống gợi ý đã trở thành một công cụ quan trọng. Chúng giúp giảm tình trạng quá tải thông tin đối với người tiêu dùng. Gợi ý cá nhân hóa có lợi cho cả hai phía: doanh nghiệp có thể tăng doanh số, còn khách hàng dễ tìm được nội dung phù hợp hơn \cite{rendle2009bpr}.
 
-Về mặt bản chất, quá trình gợi ý là việc ánh xạ thông tin từ không gian người dùng và không gian sản phẩm để tính một điểm số phù hợp cho từng cặp người dùng và sản phẩm. Khi người dùng chấm điểm sản phẩm, điểm họ cho được coi là phản hồi trực tiếp (explicit feedback). Tuy nhiên, trong thực tế phần lớn phản hồi là phản hồi gián tiếp (implicit feedback) như lượt nhấp hay lượt mua, vốn chỉ cho biết các tương tác tích cực. Khi đó, bài toán gợi ý trở thành bài toán xếp hạng cá nhân hóa, trong đó các sản phẩm được xếp hạng riêng cho từng người dùng \cite{rendle2009bpr}. Đề án xét dạng bài toán này, với các nhận xét tích cực được coi là tương tác giữa người dùng và sản phẩm. Khi dữ liệu được biểu diễn dưới dạng đồ thị, bài toán tương ứng với việc dự đoán liên kết giữa nút người dùng và nút sản phẩm.
+Về mặt bản chất, quá trình gợi ý là việc ánh xạ thông tin từ không gian người dùng và không gian sản phẩm để tính điểm thể hiện mức độ phù hợp của từng cặp người dùng và sản phẩm. Khi người dùng chấm điểm sản phẩm, điểm họ cho được coi là phản hồi trực tiếp (explicit feedback). Tuy nhiên, trong thực tế phần lớn phản hồi là phản hồi gián tiếp (implicit feedback) như lượt nhấp hay lượt mua, vốn chỉ cho biết các tương tác tích cực. Khi đó, bài toán gợi ý trở thành bài toán xếp hạng cá nhân hóa, trong đó các sản phẩm được xếp hạng riêng cho từng người dùng \cite{rendle2009bpr}. Đề án xét dạng bài toán này, với các nhận xét tích cực được coi là tương tác giữa người dùng và sản phẩm. Khi dữ liệu được biểu diễn dưới dạng đồ thị, bài toán tương ứng với việc dự đoán liên kết giữa nút người dùng và nút sản phẩm.
 
 Dựa trên cách tính điểm số, các hệ thống gợi ý truyền thống thường được phân loại thành các hướng tiếp cận chủ đạo sau:
 
@@ -826,7 +826,7 @@ Vectơ nhúng của nút $i$ theo meta-path $\Phi$ là tổng có trọng số c
   \mathbf{z}^{\Phi}_i = \sigma\Bigl(\sum_{j \in \mathcal{N}^{\Phi}_i} \alpha^{\Phi}_{ij} \cdot \mathbf{h}'_j\Bigr)
 \end{equation}
 
-Vì đồ thị dị thể có tính phi tỉ lệ (scale-free) nên dữ liệu có phương sai lớn. Do đó HAN mở rộng chú ý cấp độ nút thành chú ý đa đầu (multi-head attention) để việc huấn luyện ổn định hơn. Phép chú ý được lặp lại $K$ lần và các vectơ nhúng thu được sẽ được nối với nhau \cite{wang2019heterogeneous}:
+Vì đồ thị dị thể có tính phi tỷ lệ (scale-free) nên dữ liệu có phương sai lớn. Do đó HAN mở rộng chú ý cấp độ nút thành chú ý đa đầu (multi-head attention) để việc huấn luyện ổn định hơn. Phép chú ý được lặp lại $K$ lần và các vectơ nhúng thu được sẽ được nối với nhau \cite{wang2019heterogeneous}:
 \begin{equation}
   \mathbf{z}^{\Phi}_i = \mathop{\Big\Vert}\limits_{k=1}^{K} \sigma\Bigl(\sum_{j \in \mathcal{N}^{\Phi}_i} \alpha^{\Phi,k}_{ij} \cdot \mathbf{h}'_j\Bigr)
 \end{equation}
@@ -835,11 +835,11 @@ trong đó $\alpha^{\Phi,k}_{ij}$ là hệ số chú ý của đầu thứ $k$. 
 \subsection*{2.3.3. Chú ý cấp độ ngữ nghĩa}
 \addcontentsline{toc}{subsection}{2.3.3. Chú ý cấp độ ngữ nghĩa}
 
-Mỗi nút trong HIN chứa nhiều loại thông tin ngữ nghĩa, trong khi mỗi vectơ nhúng theo meta-path chỉ phản ánh nút từ một khía cạnh. Để có vectơ nhúng đầy đủ hơn, chú ý cấp độ ngữ nghĩa tự động học tầm quan trọng của từng meta-path và kết hợp các vectơ nhúng theo meta-path \cite{wang2019heterogeneous}. Trước hết, mỗi vectơ nhúng theo meta-path được biến đổi bằng một lớp mạng perceptron, rồi được so sánh với một vectơ chú ý cấp độ ngữ nghĩa $\mathbf{q}$. Tầm quan trọng của meta-path $\Phi_m$ là trung bình của độ tương đồng này trên mọi nút:
+Mỗi nút trong HIN chứa nhiều loại thông tin ngữ nghĩa, trong khi mỗi vectơ nhúng theo meta-path chỉ phản ánh nút từ một khía cạnh. Để có vectơ nhúng đầy đủ hơn, chú ý cấp độ ngữ nghĩa tự động học tầm quan trọng của từng meta-path và kết hợp các vectơ nhúng theo meta-path \cite{wang2019heterogeneous}. Trước hết, mỗi vectơ nhúng theo meta-path được biến đổi bằng một mạng perceptron một lớp rồi được so sánh với một vectơ chú ý cấp độ ngữ nghĩa $\mathbf{q}$. Tầm quan trọng của meta-path $\Phi_m$ là trung bình của độ tương đồng này trên mọi nút:
 \begin{equation}
   w_{\Phi_m} = \frac{1}{|V|} \sum_{i \in V} \mathbf{q}^{\top} \cdot \tanh\bigl(\mathbf{W}_s \cdot \mathbf{z}^{\Phi_m}_i + \mathbf{b}_s\bigr)
 \end{equation}
-trong đó $\mathbf{W}_s$ là ma trận trọng số và $\mathbf{b}_s$ là vectơ độ lệch. Các tham số này được dùng chung cho mọi meta-path để các tầm quan trọng có thể so sánh được với nhau \cite{wang2019heterogeneous}. Tầm quan trọng của các meta-path được chuẩn hóa bằng hàm softmax thành trọng số:
+trong đó $\mathbf{W}_s$ là ma trận trọng số và $\mathbf{b}_s$ là vectơ độ lệch. Cả $\mathbf{W}_s$, $\mathbf{b}_s$ và $\mathbf{q}$ đều được dùng chung cho mọi meta-path để các tầm quan trọng có thể so sánh được với nhau \cite{wang2019heterogeneous}. Tầm quan trọng của các meta-path được chuẩn hóa bằng hàm softmax thành trọng số:
 \begin{equation}
   \beta_{\Phi_m} = \frac{\exp(w_{\Phi_m})}{\sum_{m'=1}^{M} \exp(w_{\Phi_{m'}})}
 \end{equation}
@@ -902,7 +902,7 @@ trong đó $T_V$ là tập các loại nút và xác suất $p_{\theta}(c_t \mid
   p_{\theta}(c_t \mid v) = \frac{e^{\mathbf{X}_{c_t} \cdot \mathbf{X}_v}}{\sum_{u \in V} e^{\mathbf{X}_u \cdot \mathbf{X}_v}}
 \end{equation}
 
-Vì mẫu số được tính trên toàn bộ tập nút, metapath2vec dùng kỹ thuật lấy mẫu âm. Với mỗi cặp gồm một nút và một nút ngữ cảnh, mô hình chỉ so sánh với $S$ nút âm được rút ngẫu nhiên và hàm mục tiêu trở thành \cite{dong2017metapath2vec}:
+Việc tính mẫu số trên toàn bộ tập nút rất tốn kém nên metapath2vec dùng kỹ thuật lấy mẫu âm. Với mỗi cặp gồm một nút và một nút ngữ cảnh, mô hình chỉ so sánh với $S$ nút âm được rút ngẫu nhiên và hàm mục tiêu trở thành \cite{dong2017metapath2vec}:
 \begin{equation}
   \log \sigma(\mathbf{X}_{c_t} \cdot \mathbf{X}_v) + \sum_{s=1}^{S} \mathbb{E}_{u^{s} \sim P(u)} \bigl[\log \sigma(-\mathbf{X}_{u^{s}} \cdot \mathbf{X}_v)\bigr]
 \end{equation}
