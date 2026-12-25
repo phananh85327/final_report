@@ -1058,33 +1058,6 @@ Khi quá trình lấy mẫu lũy tiến kết thúc, nhóm ứng viên cuối c�
 
 LMSPS được xây dựng cho bài toán phân loại nút, còn đề án cần chọn meta-path cho bài toán dự đoán liên kết giữa người dùng và sản phẩm. Đề án bắt đầu từ mã nguồn gốc của LMSPS và thay đổi các điểm được trình bày dưới đây. Bảng \ref{tab:lmsps_changes} tóm tắt các thay đổi này cùng với lý do.
 
-\begin{table}[!htb]
-\centering
-\caption{Các thay đổi so với LMSPS gốc và lý do.}
-\label{tab:lmsps_changes}
-{\setstretch{1}\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}X|}
-    \hline
-    \textbf{LMSPS gốc} & \textbf{Trong đề án} & \textbf{Lý do} \\
-    \hline
-    Phân loại nút với hàm mất mát entropy chéo & Dự đoán liên kết với hàm mất mát BPR trên tích vô hướng của vectơ nhúng sản phẩm và vectơ nhúng tự do của người dùng & Bài toán của đề án \\
-    \hline
-    Mọi meta-path từ loại nút đích đến một loại nút bất kỳ, kể cả đặc trưng gốc & \val{search-cands} meta-path từ sản phẩm đến sản phẩm dài từ 1--\val{search-hops} bước, mỗi cặp meta-path ngược nhau chỉ giữ lại một & Mỗi meta-path phải cho HAN một đồ thị sản phẩm \\
-    \hline
-    Đặc trưng meta-path tính trên toàn bộ đồ thị & Bước học $\omega$ dùng đặc trưng meta-path qua người dùng được tính lại khi bỏ lần lượt từng phần tư số cạnh huấn luyện & Mỗi cạnh huấn luyện cũng là một cạnh của đồ thị \\
-    \hline
-    $M = 30$ meta-path lấy mẫu từ nhóm ứng viên $V = 60$ trong 200 epoch & $M = 4$ hoặc 6 từ $V = \val{search-pool}$ trong \val{search-epochs} epoch & Kích thước tập của đề án. Nhóm ứng viên cuối đủ nhỏ để tính điểm mọi tập của nhóm \\
-    \hline
-    200 tập lấy mẫu, mỗi tập tính điểm với nhiễu Gumbel mới & Cả \val{search-sets} tập được tính điểm một lần, không có nhiễu & Nhiễu làm điểm của một tập thay đổi nhiều hơn chênh lệch giữa các tập \\
-    \hline
-    Một lần tìm kiếm & \val{search-runs} lần tìm kiếm cho mỗi kích thước tập, kết hợp bằng điểm trung bình và bỏ phiếu & Nhiều tập có điểm gần bằng nhau nên một lần chạy chưa đủ để xếp hạng các tập tốt nhất \\
-    \hline
-    Huấn luyện lại mạng của LMSPS với các meta-path đã chọn & Không huấn luyện lại, các tập được chuyển cho HAN và metapath2vec & Đề án so sánh các tập này với các tập thủ công trong chính hai mô hình đó \\
-    \hline
-\end{tabularx}}
-\end{table}
-
-\clearpage
 
 Điểm và hàm mất mát: Nút đích là sản phẩm. Mỗi đặc trưng meta-path của sản phẩm $p$ đi qua một ánh xạ tuyến tính riêng rồi được cộng lại với trọng số là độ mạnh $q'_k$ như ở công thức \eqref{eq:lmsps_forward}. Kết quả đi qua một hàm kích hoạt phi tuyến và dropout để cho ra vectơ nhúng $\mathbf{h}_p$ của sản phẩm. Mỗi người dùng $u$ có một vectơ nhúng tự do $\mathbf{e}_u$ gồm \val{search-hidden} chiều, tức một vectơ tham số được học trực tiếp chứ không được tính từ đặc trưng. Điểm của một cặp người dùng và sản phẩm là tích vô hướng của hai vectơ này:
 
@@ -1100,6 +1073,32 @@ Super-net được huấn luyện với hàm mất mát BPR \cite{rendle2009bpr}
   \label{eq:bpr}
 \end{equation}
 trong đó $(u, p^{+})$ là một cạnh huấn luyện, $p^{-}$ là một sản phẩm được lấy ngẫu nhiên trong số các sản phẩm mà $u$ không có cạnh huấn luyện nối tới và $\sigma(x) = 1/(1 + e^{-x})$. Hàm mất mát này đẩy điểm của sản phẩm mà người dùng đã nhận xét tích cực lên cao hơn điểm của sản phẩm còn lại \cite{rendle2009bpr}. HAN sẽ dùng cùng cách tính điểm và hàm mất mát này (Mục 3.3).
+
+\begin{table}[!htb]
+\centering
+\caption{Các thay đổi so với LMSPS gốc và lý do.}
+\label{tab:lmsps_changes}
+{\setstretch{1}\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.7cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{LMSPS gốc} & \textbf{Trong đề án} & \textbf{Lý do} \\
+    \hline
+    Phân loại nút với hàm mất mát entropy chéo & Dự đoán liên kết với hàm mất mát BPR & Bài toán của đề án \\
+    \hline
+    Mọi meta-path từ loại nút đích đến loại nút bất kỳ & \val{search-cands} meta-path dài 1--\val{search-hops} bước từ sản phẩm đến sản phẩm & HAN cần đồ thị sản phẩm cho mỗi meta-path \\
+    \hline
+    Đặc trưng meta-path tính trên toàn bộ đồ thị & Bước học $\omega$ tính đặc trưng khi bỏ lần lượt từng phần tư số cạnh huấn luyện & Mỗi cạnh huấn luyện cũng là một cạnh của đồ thị \\
+    \hline
+    $M = 30$ từ $V = 60$ trong 200 epoch & $M = 4$ hoặc 6 từ $V = \val{search-pool}$ trong \val{search-epochs} epoch & Nhóm ứng viên cuối đủ nhỏ để tính điểm mọi tập \\
+    \hline
+    200 tập lấy mẫu được tính điểm với nhiễu Gumbel mới & Cả \val{search-sets} tập được tính điểm một lần, không có nhiễu & Nhiễu làm điểm của một tập thay đổi nhiều hơn chênh lệch giữa các tập \\
+    \hline
+    Một lần tìm kiếm & \val{search-runs} lần cho mỗi kích thước tập, kết hợp bằng điểm trung bình và bỏ phiếu & Một lần chạy chưa đủ để xếp hạng các tập tốt nhất \\
+    \hline
+    Huấn luyện lại mạng của LMSPS với tập đã chọn & Chuyển thẳng các tập cho HAN và metapath2vec & So sánh với tập thủ công trong chính hai mô hình đó \\
+    \hline
+\end{tabularx}}
+\end{table}
 
 Các meta-path ứng viên: LMSPS gốc dùng mọi meta-path đi từ loại nút đích đến một loại nút bất kỳ, kể cả chính đặc trưng gốc của nút đích. Đề án chỉ dùng các ứng viên là những meta-path dài từ 1 đến \val{search-hops} bước bắt đầu và kết thúc tại nút sản phẩm vì mỗi meta-path phải cho HAN một đồ thị trên tập sản phẩm (Mục 2.2). Có tổng cộng \val{search-cands-raw} meta-path như vậy. Một meta-path và meta-path ngược tương ứng là hai chiều của cùng một quan hệ giữa các sản phẩm nên đề án chỉ giữ một trong hai. Nhờ vậy một tập không dùng hai vị trí cho cùng một quan hệ, như đã xảy ra ở những lần tìm kiếm tự động đầu tiên. Meta-path được giữ là meta-path đứng trước theo thứ tự bảng chữ cái, chẳng hạn PPUP thay vì PUPP. Đây chỉ là một quy ước và được dùng như nhau cho các tập tự động và các tập thủ công. Tuy vậy, hai chiều cho đặc trưng khác nhau khi tìm kiếm và giữ lại những láng giềng khác nhau khi đồ thị của HAN được cắt tỉa (Mục 3.3.2). Vì vậy kết quả có thể khác nếu giữ chiều còn lại. Sau bước này, tập ứng viên còn $K = \val{search-cands}$ meta-path.
 
@@ -1125,7 +1124,6 @@ Một lần chạy chưa đủ để xếp hạng các tập tốt nhất vì nh
   \label{fig:search_ties}
 \end{figure}
 
-\clearpage
 
 Điểm trung bình: Các lần chạy tính điểm những tập khác nhau vì nhóm ứng viên cuối của mỗi lần chạy khác nhau. Tuy nhiên, hai lần chạy thường xếp hạng khá giống nhau những tập có mặt trong cả hai. Hệ số tương quan Spearman trung vị giữa hai lần chạy trên các tập chung là \val{search-agree-4} khi $M = 4$ và \val{search-agree-6} khi $M = 6$. Để so sánh các tập qua nhiều lần chạy, đề án khớp hàm mất mát xác thực $\ell_{rs}$ của tập $s$ trong lần chạy $r$ theo mô hình
 \begin{equation}
@@ -1181,7 +1179,6 @@ Cách gọi: Đề án gọi HAN dùng một tập thủ công là HAN và HAN d
 \end{tabularx}}
 \end{table}
 
-\clearpage
 
 \subsection*{3.3.1. Chuyển giao các tập meta-path}
 \addcontentsline{toc}{subsection}{3.3.1. Chuyển giao các tập meta-path}

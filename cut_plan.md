@@ -3,25 +3,25 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 98 pages, counting every page, covers and CV included (version `95561b0`, 25 December 2026).
+- **Now:** 97 pages, counting every page, covers and CV included (25 December 2026, with the shorter Bảng 3.1).
 - **Good target:** 95 pages or fewer. This leaves room for the new app screenshots and for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## The steps
 
-Do the steps in this order and stop when the report is short enough. Each step was tried on a copy of version `95561b0`, and the pages were counted in the new PDF.
+Do the steps in this order and stop when the report is short enough. Each step was tried on a copy of this version, and the pages were counted in the new PDF.
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 95 |
-| 2 | 4.5 | Describe the app in fewer words | 2 | 93 |
-| 3 | 4.1, 4.3, 4.4 | Cut text that is told twice or only describes files and scripts | 3 | 90 |
-| 4 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.3 | 2 | 88 |
+| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 94 |
+| 2 | 4.5 | Describe the app in fewer words | 2 | 92 |
+| 3 | 4.1, 4.3, 4.4 | Cut text that is told twice or only describes files and scripts | 3 | 89 |
+| 4 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.3 | 1 | 88 |
 | 5 | Chapter 5 | Shorten the list of goals and the points about the app | 1 | 87 |
 | 6 | Chapter 1 | Shorten 1.5 and two opening paragraphs | 1 | 86 |
 | 7 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.5 | 1 | 85 |
 
 - **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 to 3 give 90 pages.
+- **To be comfortable:** steps 1 to 3 give 89 pages.
 - The steps don't depend on each other. If only one is used, step 3 saves 2 pages instead of 3. The others save the same.
 - Steps 6 and 7 come last because Chapters 1 and 2 have already been reviewed.
 - No step changes a main result, a formula or a conclusion. Steps 2 to 7 only leave out details and repeated text.
@@ -35,7 +35,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the main comparison) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its tables and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 5 pages. The whole file then has 100 pages, and 98 after step 2.
+- The appendix has 5 pages. The whole file then has 99 pages, and 97 after step 2.
 
 ### Step 2. The app (4.5)
 
@@ -54,7 +54,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 ### Step 4. Chapter 3
 
 - **Why it is safe:** the five points of 3.1 are explained again in 3.2 to 4.5, and Hình 3.1 shows them. Each point keeps one to three sentences and a pointer to its section.
-- **Also:** delete three forced page breaks (`\clearpage`), which leave empty space.
+- **Also:** move the paragraph about the three code repositories behind Hình 3.1. Without this, the figure leaves most of the page before it empty.
 - **Watch:** check that Bảng 3.1, Hình 3.2 and Bảng 3.2 still stand next to their text.
 
 ### Step 5. Chapter 5
@@ -390,9 +390,7 @@ Hit@10. Chi phí của việc tìm kiếm tự động được đo bằng số 
 Giao diện web đặt danh sách của các mô hình cạnh nhau.
 ```
 
-**3.2.2:** delete the `\clearpage` after Bảng 3.1.
-
-**3.2.3:** delete the `\clearpage` after Hình 3.2.
+**3.1:** move the paragraph “Hệ thống được cài đặt trong ba bộ mã nguồn…” to the place right after Hình 3.1.
 
 **3.2.3:** replace “Vì sao chỉ hai tập với 6 meta-path:…” with:
 
@@ -402,8 +400,6 @@ nên huấn luyện cả \val{search-window-6} tập gần như là huấn luy�
 hai tập cũng giúp hai kích thước tập được xử lý như nhau. Số hai vì thế là một lựa chọn chứ không
 phải kết quả của một phép thống kê.
 ```
-
-**3.3:** delete the `\clearpage` after Bảng 3.2.
 
 **3.3.1:** replace “Đề án không xây dựng một lớp tích…” with:
 
@@ -539,8 +535,9 @@ meta-path do LMSPS chọn được chuyển sang HAN và metapath2vec (Chương 
 ```latex
 \item Thực nghiệm và đánh giá: Các tập do LMSPS chọn được so sánh với các tập thủ công có cùng số
 meta-path trên HAN và metapath2vec, bên cạnh GAT. Độ đo chính được cố định từ trước là Hit@10 khi
-xếp hạng mỗi cạnh thử nghiệm cùng các sản phẩm mẫu âm. Mỗi tập được chạy với ba seed và các cặp tập
-được so sánh bằng kiểm định $t$ của Welch \cite{welch1947generalization} (Mục 4.3 và 4.4).
+xếp hạng sản phẩm của mỗi cạnh thử nghiệm cùng các sản phẩm ngẫu nhiên mà người dùng chưa tương tác.
+Mỗi tập được chạy với ba seed và các cặp tập được so sánh bằng kiểm định $t$ của Welch
+\cite{welch1947generalization} (Mục 4.3 và 4.4).
 ```
 
 **1.5:** replace “Xây dựng ứng dụng: Kết quả của các…” with:
@@ -554,10 +551,10 @@ xếp hạng mỗi cạnh thử nghiệm cùng các sản phẩm mẫu âm. Mỗ
 
 ```latex
 \item Đánh giá: Mọi mô hình được đánh giá trên cùng các cạnh thử nghiệm. Độ đo chính được cố định từ
-trước là Hit@10 khi xếp hạng mỗi cạnh thử nghiệm cùng \val{split-negatives} sản phẩm mẫu âm. Kết quả
-được kiểm tra thêm bằng NDCG@10 (Normalized Discounted Cumulative Gain) và bằng phép xếp hạng trên
-toàn bộ sản phẩm. Chi phí của việc tìm kiếm tự động được đo bằng số giờ chạy trên bộ xử lý đồ họa
-(GPU). Cách đánh giá sẽ được trình bày ở Mục 4.4.
+trước là Hit@10 khi xếp hạng sản phẩm của mỗi cạnh thử nghiệm cùng \val{split-negatives} sản phẩm
+ngẫu nhiên mà người dùng chưa tương tác. Kết quả được kiểm tra thêm bằng NDCG@10 (Normalized
+Discounted Cumulative Gain) và bằng phép xếp hạng trên toàn bộ sản phẩm. Chi phí của việc tìm kiếm
+tự động được đo bằng số giờ chạy trên bộ xử lý đồ họa (GPU). Chi tiết sẽ được trình bày ở Mục 4.4.
 ```
 
 If step 4 has been done, leave 3.1 as it is and end the first paragraph of 4.4.1 with this sentence instead:
