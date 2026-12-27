@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 92 pages, counting every page, covers and CV included (27 December 2026, with the shorter 4.5 and its new pictures).
+- **Now:** 92 pages, counting every page, covers and CV included (27 December 2026, with the shorter 3.3 and 4.2).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## Pages outside the chapters
@@ -18,17 +18,16 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 89 |
-| 2 | 4.1, 4.3.1, 4.4.7 | Shorten two long explanations and take out two repeated points | 1 | 88 |
-| 3 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 87 |
-| 4 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 86 |
+| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 4 | 88 |
+| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 87 |
+| 3 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 86 |
 
 - **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 and 2 give 88 pages.
-- The steps don't depend on each other. If only one is used, step 2 saves none. The others save the same.
-- Step 4 comes last because Chapter 2 has already been reviewed.
-- No step changes a main result, a formula or a conclusion. Steps 2 to 4 only leave out details and repeated text.
-- **Already done on 27 December:** 4.1, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 have no step any more, because small cuts there no longer save a page.
+- **To be comfortable:** steps 1 and 2 give 87 pages.
+- The steps don't depend on each other. Each one saves the same when it is used alone.
+- Step 3 comes last because Chapter 2 has already been reviewed.
+- No step changes a main result, a formula or a conclusion. Steps 2 and 3 only leave out details and repeated text.
+- **Already done on 27 December:** 4.1, 4.2, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.1, 4.3.1 and 4.4.7 have no step any more, because small cuts there no longer save a page.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does
@@ -39,21 +38,15 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the main comparison) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its tables and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 5 pages. The whole file then has 94 pages, and 93 after step 2.
+- The appendix has 5 pages. The whole file then has 93 pages, and 92 after step 2.
 
-### Step 2. Long and repeated text in 4.1, 4.3.1 and 4.4.7
-
-- **Shorter:** the paragraph about M1 and M4 in 4.3.1 and the comparison of the models in 4.4.7.
-- **Taken out because another place says it too:** the sentence about discontinued products in 4.1 (4.2.1 explains them) and the idea about user representations in 4.4.7 (5.3 names it).
-- **Watch:** keep the sentence that M1 and M4 were dropped after the seed 1 results. Without it, the report would hide a choice that the council may ask about.
-
-### Step 3. Chapter 3
+### Step 2. Chapter 3
 
 - **Why it is safe:** the five points of 3.1 are explained again in 3.2 to 4.5, and Hình 3.1 shows them. Each point keeps one to three sentences and a pointer to its section.
 - **Also:** move the paragraph about the three code repositories behind Hình 3.1. Without this, the figure leaves most of the page before it empty.
 - **Watch:** check that Bảng 3.1, Hình 3.2 and Bảng 3.2 still stand next to their text.
 
-### Step 4. Chapter 2
+### Step 3. Chapter 2
 
 - **Why it is safe:** 2.1 is common knowledge, and GAT is only the baseline. Every formula stays. Only Hình 2.4 goes.
 - **Watch:** also delete the line of Hình 2.4 in the list of figures.
@@ -68,7 +61,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 | 4.2.1 with Bảng 4.2 | The duplicate editions and the data leakage. Without this part, the results are hard to trust. |
 | 4.3.1 with Bảng 4.4, and 4.3.3 | The 12 sets and how they are compared. |
 | 4.4.2 with Bảng 4.6 and 4.7, and 4.4.4 to 4.4.6 | The answer to the research question, the cost and the explanation of the gap. |
-| The GAT paragraph in 4.4.7 | GAT scores higher than every other model. Leaving this out would look like hiding it. Step 2 only shortens the paragraph. |
+| The GAT paragraph in 4.4.7 | GAT scores higher than every other model. Leaving this out would look like hiding it. |
 | The first paragraph of 4.4.8, and 5.2 | The weak points that the report names itself. |
 | Forms, declaration, Tóm tắt, Abstract, CV | Required by the guide. |
 
@@ -106,90 +99,6 @@ Phụ lục gồm các bảng và hình hỗ trợ cho Chương 4.
 ```
 
 ### Texts for step 2
-
-**4.1:** replace “Khi khảo sát tệp thô, đề án nhận…” with:
-
-```latex
-Khi khảo sát tệp thô, đề án nhận thấy ba vấn đề ảnh hưởng trực tiếp đến bài toán dự đoán liên kết.
-Thứ nhất, Amazon hiển thị cùng một nhận xét trên trang của mọi ấn bản và định dạng của một tác phẩm.
-Vì quá trình thu thập ghi lại mọi trang nên cùng một dòng nhận xét xuất hiện dưới nhiều sản phẩm. Có
-\val{raw-shared-pct}\% số dòng nhận xét thô cũng xuất hiện dưới một sản phẩm khác. Chẳng hạn bản DVD
-và bản VHS của một bộ phim có chung \val{example-shared} trong số \val{example-lines} dòng nhận xét.
-Thứ hai, một số ít tài khoản có rất nhiều nhận xét cho cùng một sản phẩm. Có \val{placeholder-ids}
-tài khoản như vậy với tổng cộng \val{placeholder-lines} dòng nhận xét. Thứ ba, các nhận xét có thể
-khen hoặc chê sản phẩm. Một số nhận xét còn bị người đọc đánh giá là không hữu ích. Mục 4.2 sẽ trình
-bày cách đề án xử lý các vấn đề này.
-```
-
-**4.3.1:** replace “Hai tập thủ công khác: Mã nguồn còn…” with:
-
-```latex
-Hai tập thủ công khác: Mã nguồn còn hai tập thủ công M1 (\texttt{\val{set-m1}}) và M4
-(\texttt{\val{set-m4}}) được thiết kế cùng lúc với các tập trên. M1 là tập duy nhất chỉ có hai
-meta-path. M4 là tập duy nhất không có meta-path nào qua người dùng nên metapath2vec không học được
-vectơ nhúng người dùng (Mục 3.3.3). Sau khi đã có kết quả seed 1, phép so sánh được thu hẹp bằng
-cách bỏ hai tập này nên chúng chỉ được chạy với seed 1. HAN đạt Hit@10 lấy mẫu \val{han-m1-hit-s1}
-với M1 và \val{han-m4-hit-s1} với M4, so với khoảng \val{v3-han-hit-min}--\val{v3-han-hit-max} của
-\val{v3-nsets} tập. Vì vậy, đưa hai tập này vào so sánh sẽ làm trung bình Hit@10 của nhóm thủ công
-thấp đi trong cả hai mô hình. Phép so sánh các tập có cùng số meta-path không dùng chúng.
-```
-
-**4.4.7:** replace “HAN và metapath2vec: HAN có Hit@10 lấy mẫu…” with:
-
-```latex
-HAN và metapath2vec: HAN có Hit@10 lấy mẫu cao hơn metapath2vec trên cả \val{v3-han-wins-sampled}
-tập, nhưng khi xếp hạng toàn bộ thì metapath2vec cao hơn ở \val{v3-mtv-wins-full} tập. Vì vậy thứ tự
-của hai mô hình phụ thuộc vào độ đo. Thứ tự các tập trong hai mô hình cũng khác nhau: trên
-\val{v3-nsets} tập, giá trị Hit@10 của chúng có hệ số tương quan Spearman chỉ \val{v3-han-mtv-rho}.
-Việc chọn meta-path ảnh hưởng đến metapath2vec nhiều hơn đến HAN. Theo Hit@10 lấy mẫu, các tập $M =
-4$ chênh nhau trong phạm vi \valt{v3-mtv-4-hit-span} trong metapath2vec so với
-\val{v3-han-4-hit-span} trong HAN.
-```
-
-**4.4.7:** replace “Danh sách gợi ý: Hai mô hình cũng…” with:
-
-```latex
-Danh sách gợi ý: Hai mô hình cũng gợi ý những sản phẩm rất khác nhau. Trong 10 sản phẩm đứng đầu khi
-xếp hạng toàn bộ cho \val{bg-users} người dùng thử nghiệm (seed 1), các sản phẩm của HAN có trung vị
-\val{v3-bg-han-deg-med} người dùng huấn luyện, của metapath2vec là \val{v3-bg-mtv-deg-med} và của
-GAT là \val{bg-gat-deg}, so với \val{bg-all-deg} của một sản phẩm trung bình. Như vậy HAN gợi ý
-những sản phẩm phổ biến hơn nhiều so với metapath2vec.
-```
-
-**4.4.7:** replace “Vì sao hai cách xếp hạng khác nhau:…” with:
-
-```latex
-Vì sao hai cách xếp hạng khác nhau: Với HAN, thứ tự của \val{v3-nsets} tập theo hai cách xếp hạng
-khá giống nhau (hệ số Spearman \valt{v3-han-sf-rho}). Với metapath2vec, hệ số này chỉ là
-\valt{v3-mtv-sf-rho}. Theo Hit@10 lấy mẫu, một tập càng chứa nhiều meta-path danh mục gần rỗng thì
-kết quả của metapath2vec càng thấp (hệ số \valt{v3-mtv-empty-hit-rho}) vì mô hình này không có trọng
-số nào để giảm phần của một meta-path. Khi xếp hạng toàn bộ, thứ tự của metapath2vec đi theo mức đa
-dạng của danh sách gợi ý, tức số sản phẩm khác nhau trong 10 sản phẩm đứng đầu của \val{bg-users}
-người dùng thử nghiệm (hệ số \valt{v3-mtv-distinct-fhit-rho} ở seed 1). Danh sách của các tập tự
-động đa dạng hơn với 4 meta-path, còn danh sách của M6 đa dạng hơn với 6 meta-path. Điều này khớp
-với kết quả xếp hạng toàn bộ ở Mục 4.4.2. Đây là loại khác biệt giữa xếp hạng lấy mẫu và xếp hạng
-toàn bộ mà Krichene và Rendle đã cảnh báo \cite{krichene2022sampled}. Các hệ số trên chỉ gợi ý một
-cách giải thích chứ không phải kết quả của một phép kiểm tra riêng.
-```
-
-**4.4.7:** replace “GAT có kết quả cao hơn mọi tập…” with:
-
-```latex
-GAT có kết quả cao hơn mọi tập của cả hai mô hình dùng meta-path trên cả \val{v3-gat-metrics-won} độ
-đo. Mô hình này đạt Hit@10 lấy mẫu \val{gat-hit-mean}, so với \val{v3-han-valpick-hit} của tập chọn
-theo xác thực của HAN (\val{v3-han-valpick-upper}) và \valt{v3-mtv-valpick-hit} của tập chọn theo
-xác thực của metapath2vec (\val{v3-mtv-valpick-upper}). Khi xếp hạng toàn bộ, GAT đạt
-\val{gat-fhit-mean} so với \val{v3-han-m6-fhit-mean} của M6 trong HAN. Chênh lệch giữa GAT và tập
-chọn theo xác thực của HAN lớn nhất với những người dùng có ít cạnh huấn luyện: \val{v3-gat-lead-d1}
-với 1--5 cạnh so với \val{v3-gat-lead-d3} từ 21 cạnh trở lên (Bảng \ref{tab:groups}). Khác với hai
-mô hình kia, GAT dựng mỗi người dùng từ các sản phẩm mà người đó đã nhận xét. HAN và metapath2vec
-học một vectơ nhúng tự do cho mỗi người dùng và vectơ này chỉ nhận được ít tín hiệu từ một vài cạnh.
-Điều này phù hợp với phát hiện của Lv và cộng sự rằng một GAT đồng nhất với đầu vào phù hợp là một
-mô hình cơ sở mạnh \cite{lv2021hgb}. Đây là chênh lệch giữa các mô hình chứ không phải giữa hai cách
-chọn meta-path nên không làm thay đổi phép so sánh chính của đề án.
-```
-
-### Texts for step 3
 
 **3.1:** replace “Xử lý dữ liệu và dựng đồ thị:…” with:
 
@@ -260,7 +169,7 @@ từ dữ liệu của bộ mã nguồn HAN rồi so sánh với bản ghi này.
 tay này và các mô hình từ chối một đồ thị được dựng từ một phép chia khác.
 ```
 
-### Texts for step 4
+### Texts for step 3
 
 **Danh mục bảng và hình ảnh:** delete the line of Hình 2.4.
 

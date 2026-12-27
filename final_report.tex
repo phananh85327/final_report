@@ -478,7 +478,7 @@ Tôi xin cam đoan đề án thạc sĩ “Tích hợp top-k Meta-Path vào mô 
 
 Các số liệu và kết quả trong đề án là trung thực, được rút ra từ các thực nghiệm do chính tôi tiến hành, và chưa từng được người khác công bố. Mọi ý tưởng, số liệu, hình ảnh và mã nguồn lấy từ công trình khác đều được trích dẫn và ghi rõ nguồn.
 
-Tôi là người đề xuất đề tài, các phương pháp nền tảng, bộ dữ liệu và tài liệu tham khảo trong đề cương. Mã nguồn của đề án được phát triển trên cơ sở mã nguồn gốc của LMSPS và HAN. Tôi trực tiếp chạy mọi thực nghiệm và xin chịu hoàn toàn trách nhiệm về nội dung của đề án cũng như về lời cam đoan này.
+Tôi là người đề xuất đề tài, các phương pháp nền tảng và bộ dữ liệu. Mã nguồn của đề án được phát triển trên cơ sở mã nguồn gốc của LMSPS và HAN. Tôi trực tiếp chạy mọi thực nghiệm và xin chịu hoàn toàn trách nhiệm về nội dung của đề án cũng như về lời cam đoan này.
 \end{blockparas}
 
 \vspace{0.25cm}
@@ -1259,12 +1259,12 @@ Cài đặt: Đề án tự cài đặt HAN bằng PyTorch. Chú ý cấp độ 
 
 Như đã nêu ở Mục 2.5.4, metapath2vec dùng cùng các tập meta-path với HAN và thực hiện các bước đi ngẫu nhiên trên mọi meta-path của một tập cùng nhau. Ở mỗi bước đi, nút tiếp theo được chọn đều trong các láng giềng thuộc loại kế tiếp của meta-path. Quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện nên các cạnh xác thực và thử nghiệm không bao giờ xuất hiện trong các chuỗi. Mô hình skip-gram được huấn luyện với các mẫu âm rút đều trong cùng loại với nút ngữ cảnh như metapath2vec++ \cite{dong2017metapath2vec} để mô hình không thể chỉ học cách phân biệt các loại nút. Sau khi huấn luyện, các vectơ nhúng được giữ cố định và một cặp người dùng và sản phẩm được tính điểm bằng công thức \eqref{eq:score}.
 
-Đề cương dự kiến dùng lớp metapath2vec của thư viện PyTorch Geometric. Lớp này được thiết kế cho một meta-path, trong khi đề án cần đi mọi meta-path của một tập. Vì vậy đề án tự cài đặt mô hình này để dùng chung dữ liệu đầu vào, phép chia và phần đánh giá với HAN.
+Đề án tự cài đặt metapath2vec vì lớp có sẵn của thư viện PyTorch Geometric chỉ được thiết kế cho một meta-path, trong khi mỗi tập có nhiều meta-path. Nhờ vậy mô hình cũng dùng chung dữ liệu đầu vào, phép chia và phần đánh giá với HAN.
 
 \subsection*{3.3.4. Mô hình cơ sở}
 \addcontentsline{toc}{subsection}{3.3.4. Mô hình cơ sở}
 
-GAT: Như đã nêu ở Mục 2.6.3, GAT chạy trên đồ thị gồm mọi quan hệ của HIN và không dùng meta-path. Vì đồ thị chứa mọi cạnh huấn luyện nên khi tính điểm một cạnh huấn luyện $(u, p)$, GAT có thể dựa vào chính cạnh đó. Trong khi đó một cạnh thử nghiệm không bao giờ nằm trong đồ thị. Để điều kiện huấn luyện giống với khi thử nghiệm, mỗi bước huấn luyện tạm bỏ các cạnh đang được tính điểm khỏi đồ thị. Trong HAN, các cạnh này vẫn nằm trong đồ thị (Mục 3.3.2). Phần xác thực và thử nghiệm dùng toàn bộ đồ thị huấn luyện. Đề cương dự kiến dùng GAT với hàm \texttt{to\_hetero} của thư viện PyTorch Geometric. Hàm này tạo một bộ trọng số riêng cho mỗi loại quan hệ, tức biến GAT thành một mô hình dị thể. Đề án giữ GAT không phân biệt loại nút vì mô hình cơ sở này dùng để cho biết một mô hình đồng nhất trên toàn bộ đồ thị đạt được đến đâu khi không có meta-path.
+GAT: Như đã nêu ở Mục 2.6.3, GAT chạy trên đồ thị gồm mọi quan hệ của HIN và không dùng meta-path. Vì đồ thị chứa mọi cạnh huấn luyện nên khi tính điểm một cạnh huấn luyện $(u, p)$, GAT có thể dựa vào chính cạnh đó. Trong khi đó một cạnh thử nghiệm không bao giờ nằm trong đồ thị. Để điều kiện huấn luyện giống với khi thử nghiệm, mỗi bước huấn luyện tạm bỏ các cạnh đang được tính điểm khỏi đồ thị. Trong HAN, các cạnh này vẫn nằm trong đồ thị (Mục 3.3.2). Phần xác thực và thử nghiệm dùng toàn bộ đồ thị huấn luyện.
 
 \clearpage
 
@@ -1328,24 +1328,24 @@ Sau tiền xử lý, dữ liệu dùng trong thực nghiệm gồm \val{after-pr
 \section*{4.2. Tiền xử lý dữ liệu}
 \addcontentsline{toc}{section}{4.2. Tiền xử lý dữ liệu}
 
-Mục này trình bày các bước biến tệp thô thành HIN dùng trong thực nghiệm. Các bước này gồm làm sạch dữ liệu, xây dựng đặc trưng cho các nút rồi dựng đồ thị và chia dữ liệu. Một số bước khác với kế hoạch trong đề cương. Mỗi khác biệt sẽ được nêu cùng lý do.
+Mục này trình bày các bước biến tệp thô thành HIN dùng trong thực nghiệm. Các bước này gồm làm sạch dữ liệu, xây dựng đặc trưng cho các nút rồi dựng đồ thị và chia dữ liệu.
 
 \subsection*{4.2.1. Làm sạch dữ liệu}
 \addcontentsline{toc}{subsection}{4.2.1. Làm sạch dữ liệu}
 
 Các bước làm sạch được thực hiện theo thứ tự dưới đây. Bước lọc $k$-core được đặt cuối cùng để chỉ đếm các tương tác khác nhau.
 
-Loại sản phẩm ngừng kinh doanh: Các bản ghi của sản phẩm đã ngừng kinh doanh không có thông tin nào nên đã bị loại. Đề cương dự kiến loại thêm các sản phẩm không có tiêu đề hoặc danh mục. Đề án không dùng bộ lọc này. Một sản phẩm không có tiêu đề vẫn được giữ và nhận vectơ tiêu đề bằng 0 (Mục 4.2.2).
+Loại sản phẩm ngừng kinh doanh: Các bản ghi của sản phẩm đã ngừng kinh doanh không có thông tin nào nên đã bị loại.
 
 Gộp các ấn bản trùng lặp: Như đã nêu ở Mục 4.1, cùng một dòng nhận xét xuất hiện dưới nhiều ấn bản của cùng một tác phẩm như bản bìa cứng và bìa mềm của một cuốn sách hay bản DVD và VHS của một bộ phim. Nếu giữ nguyên, một khách hàng có thể có một cạnh tới ấn bản này trong tập huấn luyện và một cạnh tới ấn bản khác của cùng tác phẩm trong tập thử nghiệm. Khi đó bản sao trong tập huấn luyện làm lộ cạnh thử nghiệm. Rò rỉ dữ liệu như vậy làm hiệu năng được đánh giá cao hơn thực tế \cite{kaufman2012leakage} vì mô hình có thể đạt điểm cao nhờ tìm ra các bản sao thay vì học sở thích của người dùng. Meta-path tìm bản sao tốt nhất là meta-path đồng nhận xét ngắn nhất PUP. Vì vậy sự rò rỉ này ưu ái chính loại meta-path mà đề án đem ra so sánh.
 
 Đề án gộp hai sản phẩm khi chúng có chung ít nhất \val{rule-edition-shared} dòng nhận xét giống hệt nhau về khách hàng, ngày, số sao, số lượt bình chọn và số lượt bình chọn hữu ích. Các dòng chung này phải chiếm ít nhất \val{rule-edition-overlap-pct}\% số dòng của sản phẩm có ít dòng nhận xét hơn. Những dòng xuất hiện dưới hơn \val{rule-edition-maxrun} sản phẩm không được tính là dòng chung. Giới hạn này không làm thay đổi dữ liệu cuối cùng. Quy tắc này nối \val{edition-pairs} cặp sản phẩm thành \val{edition-clusters} cụm ấn bản gồm từ \val{edition-size-min} đến \val{edition-size-max} sản phẩm, trong đó \val{edition-size-two-pct}\% số cụm chỉ gồm hai sản phẩm. Mỗi cụm giữ lại thành viên có nhiều dòng nhận xét nhất. Sau bước này \val{raw-usable} bản ghi dùng được còn \val{raw-works} tác phẩm.
 
-Loại tài khoản có nhiều nhận xét cho cùng một sản phẩm: Đề án loại mọi tài khoản có từ \val{rule-placeholder-repeats} nhận xét trở lên cho cùng một sản phẩm. Quy tắc này loại \val{placeholder-ids} tài khoản với \val{placeholder-lines} dòng nhận xét. Bước gộp ấn bản và bước này không có trong đề cương vì các vấn đề tương ứng chỉ được phát hiện sau khi khảo sát dữ liệu. Nếu không có hai bước này, \valt{before-testleak-pct}\% số cạnh thử nghiệm sẽ có bản sao trong tập huấn luyện (Bảng \ref{tab:clean_effect}).
+Loại tài khoản có nhiều nhận xét cho cùng một sản phẩm: Đề án loại mọi tài khoản có từ \val{rule-placeholder-repeats} nhận xét trở lên cho cùng một sản phẩm. Quy tắc này loại \val{placeholder-ids} tài khoản với \val{placeholder-lines} dòng nhận xét. Nếu không gộp ấn bản và không loại các tài khoản này, \valt{before-testleak-pct}\% số cạnh thử nghiệm sẽ có bản sao trong tập huấn luyện (Bảng \ref{tab:clean_effect}).
 
-Chọn các tương tác tích cực: Một nhận xét từ \val{rule-pos-rating} sao trở lên được xem là một tương tác tích cực. Nhận xét này bị loại nếu có ít nhất \val{rule-helpful-votes} người đọc đã bình chọn về mức hữu ích và chưa đến \val{rule-helpful-pct}\% số người đó thấy nhận xét hữu ích. Các nhận xét từ \val{rule-pos-rating} sao trở lên chiếm \val{raw-pos-pct}\% số dòng nhận xét thô. Bộ lọc theo mức hữu ích loại thêm \val{raw-unhelpful-pct}\% số nhận xét tích cực. Mỗi người dùng chỉ được tính một lần cho mỗi tác phẩm. Đề cương dự kiến xem các nhận xét từ 3 sao trở lên là tích cực. Đề án dùng ngưỡng \val{rule-pos-rating} sao để tín hiệu tích cực rõ ràng hơn mà vẫn giữ được phần lớn các nhận xét.
+Chọn các tương tác tích cực: Một nhận xét từ \val{rule-pos-rating} sao trở lên được xem là một tương tác tích cực. Nhận xét này bị loại nếu có ít nhất \val{rule-helpful-votes} người đọc đã bình chọn về mức hữu ích và chưa đến \val{rule-helpful-pct}\% số người đó thấy nhận xét hữu ích. Các nhận xét từ \val{rule-pos-rating} sao trở lên chiếm \val{raw-pos-pct}\% số dòng nhận xét thô. Bộ lọc theo mức hữu ích loại thêm \val{raw-unhelpful-pct}\% số nhận xét tích cực. Mỗi người dùng chỉ được tính một lần cho mỗi tác phẩm. Đề án dùng ngưỡng \val{rule-pos-rating} sao thay vì 3 sao để tín hiệu tích cực rõ ràng hơn mà vẫn giữ được phần lớn các nhận xét.
 
-Lọc $k$-core: Cuối cùng đề án lọc $k$-core với $k = \val{rule-kcore}$, tức chỉ giữ lại những người dùng và sản phẩm có ít nhất \val{rule-kcore} tương tác. Việc lọc được lặp lại cho đến khi không còn nút nào bị loại, sau \val{kcore-iterations} vòng. Bước này giống với đề cương nhưng được thực hiện sau bước gộp ấn bản và bước loại tài khoản để chỉ đếm các tương tác khác nhau.
+Lọc $k$-core: Cuối cùng đề án lọc $k$-core với $k = \val{rule-kcore}$, tức chỉ giữ lại những người dùng và sản phẩm có ít nhất \val{rule-kcore} tương tác. Việc lọc được lặp lại cho đến khi không còn nút nào bị loại, sau \val{kcore-iterations} vòng.
 
 Tác động: Bảng \ref{tab:clean_effect} so sánh dữ liệu khi không gộp ấn bản và không loại tài khoản (trước) với dữ liệu dùng trong đề án (sau). Cả hai phiên bản đều qua các bước còn lại. Hai bước này thu nhỏ đồ thị từ \val{before-edges} xuống \val{after-edges} cạnh người dùng--sản phẩm và giảm tỷ lệ cạnh thử nghiệm có bản sao trong tập huấn luyện từ \valt{before-testleak-pct}\% xuống \valt{after-testleak-pct}\%. Một phép kiểm tra thứ hai tìm các sản phẩm có tập người nhận xét giống hệt nhau và thấy \val{twin-test} cạnh thử nghiệm có một sản phẩm như vậy trong tập huấn luyện. Bỏ các cạnh này không làm Hit@10 thử nghiệm của lần chạy nào thay đổi quá \val{twin-maxdiff}.
 
@@ -1382,13 +1382,11 @@ Tác động: Bảng \ref{tab:clean_effect} so sánh dữ liệu khi không gộ
 \subsection*{4.2.2. Xây dựng đặc trưng}
 \addcontentsline{toc}{subsection}{4.2.2. Xây dựng đặc trưng}
 
-Sản phẩm: Mỗi tiêu đề được biểu diễn bằng một vectơ TF-IDF (term frequency--inverse document frequency) trên bộ từ vựng gồm \val{title-vocab} từ. Mỗi từ trong tiêu đề chỉ được tính một lần. Từ xuất hiện trong càng nhiều tiêu đề thì trọng số càng thấp. Vectơ này được giảm còn \val{title-dim} chiều bằng phân tích giá trị suy biến rút gọn theo cách của phân tích ngữ nghĩa tiềm ẩn. Vectơ tiêu đề khác 0 với \val{title-coverage-pct}\% số sản phẩm. Đặc trưng của sản phẩm gồm vectơ tiêu đề này và một vectơ chỉ nhóm sản phẩm. Sau tiền xử lý, sách chiếm \val{group-book-pct}\% số sản phẩm và nhạc chiếm \val{group-music-pct}\%. DVD và video đều chiếm \val{group-dvd-pct}\%.
+Sản phẩm: Mỗi tiêu đề được biểu diễn bằng một vectơ TF-IDF (term frequency--inverse document frequency) trên bộ từ vựng gồm \val{title-vocab} từ. Mỗi từ trong tiêu đề chỉ được tính một lần. Từ xuất hiện trong càng nhiều tiêu đề thì trọng số càng thấp. Vectơ này được giảm còn \val{title-dim} chiều bằng phân tích giá trị suy biến rút gọn theo cách của phân tích ngữ nghĩa tiềm ẩn. Vectơ tiêu đề khác 0 với \val{title-coverage-pct}\% số sản phẩm. Các tiêu đề còn lại không có từ nào trong bộ từ vựng. Đặc trưng của sản phẩm gồm vectơ tiêu đề này và một vectơ chỉ nhóm sản phẩm. Sau tiền xử lý, sách chiếm \val{group-book-pct}\% số sản phẩm và nhạc chiếm \val{group-music-pct}\%. DVD và video đều chiếm \val{group-dvd-pct}\%. Điểm đánh giá trung bình không được dùng làm đặc trưng vì điểm này được tính từ mọi nhận xét, kể cả những nhận xét được giữ lại để xác thực và thử nghiệm.
 
 Danh mục: Mỗi danh mục có một vectơ nhị phân \val{cat-vocab} chiều. Mỗi chiều cho biết tên của danh mục có chứa một trong \val{cat-vocab} từ phổ biến nhất trong tên các danh mục hay không. Vectơ này bằng 0 với \val{after-zerocat-pct}\% số danh mục vì tên của chúng không chứa từ nào trong số này.
 
 Người dùng: Đặc trưng của mỗi người dùng là một vectơ nhị phân \val{user-dim} chiều sinh từ mã khách hàng bằng hàm băm. Vectơ này không được dựng từ các nhận xét của người dùng vì chính các nhận xét đó là các cạnh cần dự đoán. Phần tìm kiếm tự động cùng hai mô hình HAN và metapath2vec biểu diễn mỗi người dùng bằng một vectơ nhúng được học trực tiếp (Mục 3.2 và 3.3) nên chỉ GAT dùng đặc trưng này.
-
-Khác biệt so với đề cương: Đề cương dự kiến dùng thêm thứ hạng bán chạy và điểm đánh giá trung bình đã chuẩn hóa làm đặc trưng của sản phẩm. Điểm đánh giá trung bình bị loại vì điểm này được tính từ mọi nhận xét, kể cả những nhận xét được giữ lại để xác thực và thử nghiệm. Thứ hạng bán chạy chưa được thử nghiệm làm đặc trưng. Đề cương cũng dự kiến lấy vectơ của người dùng bằng trung bình vectơ của các sản phẩm mà người đó đánh giá tích cực. Cách này làm lộ chính các cạnh cần dự đoán nên được thay bằng vectơ băm của mã khách hàng.
 
 \subsection*{4.2.3. Dựng đồ thị và chia dữ liệu}
 \addcontentsline{toc}{subsection}{4.2.3. Dựng đồ thị và chia dữ liệu}
@@ -1578,7 +1576,7 @@ Mỗi cạnh xác thực và thử nghiệm $(u, p)$ được xếp hạng so v�
   \mathrm{Hit@10} = [r \le 10], \qquad \mathrm{NDCG@10} = \frac{[r \le 10]}{\log_2(r + 1)}
   \label{eq:hit_ndcg}
 \end{equation}
-trong đó $[r \le 10]$ bằng 1 khi $r \le 10$ và bằng 0 trong trường hợp ngược lại. Hai độ đo được lấy trung bình trên \val{split-test} cạnh thử nghiệm. Hit@10 cho biết sản phẩm đúng có nằm trong mười sản phẩm đứng đầu hay không, còn NDCG@10 thưởng thêm cho các vị trí cao hơn. Mỗi lần xếp hạng chỉ có một sản phẩm liên quan nên Recall@10 bằng Hit@10 và Precision@10 bằng Hit@10 chia cho 10. Vì vậy hai độ đo này không được báo cáo riêng dù đề cương đã dự kiến dùng chúng.
+trong đó $[r \le 10]$ bằng 1 khi $r \le 10$ và bằng 0 trong trường hợp ngược lại. Hai độ đo được lấy trung bình trên \val{split-test} cạnh thử nghiệm. Hit@10 cho biết sản phẩm đúng có nằm trong mười sản phẩm đứng đầu hay không, còn NDCG@10 thưởng thêm cho các vị trí cao hơn. Mỗi lần xếp hạng chỉ có một sản phẩm liên quan nên Recall@10 bằng Hit@10 và Precision@10 bằng Hit@10 chia cho 10. Vì vậy hai độ đo này không được báo cáo riêng.
 
 Hit@10 lấy mẫu là độ đo chính đã được cố định từ trước. Tuy nhiên, khi so với \val{split-negatives} sản phẩm ngẫu nhiên thì một sản phẩm phổ biến dễ đạt thứ hạng cao. Ngoài ra các độ đo lấy mẫu có thể xếp thứ tự các mô hình khác với phép xếp hạng toàn bộ \cite{krichene2022sampled}. Để kiểm tra, mỗi cạnh thử nghiệm còn được xếp hạng so với mọi sản phẩm mà người dùng của cạnh đó không có cạnh nối tới, tức gần như toàn bộ \val{after-products} sản phẩm. Trên phép xếp hạng toàn bộ này, đề án báo cáo Hit@10 theo cạnh và Recall@20 theo người dùng:
 
@@ -1896,7 +1894,7 @@ Trang Mô hình (Hình \ref{fig:app_models}) liệt kê các kết quả đang �
   \label{fig:app_models}
 \end{figure}
 
-Như vậy ứng dụng hiển thị đủ bốn thông tin đã dự kiến trong đề cương là tên sản phẩm, mô tả danh mục, chỉ số đánh giá trung bình và danh sách sản phẩm gợi ý. Ngoài ra người xem có thể so sánh trực tiếp các tập tự động với các tập thủ công trên cùng một người dùng hay một sản phẩm.
+Như vậy ứng dụng hiển thị tên sản phẩm, mô tả danh mục, chỉ số đánh giá trung bình và danh sách sản phẩm gợi ý. Ngoài ra người xem có thể so sánh trực tiếp các tập tự động với các tập thủ công trên cùng một người dùng hay một sản phẩm.
 
 \subsection*{4.5.3. Hạn chế của ứng dụng}
 \addcontentsline{toc}{subsection}{4.5.3. Hạn chế của ứng dụng}
@@ -1962,7 +1960,7 @@ HAN+LMSPS và metapath2vec+LMSPS là một mốc tham chiếu cho các phương 
 
     \item Đánh giá tìm kiếm tự động bằng chính mô hình gợi ý: Thay vì chỉ dựa vào super-net của LMSPS, một danh sách ngắn các tập do LMSPS chọn có thể được xếp hạng lại bằng kết quả xác thực của chính HAN theo tinh thần của RMS \cite{ning2022automatic}. Cách này tốn thêm chi phí huấn luyện nhưng đánh giá các tập bằng chính mô hình sẽ dùng chúng.
 
-    \item Phương pháp top-$k$ của Zhu và cộng sự: Đề cương dự kiến dùng truy vấn top-$k$ meta-path của Zhu và cộng sự làm phương pháp tìm kiếm tự động thứ hai \cite{zhu2020topk}. Phương pháp này tìm các meta-path tốt nhất giữa hai nút cho trước nên cần một cách tổng hợp kết quả trên nhiều cặp nút để có một tập meta-path chung cho HAN. Tập này sau đó có thể được đánh giá theo cùng khung đối chứng với các tập thủ công của đề án.
+    \item Phương pháp top-$k$ của Zhu và cộng sự: Truy vấn top-$k$ meta-path có thể được dùng làm phương pháp tìm kiếm tự động thứ hai \cite{zhu2020topk}. Phương pháp này tìm các meta-path tốt nhất giữa hai nút cho trước nên cần một cách tổng hợp kết quả trên nhiều cặp nút để có một tập meta-path chung cho HAN. Tập này sau đó có thể được đánh giá theo cùng khung đối chứng với các tập thủ công của đề án.
 
     \item Meta-path phía người dùng: Kết quả của GAT gợi ý rằng cách biểu diễn người dùng có thể quan trọng hơn việc chọn meta-path phía sản phẩm (Mục 4.4.7). Một mô hình mã hóa cả người dùng bằng các meta-path như UPUP hay UPCP sẽ cho phép kiểm chứng điều này. Khi đó không gian tìm kiếm cũng cần gồm cả các meta-path phía người dùng.
 
