@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 91 pages, counting every page, covers and CV included (27 December 2026, with the new 4.4.5 and the shorter 4.1, 4.3.4 and 4.4).
+- **Now:** 91 pages, counting every page, covers and CV included (27 December 2026, with LMSPS in Chapter 2 and the shorter 5.1).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for the new app screenshots and for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## The steps
@@ -15,17 +15,13 @@ Do the steps in this order and stop when the report is short enough. Each step w
 | 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 88 |
 | 2 | 4.5 | Describe the app in fewer words | 2 | 86 |
 | 3 | 4.3.1, 4.4.7 | Shorten two long explanations | 1 | 85 |
-| 4 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.3 | 1 | 84 |
-| 5 | Chapter 5 | Shorten the list of goals and the points about the app | 1 | 83 |
-| 6 | Chapter 1 | Shorten 1.5 and two opening paragraphs | 1 | 82 |
-| 7 | Chapter 2 | Shorten the general background in 2.1 | 1 | 81 |
+| 4 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 84 |
 
 - **Slightly too long:** step 1 is enough.
 - **To be comfortable:** steps 1 and 2 give 86 pages.
 - The steps don't depend on each other. If only one is used, step 3 saves no page. The others save the same.
-- Steps 6 and 7 come last because Chapters 1 and 2 have already been reviewed.
-- No step changes a main result, a formula or a conclusion. Steps 2 to 7 only leave out details and repeated text.
-- **Easy extra page:** after step 7, the last page of Chapter 2 has only 7 lines. Cutting that many more lines in the chapter saves another page.
+- No step changes a main result, a formula or a conclusion. Steps 2 to 4 only leave out details and repeated text.
+- **Already done on 27 December:** 4.1, 4.3.4, 4.4.4, 4.4.8 and 5.1 are shorter. Chapters 1, 2 and 5 have no step any more, because small cuts there no longer save a page.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does
@@ -48,7 +44,6 @@ Do the steps in this order and stop when the report is short enough. Each step w
 ### Step 3. Two long explanations in 4.3.1 and 4.4.7
 
 - **Shorter:** the paragraph about M1 and M4 in 4.3.1 and the explanation of the two rankings in 4.4.7.
-- **Already done on 27 December:** the file lists in 4.1, the scripts in 4.3.4 and the main results that 4.4.4 and 4.4.8 told again.
 - **Watch:** keep the sentence that M1 and M4 were dropped after the seed 1 results. Without it, the report would hide a choice that the council may ask about.
 
 ### Step 4. Chapter 3
@@ -57,32 +52,13 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Also:** move the paragraph about the three code repositories behind Hình 3.1. Without this, the figure leaves most of the page before it empty.
 - **Watch:** check that Bảng 3.1, Hình 3.2 and Bảng 3.2 still stand next to their text.
 
-### Step 5. Chapter 5
-
-- **Shorter:** the four goals in 5.1, the app in 5.2 and 5.3, and the last sentence about Zhu's method in 5.3.
-- **Watch:** the answer to the research question stays as it is.
-
-### Step 6. Chapter 1
-
-- **Why it is safe:** 1.5 is told again in 3.1 and Chapter 4.
-- **Watch:** NDCG is explained for the first time in 1.5. After this step it has to be explained at its next use. The text is below.
-
-### Step 7. Chapter 2
-
-- **Why it is safe:** 2.1 is common knowledge. Every formula and every figure stays.
-- **Watch:** also delete the forced page break before Hình 2.1.
-
-### Last resort: smaller line spacing in the contents
-
-A line spacing of 1.15 in Mục lục and in the lists of tables and figures saves one more page. Ask the supervisors first, because the guide asks for a line spacing of 1.5.
-
 ## Do not cut
 
 | Part | Why it has to stay |
 |---|---|
-| 1.2.3, 1.2.4, 1.3 and 1.4 | The research gap, the contributions and the research question. The council compares the conclusion with them. |
-| 2.2 to 2.4 | The definitions and formulas that Chapters 3 and 4 build on. |
-| 3.2.2 with Bảng 3.1, and 3.3 with Bảng 3.2 | They show what this project changed in LMSPS, HAN and metapath2vec. |
+| 1.2.3, 1.2.4, 1.3, 1.4 and 1.6 | The research gap, the contributions, the research question and the meaning of the work. The council compares the conclusion with them. |
+| 2.2 to 2.5 | The definitions and formulas that Chapters 3 and 4 build on. |
+| 3.2.1 with Bảng 3.1, and 3.3 with Bảng 3.2 | They show what this project changed in LMSPS, HAN and metapath2vec. |
 | 4.2.1 with Bảng 4.2 | The duplicate editions and the data leakage. Without this part, the results are hard to trust. |
 | 4.3.1 with Bảng 4.4, and 4.3.3 | The 12 sets and how they are compared. |
 | 4.4.2 with Bảng 4.6 and 4.7, and 4.4.4 to 4.4.6 | The answer to the research question, the cost and the explanation of the gap. |
@@ -320,7 +296,7 @@ Giao diện web đặt danh sách của các mô hình cạnh nhau.
 
 **3.1:** move the paragraph “Hệ thống được cài đặt trong ba bộ mã nguồn…” to the place right after Hình 3.1.
 
-**3.2.3:** replace “Vì sao chỉ hai tập với 6 meta-path:…” with:
+**3.2.2:** replace “Vì sao chỉ hai tập với 6 meta-path:…” with:
 
 ```latex
 Vì sao chỉ hai tập với 6 meta-path: \val{search-window-6} tập được giữ lại gần như giống hệt nhau
@@ -346,181 +322,3 @@ số nút của từng loại cùng một dấu vân tay của các cạnh huấ
 từ dữ liệu của bộ mã nguồn HAN rồi so sánh với bản ghi này. Mỗi đồ thị meta-path cũng lưu dấu vân
 tay này và các mô hình từ chối một đồ thị được dựng từ một phép chia khác.
 ```
-
-### Texts for step 5
-
-**5.1:** replace “Xử lý dữ liệu: Dữ liệu thô của…” with:
-
-```latex
-\item Xử lý dữ liệu: Dữ liệu thô của Amazon-Meta được biến thành một HIN gồm \val{after-products}
-sản phẩm, \val{after-users} người dùng và \val{after-categories} danh mục. Tỷ lệ cạnh thử nghiệm có
-bản sao trong tập huấn luyện giảm từ \valt{before-testleak-pct}\% xuống \valt{after-testleak-pct}\%
-(Mục 4.2.1).
-```
-
-**5.1:** replace “Tìm kiếm meta-path tự động: LMSPS được điều…” with:
-
-```latex
-\item Tìm kiếm meta-path tự động: LMSPS được điều chỉnh cho bài toán dự đoán liên kết và được chạy
-\val{search-runs} lần cho mỗi kích thước tập. Các lần chạy được kết hợp bằng điểm trung bình và bỏ
-phiếu (Mục 3.2).
-```
-
-**5.1:** replace “So sánh có đối chứng: … tập tự…” with:
-
-```latex
-\item So sánh có đối chứng: \val{v3-nsets-srch} tập tự động và \val{v3-nsets-man} tập thủ công từ
-cùng \val{search-cands} ứng viên được huấn luyện trên HAN và metapath2vec với ba seed cho mỗi tập
-(Mục 4.4).
-```
-
-**5.1:** replace “Ứng dụng: Ứng dụng web hiển thị tên,…” with:
-
-```latex
-\item Ứng dụng: Ứng dụng web đặt danh sách gợi ý của các mô hình cạnh nhau (Mục 4.5).
-```
-
-**5.2:** replace “Ứng dụng: Ứng dụng phục vụ kết quả…” with:
-
-```latex
-\item Ứng dụng: Ứng dụng chỉ gợi ý được cho những người dùng và sản phẩm có trong bản dữ liệu đã
-dùng để huấn luyện. Quy trình huấn luyện lại định kỳ mà đề án đề xuất chưa được cài đặt (Mục 4.5.3).
-```
-
-**5.3:** replace “Phương pháp top-$k$ của Zhu và cộng sự:…” with:
-
-```latex
-\item Phương pháp top-$k$ của Zhu và cộng sự: Đề cương dự kiến dùng truy vấn top-$k$ meta-path của
-Zhu và cộng sự làm phương pháp tìm kiếm tự động thứ hai \cite{zhu2020topk}. Phương pháp này tìm các
-meta-path tốt nhất giữa hai nút cho trước nên cần một cách tổng hợp kết quả trên nhiều cặp nút để có
-một tập meta-path chung cho HAN.
-```
-
-**5.3:** replace “Hoàn thiện ứng dụng: Đây là các hướng…” with:
-
-```latex
-\item Hoàn thiện ứng dụng: Với người dùng mới, vectơ của họ có thể được học từ các tương tác đầu
-tiên trong khi các vectơ sản phẩm đã lưu được giữ nguyên. Theo Rendle và cộng sự, cách cập nhật này
-cũng dùng được cho BPR \cite{rendle2009bpr}. Với sản phẩm mới, trọng số đã huấn luyện của HAN có thể
-được lưu lại để tính vectơ của sản phẩm mà không cần huấn luyện lại. Quy trình huấn luyện lại định
-kỳ ở Mục 4.5.3 cũng có thể được cài đặt.
-```
-
-### Texts for step 6
-
-**1.1:** replace “Trong kỷ nguyên số hóa, sự phát triển…” with:
-
-```latex
-Sự phát triển bùng nổ của các nền tảng thương mại điện tử đã tạo ra một khối lượng dữ liệu khổng lồ
-về sản phẩm và hành vi tương tác của người dùng. Giữa tình trạng quá tải thông tin, hệ thống gợi ý
-giúp cá nhân hóa trải nghiệm khách hàng và hỗ trợ nâng cao doanh thu của doanh nghiệp. Loại dữ liệu
-này có thể được biểu diễn dưới dạng mạng thông tin dị thể (HIN), chứa nhiều loại thực thể khác nhau
-(như người dùng, sản phẩm, danh mục) cùng nhiều loại quan hệ (như mua kèm, đánh giá, thuộc danh
-mục).
-```
-
-**1.2:** replace “Nghiên cứu về hệ thống gợi ý trên…” with:
-
-```latex
-Mục này phân tích các công trình liên quan theo từng hướng tiếp cận rồi rút ra khoảng trống nghiên
-cứu.
-```
-
-**1.5:** replace “Nghiên cứu tài liệu: Đề án tổng hợp…” with:
-
-```latex
-\item Nghiên cứu tài liệu: Đề án tổng hợp và phân tích các công trình về hệ thống gợi ý trên HIN,
-các phương pháp tìm kiếm meta-path tự động cùng hai mô hình HAN và metapath2vec.
-```
-
-**1.5:** replace “Thu thập và xử lý dữ liệu: Dữ…” with:
-
-```latex
-\item Thu thập và xử lý dữ liệu: Dữ liệu thô của Amazon-Meta SNAP được làm sạch, chuyển thành một
-HIN rồi được chia ngẫu nhiên một lần thành tập huấn luyện, tập xác thực và tập thử nghiệm (Mục 4.1
-và 4.2).
-```
-
-**1.5:** replace “Thực nghiệm thuật toán: Mã nguồn gốc của…” with:
-
-```latex
-\item Thực nghiệm thuật toán: LMSPS được điều chỉnh cho bài toán dự đoán liên kết giữa người dùng và
-sản phẩm rồi được chạy nhiều lần với các giá trị seed khởi tạo ngẫu nhiên khác nhau. Các tập
-meta-path do LMSPS chọn được chuyển sang HAN và metapath2vec (Chương 3).
-```
-
-**1.5:** replace “Thực nghiệm và đánh giá: Các tập meta-path…” with:
-
-```latex
-\item Thực nghiệm và đánh giá: Các tập do LMSPS chọn được so sánh với các tập thủ công có cùng số
-meta-path trên HAN và metapath2vec. Độ đo chính được cố định từ trước là Hit@10 khi xếp hạng sản
-phẩm của mỗi cạnh thử nghiệm cùng các sản phẩm ngẫu nhiên mà người dùng chưa tương tác. Mỗi tập được
-chạy với ba seed và các cặp tập được so sánh bằng kiểm định $t$ của Welch
-\cite{welch1947generalization} (Mục 4.3 và 4.4).
-```
-
-**1.5:** replace “Xây dựng ứng dụng: Kết quả của các…” with:
-
-```latex
-\item Xây dựng ứng dụng: Kết quả của các mô hình đã huấn luyện được hiển thị qua một ứng dụng web
-(Mục 4.5).
-```
-
-**NDCG:** 1.5 was the first place that explained it. If step 4 has not been done, explain it in 3.1:
-
-```latex
-\item Đánh giá: Mọi mô hình được đánh giá trên cùng các cạnh thử nghiệm. Độ đo chính được cố định từ
-trước là Hit@10 khi xếp hạng sản phẩm của mỗi cạnh thử nghiệm cùng \val{split-negatives} sản phẩm
-ngẫu nhiên mà người dùng chưa tương tác. Kết quả được kiểm tra thêm bằng NDCG@10 (Normalized
-Discounted Cumulative Gain) và bằng phép xếp hạng trên toàn bộ sản phẩm. Chi phí của việc tìm kiếm
-tự động được đo bằng số giờ chạy trên bộ xử lý đồ họa (GPU). Chi tiết sẽ được trình bày ở Mục 4.4.
-```
-
-If step 4 has been done, leave 3.1 as it is and end the first paragraph of 4.4.1 with this sentence instead:
-
-```latex
-Trên phép xếp hạng này, đề án dùng hai độ đo là Hit@10 và NDCG@10 (Normalized Discounted Cumulative
-Gain):
-```
-
-### Texts for step 7
-
-**2.1:** replace “Phương pháp lọc cộng tác: Đây là một…” with:
-
-```latex
-\item Phương pháp lọc cộng tác: Phương pháp này dựa trên giả định rằng những người dùng có hành vi
-hoặc sở thích tương đồng trong quá khứ sẽ có xu hướng đưa ra những quyết định giống nhau trong tương
-lai. Tiêu biểu là lọc dựa trên người dùng, lọc dựa trên sản phẩm và phân rã ma trận. Hai nhược điểm
-lớn là vấn đề khởi đầu lạnh (người dùng hoặc sản phẩm mới chưa có lịch sử tương tác) và tính thưa
-thớt của dữ liệu tương tác.
-```
-
-**2.1:** replace “Phương pháp lọc dựa trên nội dung: Khác…” with:
-
-```latex
-\item Phương pháp lọc dựa trên nội dung: Phương pháp này so sánh đặc trưng của từng sản phẩm với hồ
-sơ sở thích được dựng từ những sản phẩm mà người dùng đã quan tâm. Nhờ vậy phương pháp gợi ý được cả
-những sản phẩm mới nhưng chủ yếu gợi ý những sản phẩm giống với những gì người dùng đã biết.
-```
-
-**2.1:** replace “Hệ thống gợi ý lai: Nhằm khắc phục…” with:
-
-```latex
-\item Hệ thống gợi ý lai: Các hệ thống này kết hợp hai phương pháp trên để giảm nhược điểm của từng
-phương pháp, chẳng hạn bằng cách cộng điểm số của chúng với các trọng số.
-```
-
-**2.1:** replace “Mặc dù các phương pháp truyền thống đã…” with:
-
-```latex
-Phần lớn các phương pháp này chỉ dùng ma trận tương tác giữa người dùng và sản phẩm mà không mô hình
-hóa trực tiếp quan hệ giữa các đối tượng với nhau. Trong thương mại điện tử, các sản phẩm còn liên
-kết với nhau qua các quan hệ như “cùng danh mục” hoặc “được gợi ý mua kèm”. Biểu diễn dữ liệu dưới
-dạng HIN cho phép giữ lại các loại đối tượng và quan hệ này. Nhờ đó, các phương pháp gợi ý dựa trên
-HIN có thể giúp giảm khó khăn do dữ liệu thưa và khởi đầu lạnh \cite{yan2021attention}. Cấu trúc này
-và khái niệm meta-path sẽ được định nghĩa và phân tích trong Mục 2.2.
-```
-
-**2.1:** delete the paragraph “Việc thu gọn một hệ sinh thái dữ…”.
-
-**2.3.1:** delete the `\clearpage` before Hình 2.1.
