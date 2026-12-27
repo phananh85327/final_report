@@ -3,8 +3,14 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 95 pages, counting every page, covers and CV included (27 December 2026, with LMSPS in Chapter 2 and the shorter 5.1).
+- **Now:** 94 pages, counting every page, covers and CV included (27 December 2026, with LMSPS in Chapter 2, the shorter 5.1 and Lời mở đầu hidden).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for the new app screenshots and for a "Danh mục các công trình khoa học" page if the paper is accepted.
+
+## Pages outside the chapters
+
+- **Lời mở đầu is hidden** (1 page), because Tóm tắt and Chapter 1 say almost the same. Its text is still in `final_report.tex`. To show the page again, change `\lmdfalse` to `\lmdtrue` just above it.
+- **The lists of tables and figures** (2 pages) are not asked for by the guide either. They help the reader to find things, so hide them only if the steps below are not enough.
+- The guide asks for all other pages outside the chapters.
 
 ## The steps
 
@@ -12,14 +18,14 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 92 |
-| 2 | 4.5 | Describe the app in fewer words | 3 | 89 |
-| 3 | 4.1, 4.3.1, 4.4.7 | Shorten two long explanations and take out two repeated points | 1 | 88 |
-| 4 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 87 |
-| 5 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 86 |
+| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 91 |
+| 2 | 4.5 | Describe the app in fewer words | 3 | 88 |
+| 3 | 4.1, 4.3.1, 4.4.7 | Shorten two long explanations and take out two repeated points | 1 | 87 |
+| 4 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 86 |
+| 5 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 85 |
 
 - **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 and 2 give 89 pages.
+- **To be comfortable:** steps 1 and 2 give 88 pages.
 - The steps don't depend on each other. If only one is used, step 2 saves 2 pages instead of 3 and step 3 saves none. The others save the same.
 - Step 5 comes last because Chapter 2 has already been reviewed.
 - No step changes a main result, a formula or a conclusion. Steps 2 to 5 only leave out details and repeated text.
@@ -34,7 +40,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the main comparison) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its tables and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 5 pages. The whole file then has 97 pages, and 94 after step 2.
+- The appendix has 5 pages. The whole file then has 96 pages, and 93 after step 2.
 
 ### Step 2. The app (4.5)
 

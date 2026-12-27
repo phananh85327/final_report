@@ -593,8 +593,10 @@ Hình \ref{fig:app_models}: Trang các mô hình đang được phục vụ. & \
 \clearpage
 
 % ----------------------------
-% Lời mở đầu
+% Lời mở đầu: this page is hidden, its text stays here. To show it again, change \lmdfalse to \lmdtrue.
 % ----------------------------
+\newif\iflmd \lmdfalse
+\iflmd
 \chapter*{LỜI MỞ ĐẦU}
 \addcontentsline{toc}{chapter}{LỜI MỞ ĐẦU}
 
@@ -607,6 +609,7 @@ Xuất phát từ thực tiễn đó, đề án này đã được đề xuất 
 Đề án sẽ bao gồm 5 chương, từ tổng quan đến thực nghiệm và hướng phát triển.
 
 \clearpage
+\fi
 
 \pagenumbering{arabic}
 \setcounter{section}{0}
@@ -666,7 +669,7 @@ Từ các phân tích trên, có thể thấy các thành phần chính đã t�
 
 Tuy nhiên, LMSPS ban đầu được xây dựng cho bài toán phân loại nút, trong khi bài toán gợi ý sản phẩm có những yêu cầu riêng. Mục tiêu của tìm kiếm tự động cần phản ánh khả năng xếp hạng sản phẩm cho từng người dùng chứ không phải khả năng gán nhãn cho một nút. Việc tạo đặc trưng cũng cần loại bỏ những đường đi làm lộ chính tương tác đang được dự đoán. Nếu không, một số meta-path có thể trông hữu ích hơn thực tế khi tìm kiếm. Ngoài ra một tập được super-net đánh giá cao chưa chắc cho gợi ý tốt trong HAN vì hai mô hình tổng hợp thông tin láng giềng theo hai cách khác nhau. Do đó các tập tự động cần được kiểm chứng bằng chính mô hình gợi ý sẽ dùng chúng.
 
-Vì vậy, khoảng trống nghiên cứu nằm ở hai điểm. Thứ nhất, chưa rõ khi được điều chỉnh cho bài toán gợi ý thì các tập meta-path do LMSPS chọn cho kết quả như thế nào so với các tập thủ công có cùng số meta-path và chi phí tìm kiếm tự động là bao nhiêu. Thứ hai, trong phạm vi tìm hiểu của đề án thì hiện chưa có nghiên cứu nào trả lời câu hỏi này trên một tập dữ liệu thực tế, quy mô lớn và nhiều nhiễu như Amazon-Meta SNAP \cite{leskovec2007viral}, với một hệ thống kịch bản đánh giá đối chứng đa chiều gồm các tập thủ công có cùng số meta-path, mô hình metapath2vec \cite{dong2017metapath2vec} và mô hình cơ sở GAT \cite{velickovic2018graph}. Đây chính là tiền đề trực tiếp để xác định tính mới và định hình mục tiêu của đề án.
+Vì vậy, khoảng trống nghiên cứu nằm ở hai điểm. Thứ nhất, chưa rõ khi được điều chỉnh cho bài toán gợi ý thì các tập meta-path do LMSPS chọn cho kết quả như thế nào so với các tập thủ công có cùng số meta-path và chi phí tìm kiếm tự động là bao nhiêu. Thứ hai, trong phạm vi tìm hiểu của đề án thì hiện chưa có nghiên cứu nào trả lời câu hỏi này trên một tập dữ liệu thực tế, quy mô lớn và nhiều nhiễu như Amazon-Meta SNAP \cite{leskovec2007viral}, với một hệ thống kịch bản đánh giá đối chứng đa chiều gồm các tập thủ công có cùng số meta-path, mô hình metapath2vec \cite{dong2017metapath2vec} và mô hình cơ sở Graph Attention Network (GAT) \cite{velickovic2018graph}. Đây chính là tiền đề trực tiếp để xác định tính mới và định hình mục tiêu của đề án.
 
 \section*{1.3. Tính mới của đề án}
 \addcontentsline{toc}{section}{1.3. Tính mới của đề án}
@@ -710,7 +713,7 @@ Phạm vi nghiên cứu và đánh giá: Đề án chỉ xét bài toán dự đ
 
     \item Thực nghiệm thuật toán: Mã nguồn gốc của LMSPS được điều chỉnh cho bài toán dự đoán liên kết giữa người dùng và sản phẩm. Vì một lần chạy không xếp hạng được các tập meta-path tốt nhất, việc tìm kiếm tự động được chạy nhiều lần với các giá trị seed khởi tạo ngẫu nhiên khác nhau và kết quả của các lần chạy được kết hợp thành một quyết định cuối cùng. Các tập meta-path do LMSPS chọn được chuyển sang HAN và metapath2vec kèm một bước kiểm tra, bảo đảm các mô hình dùng đúng dữ liệu và phép chia của bước tìm kiếm.
 
-    \item Thực nghiệm và đánh giá: Các tập meta-path do LMSPS chọn được so sánh với các tập chọn thủ công trên HAN và metapath2vec, bên cạnh GAT. Mỗi mô hình dùng một cấu hình duy nhất cho mọi tập meta-path. Độ đo chính được cố định từ trước là Hit@10 khi xếp hạng sản phẩm của mỗi cạnh thử nghiệm cùng các sản phẩm ngẫu nhiên mà người dùng chưa tương tác. Đề án kiểm tra thêm bằng NDCG@10 (Normalized Discounted Cumulative Gain) trên cùng phép xếp hạng và bằng Hit@10 cùng Recall@20 khi xếp hạng trên toàn bộ sản phẩm. Mỗi tập được chạy với ba seed. Các tập tự động được so sánh với các tập thủ công có cùng số meta-path bằng kiểm định $t$ của Welch \cite{welch1947generalization}. Chi phí của việc tìm kiếm tự động được đo bằng thời gian chạy trên bộ xử lý đồ họa.
+    \item Thực nghiệm và đánh giá: Các tập meta-path do LMSPS chọn được so sánh với các tập chọn thủ công trên HAN và metapath2vec, bên cạnh GAT. Mỗi mô hình dùng một cấu hình duy nhất cho mọi tập meta-path. Độ đo chính được cố định từ trước là Hit@10 khi xếp hạng sản phẩm của mỗi cạnh thử nghiệm cùng các sản phẩm ngẫu nhiên mà người dùng chưa tương tác. Đề án kiểm tra thêm bằng NDCG@10 (Normalized Discounted Cumulative Gain) trên cùng phép xếp hạng và bằng Hit@10 cùng Recall@20 khi xếp hạng trên toàn bộ sản phẩm. Mỗi tập được chạy với ba seed. Các tập tự động được so sánh với các tập thủ công có cùng số meta-path bằng kiểm định $t$ của Welch \cite{welch1947generalization}. Chi phí của việc tìm kiếm tự động được đo bằng thời gian chạy trên bộ xử lý đồ họa (GPU).
 
     \item Xây dựng ứng dụng: Kết quả của các mô hình đã huấn luyện được cung cấp qua một dịch vụ web viết bằng Python và một giao diện web dùng dịch vụ này để hiển thị thông tin sản phẩm, danh mục và các gợi ý cho từng người dùng.
 \end{itemize}
