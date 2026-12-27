@@ -682,7 +682,7 @@ Từ khoảng trống nghiên cứu trên, đề án điều chỉnh phương ph
 Mục tiêu nghiên cứu: Mục tiêu tổng quát của đề án là xây dựng một ứng dụng gợi ý sản phẩm trên tập dữ liệu Amazon-Meta SNAP, trong đó mô hình HAN \cite{wang2019heterogeneous} dùng các meta-path được tìm kiếm tự động bằng chiến lược lấy mẫu lũy tiến của LMSPS \cite{li2024longrange}. Câu hỏi nghiên cứu của đề án là: ở cùng số lượng meta-path, các tập do LMSPS chọn cho kết quả như thế nào so với các tập thủ công trong HAN và chi phí tìm kiếm tự động là bao nhiêu? Các mục tiêu cụ thể gồm:
 \begin{itemize}
     \item Xây dựng quy trình biến dữ liệu thô của Amazon-Meta thành một HIN sạch cho bài toán dự đoán liên kết giữa người dùng và sản phẩm, tránh để các cạnh thử nghiệm có bản sao trong tập huấn luyện.
-    \item Điều chỉnh LMSPS cho bài toán gợi ý để chọn các tập meta-path cho mô hình HAN.
+    \item Điều chỉnh LMSPS cho bài toán gợi ý để chọn các tập meta-path cho HAN.
     \item So sánh các tập meta-path tự động với các tập thủ công có cùng số meta-path trên cả HAN và metapath2vec, đồng thời đo chi phí của việc tìm kiếm tự động.
     \item Xây dựng một ứng dụng web hiển thị kết quả gợi ý của các mô hình đã được huấn luyện trước đó.
 \end{itemize}
@@ -699,7 +699,7 @@ Phạm vi nghiên cứu và đánh giá: Đề án chỉ xét bài toán dự đ
 Đề án áp dụng phương pháp thực nghiệm định lượng làm chủ đạo, kết hợp với nghiên cứu tài liệu. Cụ thể, các phương pháp được sử dụng gồm:
 
 \begin{itemize}
-    \item Nghiên cứu tài liệu: Đề án tổng hợp và phân tích các công trình về hệ thống gợi ý trên HIN, các phương pháp tìm kiếm meta-path tự động và các mô hình HAN và metapath2vec làm cơ sở cho việc lựa chọn phương pháp và thiết kế thực nghiệm.
+    \item Nghiên cứu tài liệu: Đề án tổng hợp và phân tích các công trình về hệ thống gợi ý trên HIN, các phương pháp tìm kiếm meta-path tự động và các mô hình HAN và metapath2vec làm cơ sở để chọn phương pháp và thiết kế thực nghiệm.
 
     \item Thu thập và xử lý dữ liệu: Dữ liệu thô của Amazon-Meta SNAP được trích xuất và làm sạch bằng các chương trình Python bao gồm gộp các ấn bản trùng lặp, lọc tài khoản, chọn các nhận xét tích cực và hữu ích rồi lọc $k$-core. Dữ liệu sau xử lý được lưu thành các tệp đồ thị và được chia ngẫu nhiên một lần thành tập huấn luyện, tập xác thực và tập thử nghiệm. Mọi đồ thị dùng cho việc học chỉ được dựng từ các cạnh huấn luyện.
 
@@ -709,6 +709,13 @@ Phạm vi nghiên cứu và đánh giá: Đề án chỉ xét bài toán dự đ
 
     \item Xây dựng ứng dụng: Kết quả của các mô hình đã huấn luyện được cung cấp qua một dịch vụ web viết bằng Python và một giao diện web dùng dịch vụ này để hiển thị thông tin sản phẩm, danh mục và các gợi ý cho từng người dùng.
 \end{itemize}
+
+\section*{1.6. Ý nghĩa khoa học và thực tiễn}
+\addcontentsline{toc}{section}{1.6. Ý nghĩa khoa học và thực tiễn}
+
+Ý nghĩa khoa học: Đề án cho biết các tập meta-path do tìm kiếm tự động chọn có kết quả như thế nào so với các tập thủ công có cùng số meta-path và vì sao mô hình gợi ý có thể không dùng hết các meta-path được chọn. Các biện pháp chống rò rỉ dữ liệu và cách kết hợp nhiều lần chạy có thể được áp dụng cho những phương pháp tìm kiếm khác.
+
+Ý nghĩa thực tiễn: Hệ thống gợi ý có thêm một cách chọn meta-path không cần kiến thức chuyên môn khi việc thiết kế thủ công không khả thi. Chi phí tìm kiếm đo được trên một GPU phổ thông giúp cân nhắc giữa hai cách chọn. Quy trình làm sạch dữ liệu và ứng dụng web cũng có thể là điểm bắt đầu cho những hệ thống gợi ý khác.
 
 \clearpage
 
@@ -1655,7 +1662,7 @@ Vì sao hai cách xếp hạng khác nhau: Với HAN, thứ tự của \val{v3-n
 \subsection*{4.4.8. Độ nhạy}
 \addcontentsline{toc}{subsection}{4.4.8. Độ nhạy}
 
-Kết quả của HAN phụ thuộc vào giai đoạn khởi động của trọng số meta-path. Với giai đoạn khởi động \val{wu5-warmup} epoch thay vì \val{han-set-beta-warmup} epoch (seed 1 trên cả \val{v3-nsets} tập), Hit@10 lấy mẫu của HAN thấp hơn về trung bình (\val{v3-wu5-diff-mean}, từ \val{v3-wu5-diff-min} đến \val{v3-wu5-diff-max}). HAN cũng loại nhiều meta-path hơn (\val{v3-wu5-dropped} trọng số dưới \val{weight-drop} so với \val{v3-han-dropped}) và sắp thứ tự các tập khác đi với hệ số Spearman \val{v3-wu5-rho} so với các lần chạy chính với seed 1. Khi đó, các tập tự động đứng \val{v3-wu5-4-pos} trong \val{v3-han-4-nsets} tập $M = 4$ meta-path và \val{v3-wu5-6-pos} trong \val{v3-han-6-nsets} tập $M = 6$ meta-path. Với $M = 4$, tập thủ công vẫn cao hơn trong \val{v3-wu5-4-wins-man} trên \val{v3-han-4-hit-pairs} cặp. Với $M = 6$, cả ba tập tự động đều cao hơn M6. Khi đó M6 chỉ giữ \val{wu5-m6-kept} trong 6 meta-path. Phép kiểm tra này dùng một seed và không được lên kế hoạch từ trước nên không làm thay đổi kết quả chính. Tuy nhiên, kết quả này cho thấy phép so sánh phụ thuộc vào cách HAN học trọng số meta-path. Các kết luận của đề án sử dụng kết quả với giai đoạn khởi động \val{han-set-beta-warmup} epoch.
+Kết quả của HAN phụ thuộc vào giai đoạn khởi động của trọng số meta-path. Với giai đoạn khởi động \val{wu5-warmup} epoch thay vì \val{han-set-beta-warmup} epoch (seed 1 trên cả \val{v3-nsets} tập), Hit@10 lấy mẫu của HAN thấp hơn về trung bình (\val{v3-wu5-diff-mean}, từ \val{v3-wu5-diff-min} đến \val{v3-wu5-diff-max}). HAN cũng loại nhiều meta-path hơn (\val{v3-wu5-dropped} trọng số dưới \val{weight-drop} so với \val{v3-han-dropped}) và sắp thứ tự các tập khác đi với hệ số Spearman \val{v3-wu5-rho} so với các lần chạy chính với seed 1. Khi đó, các tập tự động đứng \val{v3-wu5-4-pos} trong \val{v3-han-4-nsets} tập $M = 4$ meta-path và \val{v3-wu5-6-pos} trong \val{v3-han-6-nsets} tập $M = 6$ meta-path. Với $M = 4$, tập thủ công vẫn cao hơn trong \val{v3-wu5-4-wins-man} trên \val{v3-han-4-hit-pairs} cặp. Với $M = 6$, cả ba tập tự động đều cao hơn M6. Khi đó M6 chỉ giữ \val{wu5-m6-kept} trong 6 meta-path. Phép kiểm tra này dùng một seed và không được lên kế hoạch từ trước nên không làm thay đổi kết quả chính. Tuy nhiên, kết quả này cho thấy phép so sánh phụ thuộc vào cách HAN học trọng số meta-path. Vì vậy trọng số $\beta$ chỉ là một chỉ dẫn về tầm quan trọng của meta-path chứ không phải một số đo chính xác.
 
 \section*{4.5. Cài đặt giao diện ứng dụng}
 \addcontentsline{toc}{section}{4.5. Cài đặt giao diện ứng dụng}
@@ -1797,24 +1804,20 @@ Chương này đối chiếu kết quả của đề án với các mục tiêu 
 
 Đề án đã thực hiện bốn mục tiêu cụ thể ở Mục 1.4 như sau:
 \begin{itemize}
-    \item Xử lý dữ liệu: Dữ liệu thô của Amazon-Meta được biến thành một HIN gồm \val{after-products} sản phẩm, \val{after-users} người dùng và \val{after-categories} danh mục cho bài toán dự đoán liên kết. Bước gộp ấn bản và bước loại tài khoản giúp giảm tỷ lệ cạnh thử nghiệm có bản sao trong tập huấn luyện từ \valt{before-testleak-pct}\% xuống \valt{after-testleak-pct}\% (Mục 4.2.1).
+    \item Xử lý dữ liệu: Dữ liệu thô của Amazon-Meta được biến thành một HIN gồm \val{after-products} sản phẩm, \val{after-users} người dùng và \val{after-categories} danh mục. Tỷ lệ cạnh thử nghiệm có bản sao trong tập huấn luyện giảm từ \valt{before-testleak-pct}\% xuống \valt{after-testleak-pct}\% (Mục 4.2.1).
 
-    \item Tìm kiếm meta-path tự động: LMSPS được điều chỉnh cho bài toán dự đoán liên kết với hàm mất mát BPR và các biện pháp chống rò rỉ dữ liệu. Vì một lần chạy chưa đủ để xếp hạng các tập tốt nhất nên đề án chạy \val{search-runs} lần cho mỗi kích thước tập rồi kết hợp các lần chạy bằng điểm trung bình và phương pháp bỏ phiếu (Mục 3.2).
+    \item Tìm kiếm meta-path tự động: LMSPS được điều chỉnh cho bài toán dự đoán liên kết và được chạy \val{search-runs} lần cho mỗi kích thước tập. Các lần chạy được kết hợp bằng điểm trung bình và bỏ phiếu (Mục 3.2).
 
-    \item So sánh có đối chứng: \val{v3-nsets-srch} tập tự động và \val{v3-nsets-man} tập thủ công từ cùng \val{search-cands} ứng viên được huấn luyện trên HAN và metapath2vec với ba seed cho mỗi tập. Phép so sánh chính đặt cạnh nhau các tập có cùng số meta-path. Chi phí của việc tìm kiếm tự động được đo bằng thời gian chạy trên GPU (Mục 4.4).
+    \item So sánh có đối chứng: \val{v3-nsets-srch} tập tự động và \val{v3-nsets-man} tập thủ công từ cùng \val{search-cands} ứng viên được huấn luyện trên HAN và metapath2vec với ba seed cho mỗi tập (Mục 4.4).
 
-    \item Ứng dụng: Ứng dụng web hiển thị tên, mô tả danh mục và điểm đánh giá trung bình của sản phẩm cùng danh sách gợi ý của các mô hình khi đặt cạnh nhau (Mục 4.5).
+    \item Ứng dụng: Ứng dụng web hiển thị thông tin sản phẩm và đặt danh sách gợi ý của các mô hình cạnh nhau (Mục 4.5).
 \end{itemize}
 
-Trả lời câu hỏi nghiên cứu: Câu hỏi của đề án là ở cùng số lượng meta-path, các tập do LMSPS chọn cho kết quả như thế nào so với các tập thủ công trong HAN và chi phí tìm kiếm tự động là bao nhiêu. Theo độ đo chính, HAN+LMSPS thấp hơn HAN \val{v3-han-4-hit-relabs}\% với 4 meta-path và \valt{v3-han-6-hit-relabs}\% với 6 meta-path. Tập thủ công cao hơn trong cả \val{v3-han-same-hit-pairs} cặp có cùng số meta-path, trong đó \val{v3-han-same-hit-sig-man} cặp có $p < 0,05$ (Mục 4.4.2). Khi xếp hạng toàn bộ, HAN+LMSPS cao hơn \val{v3-han-4-fhit-relabs}\% với 4 meta-path và thấp hơn \val{v3-han-6-fhit-relabs}\% với 6 meta-path. Với 6 meta-path, khoảng cách theo độ đo chính chủ yếu nằm ở sách và nhạc. Đây là những sản phẩm mà các meta-path danh mục của các tập tự động hiếm khi đến được (Mục 4.4.5). Trong một phép kiểm tra bổ sung với seed 1, chỉ cần thay một meta-path gần rỗng bằng PCP là \texttt{a1} với 4 meta-path đã gần bằng M5 (Mục 4.4.6). Với metapath2vec, khoảng cách theo độ đo chính rộng hơn (\val{v3-mtv-4-hit-relabs}\% và \valt{v3-mtv-6-hit-relabs}\%). Khi xếp hạng toàn bộ, metapath2vec+LMSPS cao hơn \val{v3-mtv-4-fhit-relabs}\% với 4 meta-path nhưng thấp hơn \val{v3-mtv-6-fhit-relabs}\% với 6 meta-path. Kết quả vì vậy còn phụ thuộc vào cách mỗi mô hình dùng các meta-path. Về chi phí, toàn bộ \val{search-runs-total} lần chạy tìm kiếm tự động mất khoảng \val{search-total-h} giờ trên một GPU phổ thông và không cần kiến thức chuyên môn.
+Trả lời câu hỏi nghiên cứu: Ở cùng số meta-path, HAN+LMSPS thấp hơn HAN \val{v3-han-4-hit-relabs}\% với 4 meta-path và \valt{v3-han-6-hit-relabs}\% với 6 meta-path theo độ đo chính. Tập thủ công cao hơn trong cả \val{v3-han-same-hit-pairs} cặp, trong đó \val{v3-han-same-hit-sig-man} cặp có $p < 0,05$. Khi xếp hạng toàn bộ, HAN+LMSPS cao hơn \val{v3-han-4-fhit-relabs}\% với 4 meta-path và thấp hơn \val{v3-han-6-fhit-relabs}\% với 6 meta-path. Với metapath2vec, metapath2vec+LMSPS thấp hơn \val{v3-mtv-4-hit-relabs}\% và \valt{v3-mtv-6-hit-relabs}\% theo độ đo chính. Khi xếp hạng toàn bộ, metapath2vec+LMSPS cao hơn \val{v3-mtv-4-fhit-relabs}\% với 4 meta-path và thấp hơn \val{v3-mtv-6-fhit-relabs}\% với 6 meta-path (Mục 4.4.2). Toàn bộ \val{search-runs-total} lần chạy tìm kiếm tự động mất khoảng \val{search-total-h} giờ trên một GPU phổ thông và không cần kiến thức chuyên môn (Mục 4.4.4).
 
-Như vậy, trong HAN các tập do LMSPS chọn đến gần nhưng chưa cao hơn các tập thủ công theo độ đo chính. HAN+LMSPS và metapath2vec+LMSPS là những lựa chọn đáng cân nhắc khi việc thiết kế meta-path thủ công không khả thi. Thiết kế thủ công vẫn là một lựa chọn cạnh tranh nếu chuyên gia làm xong trong thời gian bằng hoặc ít hơn thời gian tìm kiếm. Thời gian này còn tùy thuộc vào phần cứng và môi trường chạy. Với metapath2vec, khoảng cách rộng hơn có thể là do mô hình này không giảm được phần của các meta-path gần rỗng mà tìm kiếm tự động chọn (Mục 4.4.7). Tìm kiếm tự động có thể có lợi thế hơn trên các lược đồ lớn, nơi thiết kế thủ công khó hơn. Do giới hạn về thời gian và quy mô nên đề án chưa kiểm chứng được điều này.
+Như vậy, HAN+LMSPS và metapath2vec+LMSPS là những lựa chọn đáng cân nhắc khi việc thiết kế meta-path thủ công không khả thi. Thời gian tìm kiếm còn tùy vào phần cứng và môi trường. Ít nhất trong thiết lập của đề án, thiết kế thủ công vẫn cạnh tranh nếu chuyên gia làm xong trong thời gian bằng hoặc ít hơn.
 
-Các phát hiện khác: Chọn theo BPR xác thực đưa đến đúng tập có Hit@10 lấy mẫu cao nhất của mỗi mô hình (Mục 4.4.3). Ngoài ra các tập mà super-net của LMSPS đánh giá cao nhất không phải lúc nào cũng là các tập tốt nhất đối với HAN. Nguyên nhân chính có thể là các meta-path danh mục gần rỗng mang thông tin riêng trong super-net nhưng gần như giống nhau trong HAN (Mục 4.4.5).
-
-HAN có một ưu điểm mà metapath2vec không có: trọng số $\beta$ cho biết HAN dựa vào từng meta-path đến mức nào (Mục 4.4.5). Nhờ đó, những người không phải chuyên gia vẫn có thể hiểu và tùy chỉnh lại tập meta-path muốn áp dụng. Tuy vậy các trọng số này thay đổi theo cách huấn luyện (Mục 4.4.8) nên chúng chỉ là một chỉ dẫn về tầm quan trọng của meta-path chứ không phải một số đo chính xác.
-
-Bài học chính của đề án là một phương pháp tìm kiếm meta-path tự động cho bài toán gợi ý nên được đánh giá bằng chính mô hình gợi ý sẽ dùng các meta-path đó. RMS đã làm như vậy khi đánh giá các meta-path dựa trên kết quả của chính mô hình gợi ý \cite{ning2022automatic}.
+Các phát hiện khác: Chọn theo BPR xác thực đưa đến đúng tập có Hit@10 lấy mẫu cao nhất của mỗi mô hình (Mục 4.4.3). LMSPS đánh giá cao các meta-path danh mục gần rỗng, trong khi HAN loại \val{v3-kind-empty-dropped-all} trong \val{v3-kind-empty-uses-all} lần dùng các meta-path này (Mục 4.4.5). Trong một phép kiểm tra bổ sung với seed 1, chỉ cần thay một meta-path gần rỗng bằng PCP là \texttt{a1} với 4 meta-path đã gần bằng M5 (Mục 4.4.6). HAN cũng có một ưu điểm mà metapath2vec không có là trọng số của từng meta-path. Nhờ đó, những người không phải chuyên gia vẫn có thể hiểu và tùy chỉnh lại tập meta-path.
 
 \section*{5.2. Hạn chế}
 \addcontentsline{toc}{section}{5.2. Hạn chế}
@@ -1846,7 +1849,7 @@ HAN+LMSPS và metapath2vec+LMSPS là một mốc tham chiếu cho các phương 
 
     \item Meta-path phía người dùng: HAN trong đề án chỉ mã hóa các sản phẩm, còn mỗi người dùng là một vectơ nhúng tự do (Mục 3.3.2). Một mô hình mã hóa cả người dùng bằng các meta-path như UPUP hay UPCP sẽ cho biết cách biểu diễn người dùng ảnh hưởng đến kết quả đến mức nào. Khi đó không gian tìm kiếm cũng cần gồm cả các meta-path phía người dùng.
 
-    \item Lược đồ lớn hơn và các bộ dữ liệu khác: Tìm kiếm tự động có thể có lợi thế trên các lược đồ có nhiều loại nút và quan hệ hơn, nơi thiết kế thủ công khó hơn. Việc lặp lại khung đối chứng của đề án trên các lược đồ và bộ dữ liệu như vậy sẽ cho biết các kết quả này còn đúng đến mức nào.
+    \item Lược đồ lớn hơn và các bộ dữ liệu khác: Tìm kiếm tự động có thể có lợi thế trên các lược đồ có nhiều loại nút và quan hệ hơn, nơi thiết kế thủ công khó hơn. Đề án chưa kiểm chứng được điều này do giới hạn về thời gian và quy mô. Việc lặp lại khung đối chứng của đề án trên các lược đồ và bộ dữ liệu như vậy sẽ cho biết các kết quả này còn đúng đến mức nào.
 
     \item Phép chia theo thời gian: Dữ liệu có thể được chia theo ngày nhận xét để mô hình chỉ học từ các tương tác trước thời điểm cần dự đoán, theo cách đánh giá dựa trên dòng thời gian mà Ji và cộng sự đề xuất \cite{ji2023leakage}. Phép xếp hạng toàn bộ cũng có thể được dùng làm độ đo chính vì các độ đo lấy mẫu có thể xếp thứ tự các mô hình khác với phép xếp hạng toàn bộ \cite{krichene2022sampled}.
 
