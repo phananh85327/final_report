@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 87 pages, counting every page, covers and CV included (27 December 2026, with the shorter 3.3 and 4.2).
+- **Now:** 87 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 3.3 and 4.2).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## Pages outside the chapters
@@ -21,12 +21,14 @@ Do the steps in this order and stop when the report is short enough. Each step w
 | 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 84 |
 | 2 | 4.3.1, 4.4.7 | Shorten two long explanations | 1 | 83 |
 | 3 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 82 |
+| 4 | Chapter 2 | Shorten the general background in 2.1 | 1 | 81 |
 
 - **Slightly too long:** step 1 is enough.
 - **To be comfortable:** steps 1 and 2 give 83 pages.
 - The steps don't depend on each other. If only one is used, step 2 saves none. The others save the same.
-- No step changes a main result, a formula or a conclusion. Steps 2 to 3 only leave out details and repeated text.
-- **Already done on 27 December:** 4.1, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1, 2 and 5 have no step any more, because small cuts there no longer save a page.
+- Step 4 comes last because Chapter 2 has already been reviewed.
+- No step changes a main result, a formula or a conclusion. Steps 2 to 4 only leave out details and repeated text.
+- **Already done:** 2.3, 3.3, 4.1, 4.2, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 have no step any more, because small cuts there no longer save a page.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does
@@ -49,6 +51,10 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** the five points of 3.1 are explained again in 3.2 to 4.5, and Hình 3.1 shows them. Each point keeps one to three sentences and a pointer to its section.
 - **Also:** move the paragraph about the three code repositories behind Hình 3.1. Without this, the figure leaves most of the page before it empty.
 - **Watch:** check that Bảng 3.1, Hình 3.2 and Bảng 3.2 still stand next to their text.
+
+### Step 4. Chapter 2
+
+- **Why it is safe:** 2.1 is common knowledge. Every formula stays.
 
 ## Do not cut
 
@@ -207,3 +213,43 @@ số nút của từng loại cùng một dấu vân tay của các cạnh huấ
 từ dữ liệu của bộ mã nguồn HAN rồi so sánh với bản ghi này. Mỗi đồ thị meta-path cũng lưu dấu vân
 tay này và các mô hình từ chối một đồ thị được dựng từ một phép chia khác.
 ```
+
+### Texts for step 4
+
+**2.1:** replace “Phương pháp lọc cộng tác: Đây là một…” with:
+
+```latex
+\item Phương pháp lọc cộng tác: Phương pháp này dựa trên giả định rằng những người dùng có hành vi
+hoặc sở thích tương đồng trong quá khứ sẽ có xu hướng đưa ra những quyết định giống nhau trong tương
+lai. Tiêu biểu là lọc dựa trên người dùng, lọc dựa trên sản phẩm và phân rã ma trận. Hai nhược điểm
+lớn là vấn đề khởi đầu lạnh (người dùng hoặc sản phẩm mới chưa có lịch sử tương tác) và tính thưa
+thớt của dữ liệu tương tác.
+```
+
+**2.1:** replace “Phương pháp lọc dựa trên nội dung: Khác…” with:
+
+```latex
+\item Phương pháp lọc dựa trên nội dung: Phương pháp này so sánh đặc trưng của từng sản phẩm với hồ
+sơ sở thích được dựng từ những sản phẩm mà người dùng đã quan tâm. Nhờ vậy phương pháp gợi ý được cả
+những sản phẩm mới nhưng chủ yếu gợi ý những sản phẩm giống với những gì người dùng đã biết.
+```
+
+**2.1:** replace “Hệ thống gợi ý lai: Nhằm khắc phục…” with:
+
+```latex
+\item Hệ thống gợi ý lai: Các hệ thống này kết hợp hai phương pháp trên để giảm nhược điểm của từng
+phương pháp, chẳng hạn bằng cách cộng điểm số của chúng với các trọng số.
+```
+
+**2.1:** replace “Mặc dù các phương pháp truyền thống đã…” with:
+
+```latex
+Phần lớn các phương pháp này chỉ dùng ma trận tương tác giữa người dùng và sản phẩm mà không mô hình
+hóa trực tiếp quan hệ giữa các đối tượng với nhau. Trong thương mại điện tử, các sản phẩm còn liên
+kết với nhau qua các quan hệ như “cùng danh mục” hoặc “được gợi ý mua kèm”. Biểu diễn dữ liệu dưới
+dạng HIN cho phép giữ lại các loại đối tượng và quan hệ này. Nhờ đó, các phương pháp gợi ý dựa trên
+HIN có thể giúp giảm khó khăn do dữ liệu thưa và khởi đầu lạnh \cite{yan2021attention}. Cấu trúc này
+và khái niệm meta-path sẽ được định nghĩa và phân tích trong Mục 2.2.
+```
+
+**2.1:** delete the paragraph “Việc thu gọn một hệ sinh thái dữ…”.
