@@ -553,6 +553,16 @@ def compute(D, figdir):
                         dropped += x < M.DROP
         put(f'v3-kind-{kd}-uses-all', M.n(uses), 'over the three seeds')
         put(f'v3-kind-{kd}-dropped-all', M.n(dropped), 'over the three seeds')
+    # A near-empty graph holds little more than the product's own features, so HAN should need only one of
+    # them. Counted over the LMSPS sets with at least two near-empty paths, where HAN has a choice.
+    betas = {s: weights(D, KEEP, s)[0] for s in (1, 2, 3)}
+    multi = [a for a in SRCH if sum(kind(p, M) == 'empty' for p in D.sets[a]) >= 2]
+    kept = [sum(kind(p, M) == 'empty' and x >= M.DROP for p, x in betas[s][a].items()) for s in betas for a in multi]
+    assert all(betas[s][a]['PPCCPP'] < M.DROP for s in betas for a in SRCH if 'PPCCPP' in betas[s][a]), \
+        'the text: HAN drops PPCCPP in every run'
+    put('v3-empty-multi-sets', M.n(len(multi)), 'LMSPS sets with at least two near-empty category paths')
+    put('v3-empty-multi-runs', M.n(len(kept)), 'HAN runs of these sets, three seeds each')
+    put('v3-empty-kept-one', M.n(sum(k == 1 for k in kept)), 'of these runs, HAN keeps exactly one near-empty path')
     for key, chosen in (('all', KEEP), ('srch', SRCH), ('man', MAN)):
         r, p, pt, nn = pref(D, chosen, lambda a: D.mean('HAN', a, 'hit10'))
         put(f'v3-pref-{key}-rho', r, f'search preference against HAN mean test Hit@10, n = {nn}')
