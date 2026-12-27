@@ -3,8 +3,8 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 94 pages, counting every page, covers and CV included (27 December 2026, with LMSPS in Chapter 2, the shorter 5.1 and Lời mở đầu hidden).
-- **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for the new app screenshots and for a "Danh mục các công trình khoa học" page if the paper is accepted.
+- **Now:** 92 pages, counting every page, covers and CV included (27 December 2026, with the shorter 4.5 and its new pictures).
+- **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## Pages outside the chapters
 
@@ -18,18 +18,17 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 91 |
-| 2 | 4.5 | Describe the app in fewer words | 3 | 88 |
-| 3 | 4.1, 4.3.1, 4.4.7 | Shorten two long explanations and take out two repeated points | 1 | 87 |
-| 4 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 86 |
-| 5 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 85 |
+| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 89 |
+| 2 | 4.1, 4.3.1, 4.4.7 | Shorten two long explanations and take out two repeated points | 1 | 88 |
+| 3 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 87 |
+| 4 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 86 |
 
 - **Slightly too long:** step 1 is enough.
 - **To be comfortable:** steps 1 and 2 give 88 pages.
-- The steps don't depend on each other. If only one is used, step 2 saves 2 pages instead of 3 and step 3 saves none. The others save the same.
-- Step 5 comes last because Chapter 2 has already been reviewed.
-- No step changes a main result, a formula or a conclusion. Steps 2 to 5 only leave out details and repeated text.
-- **Already done on 27 December:** 4.1, 4.3.4, 4.4.4, 4.4.8 and 5.1 are shorter. Chapters 1 and 5 have no step any more, because small cuts there no longer save a page.
+- The steps don't depend on each other. If only one is used, step 2 saves none. The others save the same.
+- Step 4 comes last because Chapter 2 has already been reviewed.
+- No step changes a main result, a formula or a conclusion. Steps 2 to 4 only leave out details and repeated text.
+- **Already done on 27 December:** 4.1, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 have no step any more, because small cuts there no longer save a page.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does
@@ -40,28 +39,21 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the main comparison) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its tables and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 5 pages. The whole file then has 96 pages, and 93 after step 2.
+- The appendix has 5 pages. The whole file then has 94 pages, and 93 after step 2.
 
-### Step 2. The app (4.5)
-
-- **Why it is safe:** the screenshots already show most of what the text describes.
-- **Left out:** the start-up script, the fields of each answer, the search rules, the list of sample products, the menu bar and the language of the labels.
-- **Best moment:** together with the new screenshots, because this text has to change then anyway.
-- **Watch:** the abbreviation API is no longer used, so its row has to leave the list of abbreviations.
-
-### Step 3. Long and repeated text in 4.1, 4.3.1 and 4.4.7
+### Step 2. Long and repeated text in 4.1, 4.3.1 and 4.4.7
 
 - **Shorter:** the paragraph about M1 and M4 in 4.3.1 and the comparison of the models in 4.4.7.
 - **Taken out because another place says it too:** the sentence about discontinued products in 4.1 (4.2.1 explains them) and the idea about user representations in 4.4.7 (5.3 names it).
 - **Watch:** keep the sentence that M1 and M4 were dropped after the seed 1 results. Without it, the report would hide a choice that the council may ask about.
 
-### Step 4. Chapter 3
+### Step 3. Chapter 3
 
 - **Why it is safe:** the five points of 3.1 are explained again in 3.2 to 4.5, and Hình 3.1 shows them. Each point keeps one to three sentences and a pointer to its section.
 - **Also:** move the paragraph about the three code repositories behind Hình 3.1. Without this, the figure leaves most of the page before it empty.
 - **Watch:** check that Bảng 3.1, Hình 3.2 and Bảng 3.2 still stand next to their text.
 
-### Step 5. Chapter 2
+### Step 4. Chapter 2
 
 - **Why it is safe:** 2.1 is common knowledge, and GAT is only the baseline. Every formula stays. Only Hình 2.4 goes.
 - **Watch:** also delete the line of Hình 2.4 in the list of figures.
@@ -76,7 +68,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 | 4.2.1 with Bảng 4.2 | The duplicate editions and the data leakage. Without this part, the results are hard to trust. |
 | 4.3.1 with Bảng 4.4, and 4.3.3 | The 12 sets and how they are compared. |
 | 4.4.2 with Bảng 4.6 and 4.7, and 4.4.4 to 4.4.6 | The answer to the research question, the cost and the explanation of the gap. |
-| The GAT paragraph in 4.4.7 | GAT scores higher than every other model. Leaving this out would look like hiding it. Step 3 only shortens the paragraph. |
+| The GAT paragraph in 4.4.7 | GAT scores higher than every other model. Leaving this out would look like hiding it. Step 2 only shortens the paragraph. |
 | The first paragraph of 4.4.8, and 5.2 | The weak points that the report names itself. |
 | Forms, declaration, Tóm tắt, Abstract, CV | Required by the guide. |
 
@@ -114,115 +106,6 @@ Phụ lục gồm các bảng và hình hỗ trợ cho Chương 4.
 ```
 
 ### Texts for step 2
-
-**Danh mục các chữ viết tắt:** delete the row of API and renumber the other rows.
-
-**4.5:** replace “Ứng dụng gợi ý là giai đoạn cuối…” with:
-
-```latex
-Ứng dụng gợi ý là giai đoạn cuối của hệ thống ở Hình \ref{fig:system_pipeline}. Ứng dụng cho biết
-mỗi mô hình đã huấn luyện gợi ý những sản phẩm nào cho một người dùng và coi những sản phẩm nào là
-tương tự với một sản phẩm. Ứng dụng gồm một dịch vụ web viết bằng Python để tính các danh sách gợi ý
-và một giao diện web để hiển thị các danh sách đó trong trình duyệt.
-```
-
-**4.5.1:** replace “Dịch vụ gợi ý được khởi động bằng…” with:
-
-```latex
-Khi khởi động, dịch vụ đọc các vectơ đã lưu của các mô hình, đồ thị cùng các bảng sản phẩm, người
-dùng và danh mục của bước trích xuất (Mục 4.1). Dịch vụ đối chiếu số người dùng và số sản phẩm của
-mỗi tệp kết quả với dữ liệu để phát hiện sớm một tệp không khớp. Sau khi khởi động, dịch vụ trả lời
-các yêu cầu ở Bảng \ref{tab:api}.
-```
-
-**4.5.1:** replace “Mặc định dịch vụ phục vụ một kết…” with:
-
-```latex
-Mặc định dịch vụ phục vụ các lần chạy với seed 1 của HAN và metapath2vec trên tập tự động
-\texttt{a1} cùng tập thủ công M5 (4 meta-path) và M6 (6 meta-path), bên cạnh GAT. Mọi kết quả khác
-có thể được phục vụ bằng một tùy chọn khi khởi động.
-```
-
-**4.5.1:** replace “Danh sách gợi ý cho một người dùng…” with:
-
-```latex
-Dịch vụ tính điểm của người dùng với mọi sản phẩm bằng tích vô hướng ở công thức \eqref{eq:score}
-rồi giữ lại các sản phẩm có điểm cao nhất. Mặc định mọi sản phẩm mà người dùng đã nhận xét tích cực
-đều bị loại khỏi danh sách, kể cả các sản phẩm thuộc cạnh xác thực và cạnh thử nghiệm. Nhờ vậy danh
-sách cho thấy mô hình sẽ gợi ý gì tiếp theo. Các sản phẩm tương tự với một sản phẩm được xếp theo độ
-tương tự cosin giữa các vectơ. Các vectơ được đọc một lần khi khởi động nên mỗi truy vấn chỉ cần một
-phép nhân ma trận với vectơ và không cần huấn luyện lại.
-```
-
-**4.5.1:** delete the paragraph “Giao diện web và các chương trình khác…”.
-
-**4.5.2:** replace “Giao diện web được viết bằng thư viện…” with:
-
-```latex
-Giao diện web được viết bằng thư viện React và lấy mọi thông tin từ dịch vụ gợi ý.
-```
-
-**4.5.2:** replace “Trang chủ ở Hình … là trang đầu…” with:
-
-```latex
-Trang chủ (Hình \ref{fig:app_home}) cho phép xem gợi ý cho một mã khách hàng hoặc tìm một sản phẩm.
-Trang cũng có một số sản phẩm và người dùng mẫu được chọn sao cho người xem dễ nhận ra một danh sách
-gợi ý hợp lý. Chẳng hạn danh sách gợi ý cho một người dùng đã nhận xét nhiều sách lập trình nên gồm
-các sách lập trình khác. Ảnh bìa được lấy từ Open Library \cite{openlibrary_covers} và Cover Art
-Archive \cite{coverartarchive}. Các ảnh này chỉ được hiển thị chứ không được mô hình nào sử dụng.
-```
-
-**4.5.2:** replace “Trang người dùng ở Hình … là trang…” with:
-
-```latex
-Trang người dùng (Hình \ref{fig:app_user}) là trang chính để xem danh sách gợi ý. Phần đầu trang
-liệt kê các sản phẩm mà người dùng đã nhận xét tích cực. Phần dưới đặt danh sách gợi ý của các mô
-hình cạnh nhau, mỗi mô hình một cột cùng loại tập meta-path và Hit@10 lấy mẫu của lần chạy đó (Mục
-4.4.1). Mỗi sản phẩm hiện tên, nhóm, mã ASIN, điểm đánh giá trung bình, chuỗi danh mục và điểm mà mô
-hình chấm. Một sản phẩm có mặt trong nhiều danh sách được ghi kèm số danh sách đó nên người xem thấy
-ngay các mô hình đồng ý với nhau đến đâu. Người xem chọn được các mô hình, độ dài danh sách và việc
-có đưa các sản phẩm đã nhận xét vào danh sách hay không.
-```
-
-**4.5.2:** delete the paragraph “Người xem chọn các mô hình được hiển…”.
-
-**4.5.2:** delete the paragraph “Trang Người dùng cho phép tìm một người…”.
-
-**4.5.2:** replace “Trang sản phẩm ở Hình … hiện tên,…” with:
-
-```latex
-Trang sản phẩm (Hình \ref{fig:app_product}) hiện thông tin và mọi chuỗi danh mục của một sản phẩm
-cùng các sản phẩm tương tự theo từng mô hình.
-```
-
-**4.5.2:** replace “Trang Mô hình ở Hình … liệt kê…” with:
-
-```latex
-Trang Mô hình (Hình \ref{fig:app_models}) liệt kê các kết quả đang được phục vụ cùng meta-path,
-Hit@10, NDCG@10 và BPR xác thực của từng lần chạy. Các giá trị này là của seed 1 nên có thể khác một
-chút so với trung bình ba seed ở Mục 4.4.
-```
-
-**4.5.2:** replace “Đề cương dự kiến giao diện hiển thị…” with:
-
-```latex
-Như vậy ứng dụng hiển thị đủ bốn thông tin đã dự kiến trong đề cương là tên sản phẩm, mô tả danh
-mục, chỉ số đánh giá trung bình và danh sách sản phẩm gợi ý.
-```
-
-**4.5.3:** replace “Ứng dụng phục vụ kết quả của một…” with:
-
-```latex
-Ứng dụng phục vụ kết quả của một lần huấn luyện trên một bản dữ liệu cố định (Mục 4.2.3). Vì chỉ có
-một vectơ cố định cho mỗi người dùng và mỗi sản phẩm nên ứng dụng chỉ gợi ý được cho những người
-dùng và sản phẩm có trong bản dữ liệu đó. Cách vận hành phù hợp là huấn luyện lại định kỳ theo từng
-lô trên các nhận xét trong một khoảng thời gian gần nhất, giống như cách đánh giá theo dòng thời
-gian \cite{ji2023leakage, meng2020splitting}. Đề án mới đề xuất chứ chưa cài đặt quy trình này.
-```
-
-**4.5.3:** delete the paragraph “Vì ứng dụng chỉ có một vectơ cố…”.
-
-### Texts for step 3
 
 **4.1:** replace “Khi khảo sát tệp thô, đề án nhận…” with:
 
@@ -306,7 +189,7 @@ mô hình cơ sở mạnh \cite{lv2021hgb}. Đây là chênh lệch giữa các 
 chọn meta-path nên không làm thay đổi phép so sánh chính của đề án.
 ```
 
-### Texts for step 4
+### Texts for step 3
 
 **3.1:** replace “Xử lý dữ liệu và dựng đồ thị:…” with:
 
@@ -377,7 +260,7 @@ từ dữ liệu của bộ mã nguồn HAN rồi so sánh với bản ghi này.
 tay này và các mô hình từ chối một đồ thị được dựng từ một phép chia khác.
 ```
 
-### Texts for step 5
+### Texts for step 4
 
 **Danh mục bảng và hình ảnh:** delete the line of Hình 2.4.
 

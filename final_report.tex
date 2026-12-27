@@ -519,29 +519,27 @@ Tôi là người đề xuất đề tài, các phương pháp nền tảng, b�
     \hline
     \textbf{STT} & \textbf{Từ viết tắt} & \textbf{Tiếng Anh} & \textbf{Nghĩa tiếng Việt} \\
     \hline
-    1 & API & Application Programming Interface & Giao diện lập trình ứng dụng \\
+    1 & ASIN & Amazon Standard Identification Number & Mã định danh sản phẩm chuẩn của Amazon \\
     \hline
-    2 & ASIN & Amazon Standard Identification Number & Mã định danh sản phẩm chuẩn của Amazon \\
+    2 & BPR & Bayesian Personalized Ranking & Xếp hạng cá nhân hóa theo Bayes \\
     \hline
-    3 & BPR & Bayesian Personalized Ranking & Xếp hạng cá nhân hóa theo Bayes \\
+    3 & CPU & Central Processing Unit & Bộ xử lý trung tâm \\
     \hline
-    4 & CPU & Central Processing Unit & Bộ xử lý trung tâm \\
+    4 & GAT & Graph Attention Network & Mạng nơ-ron đồ thị với cơ chế chú ý \\
     \hline
-    5 & GAT & Graph Attention Network & Mạng nơ-ron đồ thị với cơ chế chú ý \\
+    5 & GPU & Graphics Processing Unit & Bộ xử lý đồ họa \\
     \hline
-    6 & GPU & Graphics Processing Unit & Bộ xử lý đồ họa \\
+    6 & HAN & Heterogeneous Graph Attention Network & Mạng nơ-ron đồ thị dị thể với cơ chế chú ý \\
     \hline
-    7 & HAN & Heterogeneous Graph Attention Network & Mạng nơ-ron đồ thị dị thể với cơ chế chú ý \\
+    7 & HIN & Heterogeneous Information Network & Mạng thông tin dị thể \\
     \hline
-    8 & HIN & Heterogeneous Information Network & Mạng thông tin dị thể \\
+    8 & LMSPS & Long-range Meta-path Search through Progressive Sampling & Tìm kiếm meta-path tầm xa thông qua lấy mẫu lũy tiến \\
     \hline
-    9 & LMSPS & Long-range Meta-path Search through Progressive Sampling & Tìm kiếm meta-path tầm xa thông qua lấy mẫu lũy tiến \\
+    9 & NDCG & Normalized Discounted Cumulative Gain & Độ lợi tích lũy có chiết khấu chuẩn hóa (độ đo chất lượng xếp hạng) \\
     \hline
-    10 & NDCG & Normalized Discounted Cumulative Gain & Độ lợi tích lũy có chiết khấu chuẩn hóa (độ đo chất lượng xếp hạng) \\
+    10 & RMS & Reinforcement learning-based Meta-path Selection & Lựa chọn meta-path dựa trên học tăng cường \\
     \hline
-    11 & RMS & Reinforcement learning-based Meta-path Selection & Lựa chọn meta-path dựa trên học tăng cường \\
-    \hline
-    12 & SNAP & Stanford Network Analysis Project & Dự án phân tích mạng của trường Stanford \\
+    11 & SNAP & Stanford Network Analysis Project & Dự án phân tích mạng của trường Stanford \\
     \hline
 \end{tabular}
 \end{table}
@@ -1794,12 +1792,12 @@ Kết quả của HAN phụ thuộc vào giai đoạn khởi động của trọ
 \section*{4.5. Cài đặt giao diện ứng dụng}
 \addcontentsline{toc}{section}{4.5. Cài đặt giao diện ứng dụng}
 
-Ứng dụng gợi ý là giai đoạn cuối của hệ thống ở Hình \ref{fig:system_pipeline}. Ứng dụng cho biết mỗi mô hình đã huấn luyện gợi ý những sản phẩm nào cho một người dùng và coi những sản phẩm nào là tương tự với một sản phẩm. Ứng dụng gồm hai phần chạy trên cùng một máy (Mục 3.1). Phần thứ nhất là dịch vụ web viết bằng Python nằm trong bộ mã nguồn thứ hai. Dịch vụ này tính các danh sách gợi ý từ kết quả đã lưu của các mô hình. Phần thứ hai là giao diện web nằm trong bộ mã nguồn thứ ba. Giao diện này hiển thị các danh sách đó trong trình duyệt. Phần còn lại của mục sẽ lần lượt trình bày dịch vụ gợi ý, giao diện web và các hạn chế của ứng dụng.
+Ứng dụng gợi ý là giai đoạn cuối của hệ thống ở Hình \ref{fig:system_pipeline}. Ứng dụng cho biết mỗi mô hình đã huấn luyện gợi ý những sản phẩm nào cho một người dùng và coi những sản phẩm nào là tương tự với một sản phẩm. Ứng dụng gồm một dịch vụ web viết bằng Python để tính các danh sách gợi ý và một giao diện web để hiển thị các danh sách đó trong trình duyệt.
 
 \subsection*{4.5.1. Dịch vụ gợi ý}
 \addcontentsline{toc}{subsection}{4.5.1. Dịch vụ gợi ý}
 
-Dịch vụ gợi ý được khởi động bằng tệp lệnh \texttt{recommend\_api.bat}. Khi khởi động, dịch vụ đọc các tệp kết quả của các mô hình cùng tệp nút và tệp cạnh của đồ thị để biết mỗi nút ứng với sản phẩm nào và mỗi người dùng đã nhận xét tích cực những sản phẩm nào. Các bảng sản phẩm, người dùng và danh mục của bước trích xuất (Mục 4.1) cho biết tiêu đề, nhóm, thứ hạng bán chạy, điểm đánh giá trung bình và các chuỗi danh mục của mỗi sản phẩm cùng mã khách hàng của mỗi người dùng. Dịch vụ đối chiếu số người dùng và số sản phẩm của mỗi tệp kết quả với dữ liệu để phát hiện sớm một tệp không khớp. Sau khi khởi động, dịch vụ trả lời các yêu cầu ở Bảng \ref{tab:api}.
+Khi khởi động, dịch vụ mở các tệp vectơ đã lưu của các mô hình rồi đọc đồ thị cùng các bảng sản phẩm, người dùng và danh mục của bước trích xuất (Mục 4.1). Sau đó dịch vụ trả lời các yêu cầu ở Bảng \ref{tab:api}, trong đó \texttt{<id>} là mã khách hàng hoặc chỉ số của người dùng và \texttt{<asin>} là mã ASIN của sản phẩm.
 
 \begin{table}[!htb]
 \centering
@@ -1829,25 +1827,23 @@ Dịch vụ gợi ý được khởi động bằng tệp lệnh \texttt{recomme
 \end{tabularx}}
 \end{table}
 
-Mặc định dịch vụ phục vụ một kết quả đại diện cho mỗi loại tập meta-path. Ở mỗi kích thước 4 và 6 meta-path, HAN và metapath2vec được phục vụ trên tập tự động \texttt{a1} và trên tập thủ công được thiết kế với cùng số meta-path như các tập tự động, tức M5 với 4 meta-path và M6 với 6 meta-path (Bảng \ref{tab:sets}). GAT cũng được phục vụ cùng các mô hình này. Mọi kết quả đều là lần chạy với seed 1. Khi cần, mọi kết quả khác có thể được phục vụ bằng một tùy chọn khi khởi động.
+Mặc định dịch vụ phục vụ các lần chạy với seed 1 của HAN và metapath2vec trên hai tập thủ công M5 (4 meta-path) và M6 (6 meta-path), của HAN+LMSPS và metapath2vec+LMSPS trên tập \texttt{a1} của mỗi kích thước cùng GAT. Mọi kết quả khác có thể được phục vụ bằng một tùy chọn khi khởi động.
 
-Danh sách gợi ý cho một người dùng được tính điểm như lúc huấn luyện và đánh giá. API (Application Programming Interface) tính điểm của người dùng với mọi sản phẩm bằng tích vô hướng ở công thức \eqref{eq:score} rồi giữ lại các sản phẩm có điểm cao nhất. Mặc định mọi sản phẩm mà người dùng đã nhận xét tích cực trong dữ liệu đều bị loại khỏi danh sách, kể cả các sản phẩm thuộc cạnh xác thực và cạnh thử nghiệm. Nhờ vậy danh sách cho thấy mô hình sẽ gợi ý gì tiếp theo chứ không cho biết mô hình có tìm lại được các sản phẩm bị giữ lại hay không. Khả năng đó đã được đo ở Mục 4.4. Các sản phẩm tương tự với một sản phẩm được xếp theo độ tương tự cosin giữa vectơ của chúng và vectơ của sản phẩm đó. Các vectơ được đọc một lần khi khởi động nên mỗi truy vấn chỉ cần một phép nhân ma trận với vectơ trên \val{after-products} sản phẩm và không cần huấn luyện lại.
-
-Giao diện web và các chương trình khác gửi các yêu cầu này tới dịch vụ qua các địa chỉ ở Bảng \ref{tab:api}, trong đó \texttt{<id>} là mã khách hàng hoặc chỉ số của người dùng và \texttt{<asin>} là mã ASIN của sản phẩm. Yêu cầu danh sách gợi ý nhận thêm các mô hình cần dùng, độ dài danh sách và việc có loại các sản phẩm đã nhận xét hay không. Mỗi sản phẩm trong câu trả lời gồm mã ASIN, tiêu đề, nhóm, thứ hạng bán chạy, điểm đánh giá trung bình, số người dùng đã nhận xét tích cực sản phẩm trong dữ liệu và chuỗi danh mục đầu tiên. API chỉ dùng thư viện chuẩn của Python cùng hai thư viện NumPy và PyTorch mà các mô hình đã dùng nên không cần cài thêm thư viện nào. Mặc định API chỉ nhận yêu cầu từ chính máy đang chạy dịch vụ.
+Dịch vụ tính điểm của người dùng với mọi sản phẩm bằng tích vô hướng ở công thức \eqref{eq:score} rồi giữ lại các sản phẩm có điểm cao nhất. Mặc định mọi sản phẩm mà người dùng đã nhận xét tích cực đều bị loại khỏi danh sách, kể cả các sản phẩm thuộc cạnh xác thực và cạnh thử nghiệm. Nhờ vậy danh sách cho thấy mô hình sẽ gợi ý gì tiếp theo. Các sản phẩm tương tự với một sản phẩm được xếp theo độ tương tự cosin giữa các vectơ. Các vectơ đã được lưu sẵn nên mỗi truy vấn chỉ cần một phép nhân ma trận với vectơ và không cần huấn luyện lại.
 
 \subsection*{4.5.2. Giao diện web}
 \addcontentsline{toc}{subsection}{4.5.2. Giao diện web}
 
-Giao diện web được viết bằng thư viện React và chạy trên trình duyệt. Giao diện không chứa dữ liệu riêng mà lấy mọi thông tin từ dịch vụ gợi ý. Các nhãn trên giao diện được viết bằng tiếng Việt. Tên sản phẩm và tên danh mục được giữ nguyên bằng tiếng Anh như trong dữ liệu. Thanh trên cùng có ba mục Người dùng, Sản phẩm và Mô hình cùng trạng thái của dịch vụ. Khi dịch vụ chưa chạy, giao diện hiện một thông báo cho biết cách khởi động dịch vụ cùng một nút để thử lại. Các lựa chọn trên mỗi trang được lưu trong địa chỉ của trang nên một cách xem có thể được lưu lại hoặc gửi cho người khác. Cả giao diện và dịch vụ gợi ý đều có các bộ kiểm thử tự động.
+Giao diện web được viết bằng thư viện React và lấy mọi thông tin từ dịch vụ gợi ý. Tên sản phẩm và tên danh mục được giữ nguyên bằng tiếng Anh như trong dữ liệu.
 
-Trang chủ ở Hình \ref{fig:app_home} là trang đầu tiên của ứng dụng. Trang này giới thiệu ngắn gọn ứng dụng và cho biết số sản phẩm, số người dùng cùng số mô hình đang được phục vụ. Hai ô nhập trên trang cho phép xem gợi ý cho một mã khách hàng hoặc tìm một sản phẩm. Bên dưới là năm sản phẩm mẫu kèm ảnh bìa, sáu người dùng mẫu và bốn bước tóm tắt cách hệ thống hoạt động. Các mẫu này được chọn sao cho người xem dễ nhận ra một danh sách gợi ý hợp lý. Chẳng hạn danh sách gợi ý cho một người dùng đã nhận xét nhiều sách lập trình C++ và Windows nên gồm các sách lập trình khác. Các sản phẩm tương tự với album Abbey Road nên là các album khác của The Beatles. Ảnh bìa của bốn cuốn sách được lấy từ Open Library \cite{openlibrary_covers}, còn ảnh bìa của album được lấy từ Cover Art Archive \cite{coverartarchive}. Các ảnh này chỉ được hiển thị chứ không được mô hình nào sử dụng. Khi máy không có kết nối Internet và ảnh chưa được lưu sẵn, mỗi sản phẩm hiện một ô có màu theo nhóm sản phẩm thay cho ảnh bìa.
+Trang chủ (Hình \ref{fig:app_home}) cho phép xem gợi ý cho một mã khách hàng hoặc tìm một sản phẩm. Trang cũng có một số sản phẩm và người dùng mẫu được chọn sao cho người xem dễ nhận ra một danh sách gợi ý hợp lý. Chẳng hạn danh sách gợi ý cho một người dùng đã nhận xét nhiều sách lập trình nên gồm các sách lập trình khác. Ảnh bìa được lấy từ Open Library \cite{openlibrary_covers} và Cover Art Archive \cite{coverartarchive}. Các ảnh này chỉ được hiển thị chứ không được mô hình nào sử dụng.
 
 \begin{figure}[!htb]
   \centering
   % Screenshot taken on the user's machine with han-recommend's scripts/shots.mjs (app_home.png). It
   % appears as soon as Images/app_home.png exists. Until then a framed placeholder keeps its place.
   \IfFileExists{Images/app_home.png}{%
-    \includegraphics[width=0.56\textwidth,height=0.6265\textwidth,keepaspectratio]{Images/app_home.png}%
+    \includegraphics[width=0.56\textwidth,height=0.72\textheight,keepaspectratio]{Images/app_home.png}%
   }{%
     \fbox{\parbox[c][7cm][c]{0.9\textwidth}{\centering Ảnh chụp màn hình trang chủ sẽ được chèn ở đây\\[0.5em] (\texttt{Images/app\_home.png})}}%
   }
@@ -1855,14 +1851,14 @@ Trang chủ ở Hình \ref{fig:app_home} là trang đầu tiên của ứng dụ
   \label{fig:app_home}
 \end{figure}
 
-Trang người dùng ở Hình \ref{fig:app_user} là trang chính để xem danh sách gợi ý. Phần đầu trang cho biết người dùng đã nhận xét tích cực bao nhiêu sản phẩm thuộc mỗi nhóm và liệt kê các sản phẩm đó. Phần dưới đặt danh sách gợi ý của các mô hình cạnh nhau, mỗi mô hình một cột. Đầu mỗi cột ghi tên mô hình, loại tập meta-path và Hit@10 lấy mẫu của lần chạy đó (Mục 4.4.1). Mỗi sản phẩm trong danh sách hiện tên, nhóm, mã ASIN, điểm đánh giá trung bình trên Amazon, số người dùng đã nhận xét tích cực sản phẩm trong dữ liệu, chuỗi danh mục đầu tiên của sản phẩm và điểm mà mô hình chấm. Chuỗi danh mục được rút gọn còn ba cấp cuối và hiện đầy đủ khi đưa con trỏ chuột vào. Một sản phẩm có mặt trong nhiều danh sách được ghi kèm số danh sách đó nên người xem thấy ngay các mô hình đồng ý với nhau đến đâu. Hình \ref{fig:app_user} là trang của người dùng đã nhận xét nhiều sách lập trình nói ở trên. Để dễ đọc, hình chỉ hiện bốn mô hình là HAN trên tập \texttt{a1} và trên M6, metapath2vec trên M6 cùng GAT với danh sách 5 sản phẩm. Hai cột đầu so sánh hai tập trên cùng HAN, còn cột thứ hai và cột thứ ba so sánh hai mô hình trên cùng tập M6.
+Trang người dùng (Hình \ref{fig:app_user}) là trang chính để xem danh sách gợi ý. Phần đầu trang liệt kê các sản phẩm mà người dùng đã nhận xét tích cực. Phần dưới đặt danh sách gợi ý của các mô hình cạnh nhau, mỗi mô hình một cột cùng loại tập meta-path và Hit@10 lấy mẫu của lần chạy đó (Mục 4.4.1). Một sản phẩm có mặt trong nhiều danh sách được ghi kèm số danh sách đó nên người xem thấy ngay các mô hình đồng ý với nhau đến đâu. Người xem chọn được các mô hình, độ dài danh sách và việc có đưa các sản phẩm đã nhận xét vào danh sách hay không. Hình \ref{fig:app_user} là trang của một người dùng đã nhận xét nhiều sách lập trình. Hình này đặt cạnh nhau danh sách 5 sản phẩm của bốn phương án với 6 meta-path và của GAT.
 
 \begin{figure}[!htb]
   \centering
   % Screenshot taken on the user's machine with han-recommend's scripts/shots.mjs. It appears as
   % soon as Images/app_user.png exists. Until then a framed placeholder keeps its place.
   \IfFileExists{Images/app_user.png}{%
-    \includegraphics[width=0.56\textwidth,height=0.57365\textwidth,keepaspectratio]{Images/app_user.png}%
+    \includegraphics[width=1.0\textwidth,height=0.72\textheight,keepaspectratio]{Images/app_user.png}%
   }{%
     \fbox{\parbox[c][7cm][c]{0.9\textwidth}{\centering Ảnh chụp màn hình trang người dùng sẽ được chèn ở đây\\[0.5em] (\texttt{Images/app\_user.png})}}%
   }
@@ -1870,18 +1866,14 @@ Trang người dùng ở Hình \ref{fig:app_user} là trang chính để xem dan
   \label{fig:app_user}
 \end{figure}
 
-Người xem chọn các mô hình được hiển thị, độ dài danh sách và việc có đưa các sản phẩm người dùng đã nhận xét vào danh sách hay không. Các lựa chọn mô hình gồm các tập 6 meta-path cùng GAT (mặc định), các tập 4 meta-path cùng GAT, mọi mô hình đang được phục vụ hoặc một nhóm mô hình tự chọn. Danh sách gợi ý có độ dài 5, 10 hoặc 20 sản phẩm. Khi các sản phẩm đã nhận xét được đưa vào danh sách, chúng được đánh dấu. Các sản phẩm này gồm cả các sản phẩm thuộc cạnh thử nghiệm nên một mô hình nắm được sở thích của người dùng sẽ xếp nhiều sản phẩm trong số đó lên gần đầu danh sách.
-
-Trang Người dùng cho phép tìm một người dùng theo mã khách hàng hoặc lấy một mẫu ngẫu nhiên các người dùng có số sản phẩm đã nhận xét nằm trong một khoảng cho trước. Trang Sản phẩm tìm sản phẩm theo tiêu đề hoặc mã ASIN. Một sản phẩm khớp khi tiêu đề hoặc mã ASIN chứa mọi từ tìm kiếm. Mỗi kết quả tìm kiếm hiện các thông tin như trong danh sách gợi ý và dẫn tới trang của sản phẩm đó.
-
-Trang sản phẩm ở Hình \ref{fig:app_product} hiện tên, nhóm, mã ASIN, số người dùng đã nhận xét tích cực trong dữ liệu, điểm đánh giá trung bình và thứ hạng bán trên Amazon của sản phẩm. Trang cũng liệt kê đầy đủ mọi chuỗi danh mục của sản phẩm. Khi sản phẩm có nhiều chuỗi, các chuỗi đầu tiên được hiện trước cùng một nút để hiện tất cả. Điểm đánh giá trung bình, thứ hạng bán chạy và danh mục là giá trị của Amazon tại thời điểm thu thập dữ liệu \cite{leskovec2007viral}. Hai giá trị đầu chỉ được hiển thị chứ không được mô hình nào sử dụng (Mục 4.2.2). Phần dưới của trang đặt các sản phẩm tương tự theo từng mô hình cạnh nhau với cùng các lựa chọn mô hình và độ dài danh sách như trang người dùng. Hình \ref{fig:app_product} là trang của sách Effective C++ cùng bốn mô hình như Hình \ref{fig:app_user}.
+Trang sản phẩm (Hình \ref{fig:app_product}, sách Effective C++) hiện thông tin và mọi chuỗi danh mục của một sản phẩm cùng các sản phẩm tương tự theo từng mô hình.
 
 \begin{figure}[!htb]
   \centering
   % Screenshot taken on the user's machine with han-recommend's scripts/shots.mjs. It appears as
   % soon as Images/app_product.png exists. Until then a framed placeholder keeps its place.
   \IfFileExists{Images/app_product.png}{%
-    \includegraphics[width=0.56\textwidth,height=0.51135\textwidth,keepaspectratio]{Images/app_product.png}%
+    \includegraphics[width=0.7\textwidth,height=0.72\textheight,keepaspectratio]{Images/app_product.png}%
   }{%
     \fbox{\parbox[c][7cm][c]{0.9\textwidth}{\centering Ảnh chụp màn hình trang sản phẩm sẽ được chèn ở đây\\[0.5em] (\texttt{Images/app\_product.png})}}%
   }
@@ -1889,14 +1881,14 @@ Trang sản phẩm ở Hình \ref{fig:app_product} hiện tên, nhóm, mã ASIN,
   \label{fig:app_product}
 \end{figure}
 
-Trang Mô hình ở Hình \ref{fig:app_models} liệt kê các kết quả đang được phục vụ. Mỗi dòng cho biết mô hình, loại tập meta-path, các meta-path, Hit@10 và NDCG@10 lấy mẫu cùng BPR xác thực của lần chạy đó. Các giá trị này được đọc từ tệp kết quả của các lần chạy với seed 1 nên có thể khác một chút so với trung bình ba seed ở Mục 4.4.
+Trang Mô hình (Hình \ref{fig:app_models}) liệt kê các kết quả đang được phục vụ cùng meta-path, Hit@10, NDCG@10 và BPR xác thực của từng lần chạy. Trang này chỉ có các tập đại diện, còn kết quả của cả \val{v3-nsets} tập nằm ở Bảng \ref{tab:main} và Bảng \ref{tab:main_mtv}. Các giá trị này là của seed 1 nên có thể khác một chút so với trung bình ba seed ở Mục 4.4.
 
 \begin{figure}[!htb]
   \centering
   % Screenshot taken on the user's machine with han-recommend's scripts/shots.mjs. It appears as
   % soon as Images/app_models.png exists. Until then a framed placeholder keeps its place.
   \IfFileExists{Images/app_models.png}{%
-    \includegraphics[width=0.56\textwidth,height=0.2639\textheight,keepaspectratio]{Images/app_models.png}%
+    \includegraphics[width=1.0\textwidth,height=0.72\textheight,keepaspectratio]{Images/app_models.png}%
   }{%
     \fbox{\parbox[c][7cm][c]{0.9\textwidth}{\centering Ảnh chụp màn hình trang các mô hình sẽ được chèn ở đây\\[0.5em] (\texttt{Images/app\_models.png})}}%
   }
@@ -1904,14 +1896,12 @@ Trang Mô hình ở Hình \ref{fig:app_models} liệt kê các kết quả đang
   \label{fig:app_models}
 \end{figure}
 
-Đề cương dự kiến giao diện hiển thị tên sản phẩm, mô tả danh mục, chỉ số đánh giá trung bình và danh sách sản phẩm gợi ý. Ứng dụng hiển thị đủ bốn thông tin này. Mô tả danh mục của một sản phẩm là các chuỗi danh mục từ gốc đến lá (Mục 4.1). Ngoài ra ứng dụng đặt kết quả của các mô hình và các tập meta-path cạnh nhau trên cùng một trang. Nhờ vậy người xem có thể so sánh trực tiếp các tập tự động với các tập thủ công trên cùng một người dùng hay một sản phẩm.
+Như vậy ứng dụng hiển thị đủ bốn thông tin đã dự kiến trong đề cương là tên sản phẩm, mô tả danh mục, chỉ số đánh giá trung bình và danh sách sản phẩm gợi ý. Ngoài ra người xem có thể so sánh trực tiếp các tập tự động với các tập thủ công trên cùng một người dùng hay một sản phẩm.
 
 \subsection*{4.5.3. Hạn chế của ứng dụng}
 \addcontentsline{toc}{subsection}{4.5.3. Hạn chế của ứng dụng}
 
-Ứng dụng phục vụ kết quả của một lần huấn luyện trên một bản dữ liệu cố định gồm các nhận xét từ năm \val{review-year-first} đến năm \val{review-year-last} (Mục 4.2.3). Các chương trình huấn luyện chỉ lưu vectơ của người dùng và sản phẩm chứ không lưu trọng số của mô hình. Vì vậy ứng dụng chỉ gợi ý được cho những người dùng và sản phẩm có trong bản dữ liệu đó. Người dùng mới, sản phẩm mới và các nhận xét mới chỉ được đưa vào khi mô hình được huấn luyện lại.
-
-Vì ứng dụng chỉ có một vectơ cố định cho mỗi người dùng và mỗi sản phẩm nên cách vận hành phù hợp là huấn luyện lại định kỳ theo từng lô mới. Mỗi lần huấn luyện lại, đồ thị được dựng từ các nhận xét trong một khoảng thời gian gần nhất. Một hệ thống gợi ý thực tế cũng học từ các tương tác trong quá khứ rồi gợi ý cho các tương tác sau đó. Cách đánh giá theo dòng thời gian dựa trên chính cách làm này \cite{ji2023leakage, meng2020splitting}. Khoảng thời gian gần nhất đưa người dùng và sản phẩm mới vào đồ thị. Vì bước lọc $k$-core chỉ giữ những sản phẩm có ít nhất \val{rule-kcore} tương tác (Mục 4.2.1), một sản phẩm không còn được nhận xét đủ nhiều trong khoảng thời gian đó cũng tự rời khỏi đồ thị. Các tệp vectơ chứa một vectơ cho mỗi người dùng và mỗi sản phẩm nên cũng nhỏ đi khi khoảng thời gian ngắn lại. Đề án mới đề xuất chứ chưa cài đặt quy trình này. Các mô hình được huấn luyện và đánh giá một lần trên toàn bộ bản dữ liệu với phép chia ngẫu nhiên (Mục 4.2.3). Chương 5 sẽ bàn thêm các cách đưa người dùng và sản phẩm mới vào mà không cần huấn luyện lại toàn bộ mô hình.
+Ứng dụng phục vụ kết quả của một lần huấn luyện trên một bản dữ liệu cố định (Mục 4.2.3). Vì chỉ có một vectơ cố định cho mỗi người dùng và mỗi sản phẩm nên ứng dụng chỉ gợi ý được cho những người dùng và sản phẩm có trong bản dữ liệu đó. Cách vận hành phù hợp là huấn luyện lại định kỳ theo từng lô trên các nhận xét trong một khoảng thời gian gần nhất, giống như cách đánh giá theo dòng thời gian \cite{ji2023leakage, meng2020splitting}. Đề án mới đề xuất chứ chưa cài đặt quy trình này.
 
 Ngoài ra ứng dụng được xây dựng để xem và so sánh kết quả của các mô hình chứ chưa phải một hệ thống gợi ý vận hành thực tế. Ứng dụng chạy trên một máy, không có tài khoản người dùng và không ghi nhận các tương tác mới.
 
