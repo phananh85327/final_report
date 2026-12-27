@@ -556,7 +556,7 @@ Tôi là người đề xuất đề tài, các phương pháp nền tảng và 
 \begin{tabular}{@{}p{\dimexpr\textwidth-2.5em\relax}@{}>{\raggedleft\arraybackslash}p{2.5em}@{}}
 Bảng \ref{tab:search_methods}: Các cách tìm kiếm meta-path tự động. & \pageref{tab:search_methods} \\
 Bảng \ref{tab:lmsps_changes}: Các thay đổi so với LMSPS gốc và lý do. & \pageref{tab:lmsps_changes} \\
-Bảng \ref{tab:model_changes}: Các thay đổi so với HAN, metapath2vec và GAT gốc cùng lý do. & \pageref{tab:model_changes} \\
+Bảng \ref{tab:model_changes}: Các thay đổi so với HAN và metapath2vec gốc cùng lý do. & \pageref{tab:model_changes} \\
 Bảng \ref{tab:raw_fields}: Các phần của một bản ghi Amazon-Meta và cách đề án sử dụng. & \pageref{tab:raw_fields} \\
 Bảng \ref{tab:clean_effect}: Dữ liệu trước và sau khi gộp ấn bản và loại tài khoản. & \pageref{tab:clean_effect} \\
 Bảng \ref{tab:graph}: Đồ thị dùng trong thực nghiệm. & \pageref{tab:graph} \\
@@ -1199,38 +1199,32 @@ Các tập được chuyển cho các mô hình: Ba tập \texttt{a1}, \texttt{a
 \section*{3.3. Cách tích hợp meta-path tự động vào mô hình}
 \addcontentsline{toc}{section}{3.3. Cách tích hợp meta-path tự động vào mô hình}
 
-Mục này trình bày cách các tập meta-path được đưa vào hai mô hình dùng meta-path là HAN và metapath2vec, cùng cách xây dựng mô hình cơ sở GAT. Các tập tự động và các tập thủ công đều đi qua cùng một quy trình. Mọi mô hình dùng cùng phép chia dữ liệu, cùng cách tính điểm ở công thức \eqref{eq:score} và một cấu hình duy nhất cho mọi tập meta-path. Nhờ vậy các tập meta-path được so sánh trong cùng điều kiện. Bảng \ref{tab:model_changes} tóm tắt những thay đổi so với các mô hình gốc cùng lý do.
+Mục này trình bày cách các tập meta-path được đưa vào hai mô hình dùng meta-path là HAN và metapath2vec, cùng cách xây dựng mô hình cơ sở GAT. Các tập tự động và các tập thủ công đều đi qua cùng một quy trình. Mọi mô hình dùng cùng phép chia dữ liệu, cùng cách tính điểm ở công thức \eqref{eq:score} và một cấu hình duy nhất cho mọi tập meta-path. Nhờ vậy các tập meta-path được so sánh trong cùng điều kiện. Bảng \ref{tab:model_changes} tóm tắt những thay đổi so với HAN và metapath2vec gốc cùng lý do.
 
 Cách gọi: Đề án gọi HAN dùng một tập thủ công là HAN và HAN dùng một tập do LMSPS chọn là HAN+LMSPS. Cách gọi metapath2vec và metapath2vec+LMSPS cũng tương tự. Dấu + chỉ hai bước nối tiếp: LMSPS chọn tập trước, rồi mô hình được huấn luyện với tập đó như với một tập thủ công. LMSPS và mô hình không được huấn luyện cùng nhau.
 
 \begin{table}[!htb]
 \centering
-\caption{Các thay đổi so với HAN, metapath2vec và GAT gốc cùng lý do.}
+\caption{Các thay đổi so với HAN và metapath2vec gốc cùng lý do.}
 \label{tab:model_changes}
 {\setstretch{1}\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}X|}
     \hline
     \textbf{Mô hình gốc} & \textbf{Trong đề án} & \textbf{Lý do} \\
     \hline
     \multicolumn{3}{|l|}{HAN} \\
     \hline
-    Phân loại nút với hàm mất mát entropy chéo & Dự đoán liên kết với hàm mất mát BPR. HAN tạo vectơ nhúng cho sản phẩm, mỗi người dùng là một vectơ nhúng tự do & Mọi tập meta-path có cùng phía người dùng \\
+    Phân loại nút & Dự đoán liên kết (BPR), người dùng là vectơ tự do & Mọi tập meta-path có cùng phía người dùng \\
     \hline
-    Mọi láng giềng theo meta-path & Giữ \val{han-set-topk} láng giềng mạnh nhất sau mỗi bước. Đồ thị đối xứng, chỉ dùng cạnh huấn luyện và có cạnh tự nối & Meta-path dài không cắt tỉa nối một sản phẩm với phần lớn các sản phẩm \\
+    Mọi láng giềng theo meta-path & \val{han-set-topk} láng giềng mạnh nhất sau mỗi bước & Meta-path dài nối phần lớn sản phẩm với nhau \\
     \hline
-    Tầng chú ý của mỗi meta-path được khởi tạo ngẫu nhiên riêng và trọng số meta-path được học từ epoch đầu & Cùng một khởi tạo cho mọi meta-path và trọng số được giữ bằng nhau trong \val{han-set-beta-warmup} epoch đầu & Trọng số không phụ thuộc vào vị trí của meta-path trong danh sách và không bị một meta-path chiếm hết \\
+    Khởi tạo riêng, học trọng số $\beta$ từ epoch đầu & Cùng khởi tạo, $\beta$ bằng nhau trong \val{han-set-beta-warmup} epoch đầu & $\beta$ không bị thứ tự hay một meta-path chi phối \\
     \hline
     \multicolumn{3}{|l|}{metapath2vec} \\
     \hline
-    Mỗi mô hình dùng một meta-path & Mọi meta-path của một tập được đi cùng nhau & Mỗi tập cho một bộ vectơ nhúng như với HAN \\
+    Một meta-path cho mỗi mô hình & Mọi meta-path của một tập được đi cùng nhau & Mỗi tập cho một bộ vectơ nhúng như với HAN \\
     \hline
-    Mẫu âm rút theo phân phối $P(u)$ trên mọi loại nút & Mẫu âm rút đều trong cùng loại với nút ngữ cảnh & Mô hình không thể chỉ học cách phân biệt các loại nút \\
-    \hline
-    \multicolumn{3}{|l|}{GAT} \\
-    \hline
-    Trong thực nghiệm của HAN, GAT chạy trên đồ thị của từng meta-path & Không phân biệt loại nút, chạy trên mọi quan hệ cùng lúc và không dùng meta-path & Mô hình cơ sở đồng nhất cho biết kết quả đạt được khi không dùng meta-path \\
-    \hline
-    Tầng cuối lấy trung bình các đầu chú ý rồi áp dụng hàm phi tuyến & Tầng cuối nối các đầu chú ý và không có hàm phi tuyến & Đầu ra là vectơ nhúng dùng để tính điểm chứ không phải để phân loại \\
+    Mẫu âm từ mọi loại nút & Mẫu âm cùng loại với nút ngữ cảnh & Mô hình không thể chỉ học phân biệt loại nút \\
     \hline
 \end{tabularx}}
 \end{table}
@@ -1264,7 +1258,7 @@ Như đã nêu ở Mục 2.5.4, metapath2vec dùng cùng các tập meta-path v�
 \subsection*{3.3.4. Mô hình cơ sở}
 \addcontentsline{toc}{subsection}{3.3.4. Mô hình cơ sở}
 
-GAT: Như đã nêu ở Mục 2.6.3, GAT chạy trên đồ thị gồm mọi quan hệ của HIN và không dùng meta-path. Vì đồ thị chứa mọi cạnh huấn luyện nên khi tính điểm một cạnh huấn luyện $(u, p)$, GAT có thể dựa vào chính cạnh đó. Trong khi đó một cạnh thử nghiệm không bao giờ nằm trong đồ thị. Để điều kiện huấn luyện giống với khi thử nghiệm, mỗi bước huấn luyện tạm bỏ các cạnh đang được tính điểm khỏi đồ thị. Trong HAN, các cạnh này vẫn nằm trong đồ thị (Mục 3.3.2). Phần xác thực và thử nghiệm dùng toàn bộ đồ thị huấn luyện.
+GAT: Như đã nêu ở Mục 2.6.3, GAT chạy trên đồ thị gồm mọi quan hệ của HIN và không dùng meta-path. Vì đồ thị chứa mọi cạnh huấn luyện nên khi tính điểm một cạnh huấn luyện $(u, p)$, GAT có thể dựa vào chính cạnh đó. Trong khi đó một cạnh thử nghiệm không bao giờ nằm trong đồ thị. Để điều kiện huấn luyện giống với khi thử nghiệm, mỗi bước huấn luyện tạm bỏ các cạnh đang được tính điểm khỏi đồ thị. Trong HAN, các cạnh này vẫn nằm trong đồ thị (Mục 3.3.2). Phần xác thực và thử nghiệm dùng toàn bộ đồ thị huấn luyện. Khác với GAT gốc, tầng cuối nối các đầu chú ý và không có hàm phi tuyến vì đầu ra là vectơ nhúng dùng để tính điểm chứ không phải để phân loại.
 
 \clearpage
 

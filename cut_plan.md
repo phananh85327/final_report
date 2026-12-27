@@ -57,7 +57,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 |---|---|
 | 1.2.3, 1.2.4, 1.3, 1.4 and 1.6 | The research gap, the contributions, the research question and the meaning of the work. The council compares the conclusion with them. |
 | 2.2 to 2.5 | The definitions and formulas that Chapters 3 and 4 build on. |
-| 3.2.1 with Bảng 3.1, and 3.3 with Bảng 3.2 | They show what this project changed in LMSPS, HAN, metapath2vec and GAT. |
+| 3.2.1 with Bảng 3.1, and 3.3 with Bảng 3.2 | They show what this project changed in LMSPS, HAN and metapath2vec. |
 | 4.2.1 with Bảng 4.2 | The duplicate editions and the data leakage. Without this part, the results are hard to trust. |
 | 4.3.1 with Bảng 4.4, and 4.3.3 | The 12 sets and how they are compared. |
 | 4.4.2 with Bảng 4.6 and 4.7, and 4.4.4 to 4.4.6 | The answer to the research question, the cost and the explanation of the gap. |
