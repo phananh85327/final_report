@@ -500,7 +500,7 @@ Tôi là người đề xuất đề tài, các phương pháp nền tảng, b�
 \begingroup
   \centering
   \renewcommand*{\contentsname}{MỤC LỤC}
-  \tableofcontents
+  \setlength{\cftbeforechapskip}{6pt}\tableofcontents
 \endgroup
 
 \clearpage
@@ -556,6 +556,7 @@ Tôi là người đề xuất đề tài, các phương pháp nền tảng, b�
 
 \noindent
 \begin{tabular}{@{}p{\dimexpr\textwidth-2.5em\relax}@{}>{\raggedleft\arraybackslash}p{2.5em}@{}}
+Bảng \ref{tab:search_methods}: Các cách tìm kiếm meta-path tự động. & \pageref{tab:search_methods} \\
 Bảng \ref{tab:lmsps_changes}: Các thay đổi so với LMSPS gốc và lý do. & \pageref{tab:lmsps_changes} \\
 Bảng \ref{tab:model_changes}: Các thay đổi so với HAN, metapath2vec và GAT gốc cùng lý do. & \pageref{tab:model_changes} \\
 Bảng \ref{tab:raw_fields}: Các phần của một bản ghi Amazon-Meta và cách đề án sử dụng. & \pageref{tab:raw_fields} \\
@@ -574,6 +575,7 @@ Bảng \ref{tab:api}: Các yêu cầu mà dịch vụ gợi ý trả lời. & \p
 % Two tabulars (tables, then figures) so the list may continue on the next page.
 \noindent
 \begin{tabular}{@{}p{\dimexpr\textwidth-2.5em\relax}@{}>{\raggedleft\arraybackslash}p{2.5em}@{}}
+Hình \ref{fig:lmsps_sampling}: Lấy mẫu lũy tiến trong LMSPS. & \pageref{fig:lmsps_sampling} \\
 Hình \ref{fig:han_arch}: Kiến trúc tổng thể của mô hình phân cấp HAN. & \pageref{fig:han_arch} \\
 Hình \ref{fig:metapath2vec}: Minh họa cơ chế lấy mẫu ngẫu nhiên của metapath2vec. & \pageref{fig:metapath2vec} \\
 Hình \ref{fig:gat_arch}: Cơ chế tự chú ý giữa các nút trong mô hình GAT. & \pageref{fig:gat_arch} \\
@@ -779,7 +781,7 @@ Meta-path này được viết tắt là $A_1 A_2 \cdots A_{l+1}$ và mô tả q
 \noindent
 Định nghĩa 3: Láng giềng theo meta-path
 
-Cho một nút $i$ và một meta-path $\Phi$, tập láng giềng theo meta-path $\mathcal{N}_i^{\Phi}$ của nút $i$ là tập các nút được nối với $i$ qua meta-path $\Phi$, kể cả chính nút $i$ \cite{wang2019heterogeneous}. Khi meta-path bắt đầu và kết thúc tại cùng một loại nút, các láng giềng theo meta-path tạo thành một đồ thị đồng nhất trên loại nút đó. HAN tổng hợp thông tin trên các đồ thị như vậy và sẽ được trình bày ở Mục 2.3.
+Cho một nút $i$ và một meta-path $\Phi$, tập láng giềng theo meta-path $\mathcal{N}_i^{\Phi}$ của nút $i$ là tập các nút được nối với $i$ qua meta-path $\Phi$, kể cả chính nút $i$ \cite{wang2019heterogeneous}. Khi meta-path bắt đầu và kết thúc tại cùng một loại nút, các láng giềng theo meta-path tạo thành một đồ thị đồng nhất trên loại nút đó. HAN tổng hợp thông tin trên các đồ thị như vậy và sẽ được trình bày ở Mục 2.4.
 
 Trong đề án, mọi meta-path đều bắt đầu và kết thúc tại nút sản phẩm, để mỗi meta-path cho một đồ thị trên tập sản phẩm. Ba meta-path tiêu biểu là:
 
@@ -791,19 +793,104 @@ Trong đề án, mọi meta-path đều bắt đầu và kết thúc tại nút 
     \item Meta-path PP ($P \rightarrow P$): nối hai sản phẩm thường được mua kèm. Đây là meta-path có độ dài bằng một, tức chính là quan hệ mua kèm.
 \end{itemize}
 
-Việc định nghĩa rõ ràng cấu trúc HIN và các meta-path là cơ sở để các mô hình như HAN phân biệt và tổng hợp thông tin theo từng loại ngữ nghĩa, như trình bày ở mục tiếp theo.
+Việc định nghĩa rõ ràng cấu trúc HIN và các meta-path là cơ sở để các mô hình như HAN phân biệt và tổng hợp thông tin theo từng loại ngữ nghĩa.
 
-\section*{2.3. Mô hình HAN}
-\addcontentsline{toc}{section}{2.3. Mô hình HAN}
+\section*{2.3. Phương pháp tìm kiếm meta-path tự động LMSPS}
+\addcontentsline{toc}{section}{2.3. Phương pháp tìm kiếm meta-path tự động LMSPS}
+\subsection*{2.3.1. Các cách tìm kiếm meta-path tự động}
+\addcontentsline{toc}{subsection}{2.3.1. Các cách tìm kiếm meta-path tự động}
 
-\subsection*{2.3.1. Kiến trúc tổng quan}
-\addcontentsline{toc}{subsection}{2.3.1. Kiến trúc tổng quan}
+Các mô hình dùng meta-path như HAN (Mục 2.4) và metapath2vec (Mục 2.5) cần các meta-path cho trước. Các phương pháp ở Mục 1.2.3 tìm meta-path một cách tự động nhưng khác nhau về kết quả và về cách đánh giá các ứng viên. Bảng \ref{tab:search_methods} tóm tắt những điểm khác nhau này.
+
+\begin{table}[!htb]
+\centering
+\caption{Các cách tìm kiếm meta-path tự động.}
+\label{tab:search_methods}
+{\setstretch{1}\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{Cách tìm} & \textbf{Kết quả} & \textbf{Cách đánh giá ứng viên} \\
+    \hline
+    Truy vấn top-$k$ meta-path \cite{zhu2020topk} & $k$ meta-path giữa hai nút cho trước & Hàm đánh giá theo tần suất và độ hiếm \\
+    \hline
+    Thuật toán di truyền \cite{han2020genetic} & Các cấu trúc phức tạp hơn meta-path cho bài toán gợi ý & Huấn luyện mô hình gợi ý cho ứng viên triển vọng \\
+    \hline
+    Tìm kiếm khả vi \cite{ding2021diffmg} & Các cấu trúc phức tạp hơn meta-path cho từng bài toán & Tham số kiến trúc của một super-net \\
+    \hline
+    Học tăng cường (RMS) \cite{ning2022automatic} & Một tập meta-path cho mô hình gợi ý & Kết quả của mô hình gợi ý được huấn luyện nhiều lần \\
+    \hline
+    Lấy mẫu lũy tiến (LMSPS) \cite{li2024longrange} & Một tập $M$ meta-path cho một loại nút & Hàm mất mát xác thực của một super-net \\
+    \hline
+\end{tabularx}}
+\end{table}
+
+HAN là mô hình chính của đề án và cần một tập meta-path cho một loại nút. Trong bảng, chỉ học tăng cường và lấy mẫu lũy tiến cho kết quả dạng này. RMS đánh giá mỗi tập bằng chính mô hình gợi ý nên phải huấn luyện mô hình này nhiều lần \cite{ning2022automatic}. LMSPS chỉ huấn luyện một super-net rồi dùng mạng này để đánh giá các tập \cite{li2024longrange}. Vì vậy đề án chọn LMSPS.
+
+\subsection*{2.3.2. Super-net và lấy mẫu lũy tiến}
+\addcontentsline{toc}{subsection}{2.3.2. Super-net và lấy mẫu lũy tiến}
+
+LMSPS chọn một tập gồm $M$ meta-path từ $K$ meta-path ứng viên liên quan đến loại nút đích \cite{li2024longrange}. Đề án gọi $M$ là kích thước của tập. Khi tìm kiếm, phương pháp này huấn luyện một super-net chứa mọi ứng viên để chọn ra tập meta-path.
+
+Trước khi tìm kiếm, mỗi meta-path ứng viên $\Phi_k = A_1 A_2 \cdots A_{l+1}$ được biến thành một ma trận đặc trưng trên các nút đích bằng một lần lan truyền đặc trưng \cite{li2024longrange}:
+
+\begin{equation}
+  \mathbf{X}_k = \hat{\mathbf{A}}_{A_1 A_2} \hat{\mathbf{A}}_{A_2 A_3} \cdots \hat{\mathbf{A}}_{A_l A_{l+1}} \mathbf{X}^{A_{l+1}}
+  \label{eq:lmsps_agg}
+\end{equation}
+trong đó $\hat{\mathbf{A}}_{A_i A_{i+1}}$ là ma trận kề giữa các nút loại $A_i$ và các nút loại $A_{i+1}$ đã được chuẩn hóa theo hàng, còn $\mathbf{X}^{A_{l+1}}$ là ma trận đặc trưng gốc của các nút loại $A_{l+1}$. Vì mỗi hàng khác không của một ma trận kề chuẩn hóa có tổng bằng 1 nên mỗi phép nhân lấy trung bình đặc trưng của các láng giềng qua một bước của meta-path.
+
+Super-net gán cho mỗi ứng viên $\Phi_k$ một tham số kiến trúc $\alpha_k$. Độ mạnh $q_k$ của meta-path $\Phi_k$ cho biết mức quan trọng tương đối và được tính bằng Gumbel-softmax \cite{li2024longrange}:
+
+\begin{equation}
+  q_k = \frac{\exp\bigl[(\alpha_k + g_k)/\tau\bigr]}{\sum_{j=1}^{K} \exp\bigl[(\alpha_j + g_j)/\tau\bigr]}
+  \label{eq:lmsps_strength}
+\end{equation}
+trong đó $g_k = -\log(-\log U)$ là nhiễu Gumbel với $U$ được lấy ngẫu nhiên đều trong khoảng $(0, 1)$ và $\tau$ là nhiệt độ điều khiển mức làm mềm của phép chọn.
+
+Để giảm chi phí, LMSPS dùng thuật toán lấy mẫu lũy tiến (Hình \ref{fig:lmsps_sampling}). Ở mỗi epoch phương pháp này chỉ giữ lại một nhóm ứng viên gồm $\lceil \lambda (K - V) \rceil + V$ meta-path có độ mạnh lớn nhất, trong đó hệ số $\lambda$ giảm dần từ 1 về 0 theo số epoch. Nhờ vậy nhóm ứng viên thu hẹp dần từ $K$ còn $V$ meta-path. Ở mỗi lần lặp, super-net lấy ngẫu nhiên đều $M$ meta-path từ nhóm ứng viên hiện tại rồi kết hợp chúng \cite{li2024longrange}:
+
+\begin{equation}
+  \mathbf{Z} = f\Bigl(\sum_{k \in S} q'_k \cdot f_k(\mathbf{X}_k)\Bigr)
+  \label{eq:lmsps_forward}
+\end{equation}
+trong đó $S$ là tập $M$ meta-path được lấy mẫu, $f_k$ là một mạng nơ-ron nhỏ chiếu đặc trưng của $\Phi_k$ về cùng một số chiều và $f$ là mạng nơ-ron cho ra vectơ nhúng cuối cùng $\mathbf{Z}$ của các nút đích. Độ mạnh $q'_k$ được tính như công thức \eqref{eq:lmsps_strength} nhưng chỉ trên các meta-path trong $S$. Vì chỉ $M$ meta-path tham gia mỗi lần lặp nên chi phí tìm kiếm phụ thuộc vào $M$ thay vì vào $K$ \cite{li2024longrange}.
+
+\begin{figure}[!htb]
+  \centering
+  % Redrawn after Figure 2 of LMSPS, small example. Figures/lmsps_sampling.tex (TikZ) and
+  % Figures/lmsps_sampling.drawio (draw.io) have the same boxes, positions and labels.
+  \input{Figures/lmsps_sampling}
+  \caption{Lấy mẫu lũy tiến trong LMSPS, ví dụ với $K = 8$, $V = 3$ và $M = 2$ (phỏng theo \cite{li2024longrange}). Vòng tròn đen là các meta-path được lấy mẫu trong một lần lặp. Vòng tròn nét đứt là các meta-path đã bị loại khỏi nhóm ứng viên.}
+  \label{fig:lmsps_sampling}
+\end{figure}
+
+Trọng số mạng $\omega$ và tham số kiến trúc $\alpha$ được học theo bài toán tối ưu hai cấp \cite{li2024longrange}:
+
+\begin{equation}
+  \min_{\alpha} \mathcal{L}_{\mathrm{val}}\bigl(\omega^{*}(\alpha), \alpha\bigr) \quad \text{với} \quad \omega^{*}(\alpha) = \arg\min_{\omega} \mathcal{L}_{\mathrm{train}}(\omega, \alpha)
+  \label{eq:lmsps_bilevel}
+\end{equation}
+trong đó $\mathcal{L}_{\mathrm{train}}$ và $\mathcal{L}_{\mathrm{val}}$ là hàm mất mát trên tập huấn luyện và trên tập xác thực \cite{liu2019darts}. Hai bước cập nhật được thực hiện xen kẽ. Bước thứ nhất học $\omega$ trên tập huấn luyện khi giữ cố định $\alpha$. Bước thứ hai học $\alpha$ trên tập xác thực khi giữ cố định $\omega$.
+
+Khi quá trình lấy mẫu lũy tiến kết thúc, nhóm ứng viên cuối còn $V$ meta-path. Vì các meta-path có thể trùng lặp thông tin hoặc gây nhiễu cho nhau nên $M$ meta-path có độ mạnh lớn nhất chưa chắc tạo thành tập tốt nhất. Do đó LMSPS đánh giá từng tập thay vì từng meta-path. Phương pháp này lấy mẫu 200 tập gồm $M$ meta-path từ nhóm ứng viên cuối với xác suất theo độ mạnh rồi chọn tập có hàm mất mát xác thực nhỏ nhất \cite{li2024longrange}. Trong công bố gốc, mạng của LMSPS sau đó được huấn luyện lại với tập này.
+
+\subsection*{2.3.3. Hạn chế và cách sử dụng trong đề án}
+\addcontentsline{toc}{subsection}{2.3.3. Hạn chế và cách sử dụng trong đề án}
+
+LMSPS đánh giá các tập bằng super-net chứ không phải bằng mô hình sẽ dùng chúng. Cách này giúp giảm chi phí nhưng super-net có thể đánh giá chưa đúng các ứng viên, một vấn đề đã biết trong lĩnh vực tìm kiếm kiến trúc mạng nơ-ron \cite{chu2021fairnas}. Ngoài ra, thực nghiệm của Ning và cộng sự cho thấy tập meta-path tốt nhất cho một mô hình gợi ý có thể không phù hợp với một mô hình khác \cite{ning2022automatic}. Vì vậy các tập do LMSPS chọn cần được kiểm chứng bằng chính mô hình sẽ dùng chúng.
+
+Trong đề án, LMSPS được điều chỉnh từ bài toán phân loại nút sang bài toán dự đoán liên kết giữa người dùng và sản phẩm (Mục 3.2). Các tập được chọn sau đó được chuyển cho HAN và metapath2vec (Mục 3.3).
+
+\section*{2.4. Mô hình HAN}
+\addcontentsline{toc}{section}{2.4. Mô hình HAN}
+
+\subsection*{2.4.1. Kiến trúc tổng quan}
+\addcontentsline{toc}{subsection}{2.4.1. Kiến trúc tổng quan}
 
 HAN (Heterogeneous Graph Attention Network) là mạng nơ-ron đồ thị dị thể dựa trên cơ chế chú ý do Wang và cộng sự đề xuất \cite{wang2019heterogeneous}. Đầu vào của HAN gồm một HIN $G = (V, E)$, vectơ đặc trưng $\mathbf{h}_i$ của mỗi nút $i$ và một tập meta-path cho trước $\{\Phi_1, \Phi_2, \ldots, \Phi_M\}$. Đầu ra là vectơ nhúng của các nút cùng với các hệ số chú ý cho biết tầm quan trọng của từng láng giềng và của từng meta-path \cite{wang2019heterogeneous}.
 
 HAN có cấu trúc chú ý phân cấp gồm hai cấp được minh họa ở Hình \ref{fig:han_arch}. Ở cấp độ nút, mô hình học tầm quan trọng của từng láng giềng theo một meta-path đối với mỗi nút rồi tổng hợp đặc trưng của các láng giềng thành một vectơ nhúng mang ngữ nghĩa của meta-path đó. Ở cấp độ ngữ nghĩa, mô hình học tầm quan trọng của từng meta-path và kết hợp các vectơ nhúng theo từng meta-path thành vectơ nhúng cuối cùng. Vectơ nhúng cuối cùng được dùng cho một bài toán cụ thể, chẳng hạn phân loại nút \cite{wang2019heterogeneous}.
 
-\clearpage
 
 \begin{figure}[htb]   % no float page: it is more than half a page tall and would stand alone
   \centering
@@ -814,8 +901,8 @@ HAN có cấu trúc chú ý phân cấp gồm hai cấp được minh họa ở 
   \label{fig:han_arch}
 \end{figure}
 
-\subsection*{2.3.2. Chú ý cấp độ nút}
-\addcontentsline{toc}{subsection}{2.3.2. Chú ý cấp độ nút}
+\subsection*{2.4.2. Chú ý cấp độ nút}
+\addcontentsline{toc}{subsection}{2.4.2. Chú ý cấp độ nút}
 
 Do tính dị thể, các loại nút khác nhau có không gian đặc trưng khác nhau. Vì vậy HAN dùng một ma trận chuyển đổi riêng cho từng loại nút để chiếu đặc trưng của mọi loại nút vào cùng một không gian:
 \begin{equation}
@@ -842,8 +929,8 @@ Vì đồ thị dị thể có tính phi tỷ lệ (scale-free) nên dữ liệu
 \end{equation}
 trong đó $\alpha^{\Phi,k}_{ij}$ là hệ số chú ý của đầu thứ $k$. Với tập meta-path $\{\Phi_1, \ldots, \Phi_M\}$, chú ý cấp độ nút cho ra $M$ nhóm vectơ nhúng theo ngữ nghĩa $\mathbf{Z}_{\Phi_1}, \ldots, \mathbf{Z}_{\Phi_M}$. Mỗi nhóm phản ánh các nút từ một khía cạnh.
 
-\subsection*{2.3.3. Chú ý cấp độ ngữ nghĩa}
-\addcontentsline{toc}{subsection}{2.3.3. Chú ý cấp độ ngữ nghĩa}
+\subsection*{2.4.3. Chú ý cấp độ ngữ nghĩa}
+\addcontentsline{toc}{subsection}{2.4.3. Chú ý cấp độ ngữ nghĩa}
 
 Mỗi nút trong HIN chứa nhiều loại thông tin ngữ nghĩa, trong khi mỗi vectơ nhúng theo meta-path chỉ phản ánh nút từ một khía cạnh. Để có vectơ nhúng đầy đủ hơn, chú ý cấp độ ngữ nghĩa tự động học tầm quan trọng của từng meta-path và kết hợp các vectơ nhúng theo meta-path \cite{wang2019heterogeneous}. Trước hết, mỗi vectơ nhúng theo meta-path được biến đổi bằng một mạng perceptron một lớp rồi được so sánh với một vectơ chú ý cấp độ ngữ nghĩa $\mathbf{q}$. Tầm quan trọng của meta-path $\Phi_m$ là trung bình của độ tương đồng này trên mọi nút:
 \begin{equation}
@@ -860,25 +947,25 @@ và vectơ nhúng cuối cùng là tổng có trọng số của các vectơ nh�
 
 Trọng số $\beta_{\Phi_m}$ có thể được hiểu là mức đóng góp của meta-path $\Phi_m$ cho bài toán đang xét. Trọng số càng lớn thì meta-path càng quan trọng. Cùng một meta-path có thể có trọng số khác nhau ở các bài toán khác nhau \cite{wang2019heterogeneous}.
 
-\subsection*{2.3.4. Huấn luyện và đặc điểm của mô hình}
-\addcontentsline{toc}{subsection}{2.3.4. Huấn luyện và đặc điểm của mô hình}
+\subsection*{2.4.4. Huấn luyện và đặc điểm của mô hình}
+\addcontentsline{toc}{subsection}{2.4.4. Huấn luyện và đặc điểm của mô hình}
 
 Vectơ nhúng cuối cùng có thể được dùng cho nhiều bài toán, mỗi bài toán sẽ có một hàm mất mát riêng. Trong bài báo gốc, HAN được huấn luyện cho bài toán phân loại nút bán giám sát bằng hàm mất mát entropy chéo trên các nút có nhãn \cite{wang2019heterogeneous}. Các tác giả cũng nêu các đặc điểm của mô hình, trong đó có ba điểm sau \cite{wang2019heterogeneous}. Thứ nhất, các phép chú ý có thể được tính độc lập trên từng nút và từng meta-path nên mô hình dễ chạy song song. Độ phức tạp tổng thể tăng tuyến tính theo số nút và số cặp nút được nối qua meta-path. Thứ hai, các tham số chú ý được dùng chung cho toàn đồ thị nên số tham số không phụ thuộc vào kích thước đồ thị và mô hình có thể tạo vectơ nhúng cho cả những nút chưa xuất hiện khi huấn luyện. Thứ ba, các hệ số chú ý giúp diễn giải mô hình vì chúng cho biết nút nào và meta-path nào đóng góp nhiều hay ít cho kết quả.
 
 Trong đề án này HAN không được dùng để phân loại nút mà để học vectơ nhúng của các nút sản phẩm cho bài toán gợi ý. Vì mọi meta-path trong đề án đều bắt đầu và kết thúc tại nút sản phẩm (Mục 2.2) nên mỗi meta-path cho một đồ thị trên tập sản phẩm. HAN tổng hợp thông tin trên các đồ thị này. Hàm mất mát phân loại được thay bằng hàm mất mát Bayesian Personalized Ranking (BPR) cho bài toán xếp hạng \cite{rendle2009bpr}. Chi tiết sẽ được trình bày rõ hơn ở Chương 3.
 
-\section*{2.4. Mô hình metapath2vec}
-\addcontentsline{toc}{section}{2.4. Mô hình metapath2vec}
+\section*{2.5. Mô hình metapath2vec}
+\addcontentsline{toc}{section}{2.5. Mô hình metapath2vec}
 
-\subsection*{2.4.1. Bài toán học biểu diễn trên HIN}
-\addcontentsline{toc}{subsection}{2.4.1. Bài toán học biểu diễn trên HIN}
+\subsection*{2.5.1. Bài toán học biểu diễn trên HIN}
+\addcontentsline{toc}{subsection}{2.5.1. Bài toán học biểu diễn trên HIN}
 
 metapath2vec là phương pháp học biểu diễn cho các nút của HIN do Dong và cộng sự đề xuất \cite{dong2017metapath2vec}. Cho một HIN $G = (V, E)$, mục tiêu là học một ma trận $\mathbf{X} \in \mathbb{R}^{|V| \times d}$, trong đó hàng thứ $v$ (ký hiệu $\mathbf{X}_v$) là vectơ $d$ chiều biểu diễn nút $v$. Các nút thuộc mọi loại được ánh xạ vào cùng một không gian và các vectơ nhúng có thể được dùng làm đầu vào cho những bài toán khác như phân loại nút, phân cụm hay tìm kiếm nút tương tự \cite{dong2017metapath2vec}. Khác với HAN, metapath2vec không dùng đặc trưng của nút mà chỉ học từ cấu trúc của mạng.
 
 Ý tưởng của metapath2vec bắt nguồn từ mô hình word2vec trong xử lý ngôn ngữ. Trên đồ thị đồng nhất, DeepWalk và node2vec dùng các bước đi ngẫu nhiên để tạo ra những chuỗi nút giống như các câu trong một văn bản rồi dùng mô hình skip-gram để học vectơ của mỗi nút sao cho dự đoán được các nút lân cận của nút đó trong chuỗi \cite{dong2017metapath2vec}. metapath2vec mở rộng cách làm này cho HIN bằng hai thành phần: bước đi ngẫu nhiên theo meta-path và mô hình skip-gram dị thể.
 
-\subsection*{2.4.2. Bước đi ngẫu nhiên theo meta-path}
-\addcontentsline{toc}{subsection}{2.4.2. Bước đi ngẫu nhiên theo meta-path}
+\subsection*{2.5.2. Bước đi ngẫu nhiên theo meta-path}
+\addcontentsline{toc}{subsection}{2.5.2. Bước đi ngẫu nhiên theo meta-path}
 
 Trên HIN nếu bước đi ngẫu nhiên chọn bước tiếp theo trong mọi láng giềng mà không xét loại nút, các chuỗi sinh ra sẽ thiên lệch về những loại nút xuất hiện nhiều và những nút tập trung nhiều đường đi \cite{dong2017metapath2vec}. Vì vậy, metapath2vec cho bước đi ngẫu nhiên đi theo một meta-path $\mathcal{P}\colon V_1 \xrightarrow{R_1} V_2 \xrightarrow{R_2} \cdots V_t \xrightarrow{R_t} V_{t+1} \cdots \xrightarrow{R_{l-1}} V_l$. Tại bước thứ $i$ xác suất chuyển từ nút $v^{i}_{t}$ thuộc loại $V_t$ sang nút $v^{i+1}$ là \cite{dong2017metapath2vec}:
 \begin{equation}
@@ -900,8 +987,8 @@ trong đó $N_{t+1}(v^{i}_{t})$ là tập láng giềng thuộc loại $V_{t+1}$
   \label{fig:metapath2vec}
 \end{figure}
 
-\subsection*{2.4.3. Mô hình skip-gram dị thể}
-\addcontentsline{toc}{subsection}{2.4.3. Mô hình skip-gram dị thể}
+\subsection*{2.5.3. Mô hình skip-gram dị thể}
+\addcontentsline{toc}{subsection}{2.5.3. Mô hình skip-gram dị thể}
 
 Các chuỗi nút sinh từ bước đi ngẫu nhiên được dùng để huấn luyện mô hình skip-gram dị thể. Với mỗi nút $v$, mô hình cực đại hóa xác suất xuất hiện các nút ngữ cảnh $N_t(v)$ thuộc từng loại $t$, tức các nút nằm trong một cửa sổ có kích thước cố định ở hai phía của nút $v$ trong các chuỗi (Hình \ref{fig:metapath2vec}b):
 \begin{equation}
@@ -918,20 +1005,20 @@ Việc tính mẫu số trên toàn bộ tập nút rất tốn kém nên metapa
 \end{equation}
 trong đó $\sigma(x) = 1/(1 + e^{-x})$ và $P(u)$ là phân phối dùng để rút các nút âm. metapath2vec phân biệt loại của các nút ngữ cảnh khi xây dựng $N_t(v)$ nhưng bỏ qua loại nút trong hàm softmax và rút các nút âm không phân biệt loại. Phiên bản mở rộng metapath2vec++ chuẩn hóa hàm softmax theo loại của nút ngữ cảnh $c_t$, tức là thay tập $V$ ở mẫu số bằng tập $V_t$ các nút cùng loại với $c_t$ và cũng rút các nút âm trong cùng loại đó \cite{dong2017metapath2vec}.
 
-\subsection*{2.4.4. Hạn chế và cách sử dụng trong đề án}
-\addcontentsline{toc}{subsection}{2.4.4. Hạn chế và cách sử dụng trong đề án}
+\subsection*{2.5.4. Hạn chế và cách sử dụng trong đề án}
+\addcontentsline{toc}{subsection}{2.5.4. Hạn chế và cách sử dụng trong đề án}
 
 Theo Wang và cộng sự, metapath2vec chỉ dùng được một meta-path và có thể bỏ qua một số thông tin hữu ích \cite{wang2019heterogeneous}. Ngoài ra mỗi nút ứng với một hàng của ma trận $\mathbf{X}$ được học trực tiếp nên mô hình không tạo được vectơ cho những nút không có trong dữ liệu huấn luyện.
 
 Trong đề án, metapath2vec là mô hình thứ hai dùng cùng các tập meta-path với HAN. Để so sánh trên cùng một tập meta-path, bước đi ngẫu nhiên bắt đầu từ mọi sản phẩm và đi theo mọi meta-path trong tập. Mỗi meta-path được lặp lại như một khuôn mẫu, chẳng hạn PUP cho chuỗi P, U, P, U. Các nút âm được rút trong cùng loại với nút ngữ cảnh. Vì người dùng chỉ xuất hiện trong các chuỗi khi meta-path đi qua nút người dùng, một tập meta-path không chứa nút người dùng sẽ không học được vectơ cho người dùng. Sau khi huấn luyện, vectơ của người dùng và sản phẩm được giữ cố định và dùng để tính điểm cho bài toán gợi ý. Chi tiết sẽ được trình bày rõ hơn ở Chương 3.
 
-\section*{2.5. Mô hình GAT}
-\addcontentsline{toc}{section}{2.5. Mô hình GAT}
+\section*{2.6. Mô hình GAT}
+\addcontentsline{toc}{section}{2.6. Mô hình GAT}
 
-\subsection*{2.5.1. Tầng chú ý đồ thị}
-\addcontentsline{toc}{subsection}{2.5.1. Tầng chú ý đồ thị}
+\subsection*{2.6.1. Tầng chú ý đồ thị}
+\addcontentsline{toc}{subsection}{2.6.1. Tầng chú ý đồ thị}
 
-GAT (Graph Attention Network) là mạng nơ-ron đồ thị dùng cơ chế chú ý do Veličković và cộng sự đề xuất \cite{velickovic2018graph}. Theo Wang và cộng sự, GAT áp dụng cơ chế chú ý cho đồ thị đồng nhất, tức đồ thị chỉ có một loại nút và một loại cạnh \cite{wang2019heterogeneous}. Chú ý cấp độ nút của HAN (Mục 2.3.2) có cùng dạng với tầng chú ý của GAT nhưng được tính trên các láng giềng theo meta-path thay vì các láng giềng trực tiếp.
+GAT (Graph Attention Network) là mạng nơ-ron đồ thị dùng cơ chế chú ý do Veličković và cộng sự đề xuất \cite{velickovic2018graph}. Theo Wang và cộng sự, GAT áp dụng cơ chế chú ý cho đồ thị đồng nhất, tức đồ thị chỉ có một loại nút và một loại cạnh \cite{wang2019heterogeneous}. Chú ý cấp độ nút của HAN (Mục 2.4.2) có cùng dạng với tầng chú ý của GAT nhưng được tính trên các láng giềng theo meta-path thay vì các láng giềng trực tiếp.
 
 Đầu vào của một tầng chú ý đồ thị là tập đặc trưng của các nút $\{\mathbf{h}_1, \ldots, \mathbf{h}_N\}$ với $\mathbf{h}_i \in \mathbb{R}^{F}$. Đầu ra là tập đặc trưng mới $\{\mathbf{h}'_1, \ldots, \mathbf{h}'_N\}$ với $\mathbf{h}'_i \in \mathbb{R}^{F'}$. Trước hết một phép biến đổi tuyến tính với ma trận trọng số $\mathbf{W} \in \mathbb{R}^{F' \times F}$ được áp dụng cho mọi nút. Sau đó một cơ chế tự chú ý dùng chung $a$ tính hệ số
 \begin{equation}
@@ -958,8 +1045,8 @@ cho biết mức độ quan trọng của đặc trưng nút $j$ đối với n�
   \label{fig:gat_arch}
 \end{figure}
 
-\subsection*{2.5.2. Chú ý đa đầu}
-\addcontentsline{toc}{subsection}{2.5.2. Chú ý đa đầu}
+\subsection*{2.6.2. Chú ý đa đầu}
+\addcontentsline{toc}{subsection}{2.6.2. Chú ý đa đầu}
 
 Để quá trình học của cơ chế tự chú ý ổn định hơn, GAT dùng chú ý đa đầu. $K$ cơ chế chú ý độc lập cùng thực hiện phép biến đổi ở công thức \eqref{eq:gat_out} và đặc trưng của chúng được nối với nhau \cite{velickovic2018graph}:
 \begin{equation}
@@ -970,8 +1057,8 @@ trong đó $\alpha^{k}_{ij}$ là hệ số chú ý của cơ chế thứ $k$ và
   \mathbf{h}'_i = \sigma\Bigl(\frac{1}{K} \sum_{k=1}^{K} \sum_{j \in \mathcal{N}_i} \alpha^{k}_{ij} \mathbf{W}^{k} \mathbf{h}_j\Bigr)
 \end{equation}
 
-\subsection*{2.5.3. Đặc điểm và cách sử dụng trong đề án}
-\addcontentsline{toc}{subsection}{2.5.3. Đặc điểm và cách sử dụng trong đề án}
+\subsection*{2.6.3. Đặc điểm và cách sử dụng trong đề án}
+\addcontentsline{toc}{subsection}{2.6.3. Đặc điểm và cách sử dụng trong đề án}
 
 Các tác giả nêu ba ưu điểm chính của tầng chú ý đồ thị \cite{velickovic2018graph}. Thứ nhất, tầng này hiệu quả về tính toán vì phép chú ý có thể được tính song song trên mọi cạnh và đặc trưng đầu ra có thể được tính song song trên mọi nút. Thứ hai, GAT có thể gán mức độ quan trọng khác nhau cho các nút trong cùng một tập láng giềng, điều mà mạng tích chập đồ thị không làm được. Các trọng số chú ý cũng giúp diễn giải mô hình. Thứ ba, cơ chế chú ý được dùng chung cho mọi cạnh và không cần biết trước toàn bộ cấu trúc đồ thị nên mô hình áp dụng được cho học quy nạp kể cả trên những đồ thị chưa xuất hiện khi huấn luyện.
 
@@ -1019,49 +1106,10 @@ Hình \ref{fig:system_pipeline} tóm tắt năm giai đoạn trên. Mỗi khung 
 \section*{3.2. Đề xuất phương pháp áp dụng tìm kiếm meta-path tự động}
 \addcontentsline{toc}{section}{3.2. Đề xuất phương pháp áp dụng tìm kiếm meta-path tự động}
 
-Mục này trình bày cách đề án dùng LMSPS \cite{li2024longrange} để chọn meta-path cho bài toán gợi ý. Mục 3.2.1 tóm tắt cách LMSPS tìm kiếm meta-path. Mục 3.2.2 nêu những thay đổi để LMSPS làm việc được với bài toán dự đoán liên kết giữa người dùng và sản phẩm. Mục 3.2.3 trình bày cách kết hợp kết quả của nhiều lần chạy thành các tập meta-path được chuyển cho các mô hình.
+Mục này trình bày cách đề án dùng LMSPS (Mục 2.3) để chọn meta-path cho bài toán gợi ý. Mục 3.2.1 nêu những thay đổi để LMSPS làm việc được với bài toán dự đoán liên kết giữa người dùng và sản phẩm. Mục 3.2.2 trình bày cách kết hợp kết quả của nhiều lần chạy thành các tập meta-path được chuyển cho các mô hình.
 
-\subsection*{3.2.1. Phương pháp tìm kiếm LMSPS}
-\addcontentsline{toc}{subsection}{3.2.1. Phương pháp tìm kiếm LMSPS}
-
-LMSPS chọn một tập gồm $M$ meta-path từ $K$ meta-path ứng viên liên quan đến loại nút đích \cite{li2024longrange}. Đề án gọi $M$ là kích thước của tập. Phương pháp này gồm hai giai đoạn. Giai đoạn tìm kiếm huấn luyện một super-net chứa mọi ứng viên để chọn ra tập meta-path. Giai đoạn huấn luyện sau đó học một mô hình mới chỉ với các meta-path đã chọn.
-
-Trước khi tìm kiếm, mỗi meta-path ứng viên $\Phi_k = A_1 A_2 \cdots A_{l+1}$ được biến thành một ma trận đặc trưng trên các nút đích bằng một lần lan truyền đặc trưng \cite{li2024longrange}:
-
-\begin{equation}
-  \mathbf{X}_k = \hat{\mathbf{A}}_{A_1 A_2} \hat{\mathbf{A}}_{A_2 A_3} \cdots \hat{\mathbf{A}}_{A_l A_{l+1}} \mathbf{X}^{A_{l+1}}
-  \label{eq:lmsps_agg}
-\end{equation}
-trong đó $\hat{\mathbf{A}}_{A_i A_{i+1}}$ là ma trận kề giữa các nút loại $A_i$ và các nút loại $A_{i+1}$ đã được chuẩn hóa theo hàng, còn $\mathbf{X}^{A_{l+1}}$ là ma trận đặc trưng gốc của các nút loại $A_{l+1}$. Vì mỗi hàng khác không của một ma trận kề chuẩn hóa có tổng bằng 1 nên mỗi phép nhân lấy trung bình đặc trưng của các láng giềng qua một bước của meta-path. Bước này chỉ chạy một lần trước khi huấn luyện.
-
-Super-net gán cho mỗi ứng viên $\Phi_k$ một tham số kiến trúc $\alpha_k$. Độ mạnh $q_k$ của meta-path $\Phi_k$ cho biết mức quan trọng tương đối của meta-path này và được tính bằng Gumbel-softmax \cite{li2024longrange}:
-
-\begin{equation}
-  q_k = \frac{\exp\bigl[(\alpha_k + g_k)/\tau\bigr]}{\sum_{j=1}^{K} \exp\bigl[(\alpha_j + g_j)/\tau\bigr]}
-  \label{eq:lmsps_strength}
-\end{equation}
-trong đó $g_k = -\log(-\log U)$ là nhiễu Gumbel với $U$ được lấy ngẫu nhiên đều trong khoảng $(0, 1)$ và $\tau$ là nhiệt độ điều khiển mức làm mềm của phép chọn.
-
-Để giảm chi phí, LMSPS dùng thuật toán lấy mẫu lũy tiến. Ở mỗi epoch phương pháp này chỉ giữ lại một nhóm ứng viên gồm $\lceil \lambda (K - V) \rceil + V$ meta-path có độ mạnh lớn nhất, trong đó hệ số $\lambda$ giảm dần từ 1 về 0 theo số epoch. Nhờ vậy nhóm ứng viên thu hẹp dần từ $K$ còn $V$ meta-path. Ở mỗi lần lặp, super-net lấy ngẫu nhiên đều $M$ meta-path từ nhóm ứng viên hiện tại rồi kết hợp chúng \cite{li2024longrange}:
-
-\begin{equation}
-  \mathbf{Z} = f\Bigl(\sum_{k \in S} q'_k \cdot f_k(\mathbf{X}_k)\Bigr)
-  \label{eq:lmsps_forward}
-\end{equation}
-trong đó $S$ là tập $M$ meta-path được lấy mẫu, $f_k$ là một mạng nơ-ron nhỏ chiếu đặc trưng của $\Phi_k$ về cùng một số chiều và $f$ là mạng nơ-ron cho ra vectơ nhúng cuối cùng $\mathbf{Z}$ của các nút đích. Độ mạnh $q'_k$ được tính như công thức \eqref{eq:lmsps_strength} nhưng chỉ trên các meta-path trong $S$. Vì chỉ $M$ meta-path tham gia mỗi lần lặp nên chi phí tìm kiếm phụ thuộc vào $M$ thay vì vào $K$ \cite{li2024longrange}.
-
-Các trọng số $\omega$ của mạng và các tham số kiến trúc $\alpha$ được học theo bài toán tối ưu hai cấp \cite{li2024longrange}:
-
-\begin{equation}
-  \min_{\alpha} \mathcal{L}_{\mathrm{val}}\bigl(\omega^{*}(\alpha), \alpha\bigr) \quad \text{với} \quad \omega^{*}(\alpha) = \arg\min_{\omega} \mathcal{L}_{\mathrm{train}}(\omega, \alpha)
-  \label{eq:lmsps_bilevel}
-\end{equation}
-trong đó $\mathcal{L}_{\mathrm{train}}$ và $\mathcal{L}_{\mathrm{val}}$ là hàm mất mát trên tập huấn luyện và trên tập xác thực \cite{liu2019darts}. Hai bước cập nhật được thực hiện xen kẽ. Bước thứ nhất học $\omega$ trên tập huấn luyện khi giữ cố định $\alpha$. Bước thứ hai học $\alpha$ trên tập xác thực khi giữ cố định $\omega$.
-
-Khi quá trình lấy mẫu lũy tiến kết thúc, nhóm ứng viên cuối còn $V$ meta-path. Vì các meta-path có thể trùng lặp thông tin hoặc gây nhiễu cho nhau nên $M$ meta-path có độ mạnh lớn nhất chưa chắc tạo thành tập tốt nhất. Do đó LMSPS đánh giá từng tập thay vì từng meta-path. Phương pháp này lấy mẫu 200 tập gồm $M$ meta-path từ nhóm ứng viên cuối với xác suất theo độ mạnh rồi chọn tập có hàm mất mát xác thực nhỏ nhất \cite{li2024longrange}. Trong công bố gốc, mạng của LMSPS sau đó được huấn luyện lại với tập này.
-
-\subsection*{3.2.2. Điều chỉnh LMSPS cho bài toán dự đoán liên kết}
-\addcontentsline{toc}{subsection}{3.2.2. Điều chỉnh LMSPS cho bài toán dự đoán liên kết}
+\subsection*{3.2.1. Điều chỉnh LMSPS cho bài toán dự đoán liên kết}
+\addcontentsline{toc}{subsection}{3.2.1. Điều chỉnh LMSPS cho bài toán dự đoán liên kết}
 
 LMSPS được xây dựng cho bài toán phân loại nút, còn đề án cần chọn meta-path cho bài toán dự đoán liên kết giữa người dùng và sản phẩm. Đề án bắt đầu từ mã nguồn gốc của LMSPS và thay đổi các điểm được trình bày dưới đây. Bảng \ref{tab:lmsps_changes} tóm tắt các thay đổi này cùng với lý do.
 
@@ -1117,8 +1165,8 @@ LMSPS gốc tính điểm các tập lấy mẫu với nhiễu Gumbel mới ở 
 
 Khác với công bố gốc, đề án không huấn luyện lại mạng của LMSPS với tập đã chọn mà chuyển thẳng các tập này cho HAN và metapath2vec. Nhờ vậy, các tập này được so sánh với các tập thủ công trong chính hai mô hình đó (Mục 3.3).
 
-\subsection*{3.2.3. Kết hợp kết quả của nhiều lần chạy}
-\addcontentsline{toc}{subsection}{3.2.3. Kết hợp kết quả của nhiều lần chạy}
+\subsection*{3.2.2. Kết hợp kết quả của nhiều lần chạy}
+\addcontentsline{toc}{subsection}{3.2.2. Kết hợp kết quả của nhiều lần chạy}
 
 Một lần chạy chưa đủ để xếp hạng các tập tốt nhất vì nhiều tập có điểm gần bằng nhau. Hình \ref{fig:search_ties}a cho thấy điểm của \val{search-sets} tập trong lần chạy với seed 1. Với $M = 4$, có \val{search-tie-seed1-4} tập cách tập tốt nhất không quá ngưỡng $\delta$. Với $M = 6$, con số này là \val{search-tie-seed1-6}. Tính trên mọi lần chạy, trung vị của số tập như vậy là khoảng \val{search-tie-med-4} khi $M = 4$ và khoảng \val{search-tie-med-6} khi $M = 6$. Tập tốt nhất cũng thay đổi theo seed: \val{search-runs} lần chạy cho \val{search-winners-4} tập tốt nhất khác nhau khi $M = 4$ và \val{search-winners-6} tập khi $M = 6$ (Hình \ref{fig:search_ties}b). Vì vậy đề án chạy tìm kiếm tự động \val{search-runs} lần cho mỗi kích thước tập với seed từ 1 đến \val{search-runs} trên cùng dữ liệu và phép chia. Kết quả của mọi lần chạy được kết hợp thành một quyết định theo hai quy tắc là điểm trung bình và bỏ phiếu.
 
@@ -1197,9 +1245,9 @@ Vì hai bộ mã nguồn đọc dữ liệu riêng nên đề án thêm một b�
 \subsection*{3.3.2. Tích hợp meta-path vào HAN}
 \addcontentsline{toc}{subsection}{3.3.2. Tích hợp meta-path vào HAN}
 
-Dựng đồ thị cho từng meta-path: HAN cần một đồ thị trên tập sản phẩm cho mỗi meta-path (Mục 2.3). Đồ thị của một meta-path được tính bằng cách nhân lần lượt các ma trận kề dọc theo meta-path, trong đó quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện. Mỗi phần tử của tích là số đường đi theo meta-path giữa hai sản phẩm. Nếu không được cắt tỉa, một meta-path có hai bước qua người dùng sẽ nối một sản phẩm với phần lớn các sản phẩm khác. Vì vậy sau mỗi bước nhân, đề án chỉ giữ lại \val{han-set-topk} láng giềng có số đường đi lớn nhất cho mỗi sản phẩm. Khi số đường đi bằng nhau, các láng giềng được chọn ngẫu nhiên với một seed cố định để không sản phẩm nào được ưu tiên theo mã sản phẩm. Đồ thị cuối cùng không có trọng số, được đối xứng hóa và có thêm một cạnh tự nối cho mỗi sản phẩm như Định nghĩa 3 ở Mục 2.2. Cách cắt tỉa này khác với HAN gốc vốn dùng mọi láng giềng theo meta-path \cite{wang2019heterogeneous}. Khác với bước tìm kiếm tự động (Mục 3.2.2), đồ thị của các meta-path qua người dùng vẫn giữ cạnh huấn luyện đang được tính điểm. Các cạnh xác thực và thử nghiệm không bao giờ nằm trong các đồ thị này.
+Dựng đồ thị cho từng meta-path: HAN cần một đồ thị trên tập sản phẩm cho mỗi meta-path (Mục 2.4). Đồ thị của một meta-path được tính bằng cách nhân lần lượt các ma trận kề dọc theo meta-path, trong đó quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện. Mỗi phần tử của tích là số đường đi theo meta-path giữa hai sản phẩm. Nếu không được cắt tỉa, một meta-path có hai bước qua người dùng sẽ nối một sản phẩm với phần lớn các sản phẩm khác. Vì vậy sau mỗi bước nhân, đề án chỉ giữ lại \val{han-set-topk} láng giềng có số đường đi lớn nhất cho mỗi sản phẩm. Khi số đường đi bằng nhau, các láng giềng được chọn ngẫu nhiên với một seed cố định để không sản phẩm nào được ưu tiên theo mã sản phẩm. Đồ thị cuối cùng không có trọng số, được đối xứng hóa và có thêm một cạnh tự nối cho mỗi sản phẩm như Định nghĩa 3 ở Mục 2.2. Cách cắt tỉa này khác với HAN gốc vốn dùng mọi láng giềng theo meta-path \cite{wang2019heterogeneous}. Khác với bước tìm kiếm tự động (Mục 3.2.1), đồ thị của các meta-path qua người dùng vẫn giữ cạnh huấn luyện đang được tính điểm. Các cạnh xác thực và thử nghiệm không bao giờ nằm trong các đồ thị này.
 
-Phía người dùng: HAN chỉ mã hóa các sản phẩm. Vectơ nhúng $\mathbf{h}_p$ của sản phẩm là kết quả của chú ý cấp độ ngữ nghĩa (Mục 2.3.3). Mỗi người dùng có một vectơ nhúng tự do $\mathbf{e}_u$ như ở bước tìm kiếm tự động. Một cặp được tính điểm bằng công thức \eqref{eq:score} và mô hình được huấn luyện với hàm mất mát BPR ở công thức \eqref{eq:bpr}. Vì phía người dùng giống nhau với mọi tập meta-path nên phép so sánh giữa các tập chỉ phụ thuộc vào phía sản phẩm. Các vectơ nhúng người dùng chiếm \val{han-user-params} triệu trong số \val{v3-han-params-min}--\val{v3-han-params-max} triệu tham số của HAN. Đề án chỉ dùng meta-path phía sản phẩm vì HAN chỉ mã hóa sản phẩm và mỗi meta-path phải cho một đồ thị sản phẩm.
+Phía người dùng: HAN chỉ mã hóa các sản phẩm. Vectơ nhúng $\mathbf{h}_p$ của sản phẩm là kết quả của chú ý cấp độ ngữ nghĩa (Mục 2.4.3). Mỗi người dùng có một vectơ nhúng tự do $\mathbf{e}_u$ như ở bước tìm kiếm tự động. Một cặp được tính điểm bằng công thức \eqref{eq:score} và mô hình được huấn luyện với hàm mất mát BPR ở công thức \eqref{eq:bpr}. Vì phía người dùng giống nhau với mọi tập meta-path nên phép so sánh giữa các tập chỉ phụ thuộc vào phía sản phẩm. Các vectơ nhúng người dùng chiếm \val{han-user-params} triệu trong số \val{v3-han-params-min}--\val{v3-han-params-max} triệu tham số của HAN. Đề án chỉ dùng meta-path phía sản phẩm vì HAN chỉ mã hóa sản phẩm và mỗi meta-path phải cho một đồ thị sản phẩm.
 
 Trọng số của các meta-path: Theo cách cài đặt thông thường, tầng chú ý cấp độ nút của mỗi meta-path được khởi tạo ngẫu nhiên riêng và trọng số $\beta$ của các meta-path được học ngay từ epoch đầu. Khi thử cách này, trọng số mà HAN gán cho một meta-path phụ thuộc vào vị trí của meta-path đó trong danh sách: đảo ngược danh sách làm một meta-path khác bị loại. Ngoài ra nếu không có giai đoạn khởi động, một meta-path chiếm toàn bộ trọng số chỉ sau vài epoch. Vì vậy đề án khởi tạo tầng chú ý của mọi meta-path với cùng một bộ trọng số và giữ các trọng số $\beta$ bằng nhau trong \val{han-set-beta-warmup} epoch đầu. Nhờ vậy các meta-path chỉ khác nhau ở đồ thị mà chúng dùng.
 
@@ -1208,14 +1256,14 @@ Cài đặt: Đề án tự cài đặt HAN bằng PyTorch. Chú ý cấp độ 
 \subsection*{3.3.3. Tích hợp meta-path vào metapath2vec}
 \addcontentsline{toc}{subsection}{3.3.3. Tích hợp meta-path vào metapath2vec}
 
-Như đã nêu ở Mục 2.4.4, metapath2vec dùng cùng các tập meta-path với HAN và thực hiện các bước đi ngẫu nhiên trên mọi meta-path của một tập cùng nhau. Ở mỗi bước đi, nút tiếp theo được chọn đều trong các láng giềng thuộc loại kế tiếp của meta-path. Quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện nên các cạnh xác thực và thử nghiệm không bao giờ xuất hiện trong các chuỗi. Mô hình skip-gram được huấn luyện với các mẫu âm rút đều trong cùng loại với nút ngữ cảnh như metapath2vec++ \cite{dong2017metapath2vec} để mô hình không thể chỉ học cách phân biệt các loại nút. Sau khi huấn luyện, các vectơ nhúng được giữ cố định và một cặp người dùng và sản phẩm được tính điểm bằng công thức \eqref{eq:score}.
+Như đã nêu ở Mục 2.5.4, metapath2vec dùng cùng các tập meta-path với HAN và thực hiện các bước đi ngẫu nhiên trên mọi meta-path của một tập cùng nhau. Ở mỗi bước đi, nút tiếp theo được chọn đều trong các láng giềng thuộc loại kế tiếp của meta-path. Quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện nên các cạnh xác thực và thử nghiệm không bao giờ xuất hiện trong các chuỗi. Mô hình skip-gram được huấn luyện với các mẫu âm rút đều trong cùng loại với nút ngữ cảnh như metapath2vec++ \cite{dong2017metapath2vec} để mô hình không thể chỉ học cách phân biệt các loại nút. Sau khi huấn luyện, các vectơ nhúng được giữ cố định và một cặp người dùng và sản phẩm được tính điểm bằng công thức \eqref{eq:score}.
 
 Đề cương dự kiến dùng lớp metapath2vec của thư viện PyTorch Geometric. Lớp này được thiết kế cho một meta-path, trong khi đề án cần đi mọi meta-path của một tập. Vì vậy đề án tự cài đặt mô hình này để dùng chung dữ liệu đầu vào, phép chia và phần đánh giá với HAN.
 
 \subsection*{3.3.4. Mô hình cơ sở}
 \addcontentsline{toc}{subsection}{3.3.4. Mô hình cơ sở}
 
-GAT: Như đã nêu ở Mục 2.5.3, GAT chạy trên đồ thị gồm mọi quan hệ của HIN và không dùng meta-path. Vì đồ thị chứa mọi cạnh huấn luyện nên khi tính điểm một cạnh huấn luyện $(u, p)$, các thông điệp của GAT có thể đi qua chính cạnh đó. Trong khi đó một cạnh thử nghiệm không bao giờ nằm trong đồ thị. Nếu được huấn luyện như vậy, GAT học cách dựa vào chính cạnh cần dự đoán và bị overfitting chỉ sau vài epoch. Vì vậy mỗi bước huấn luyện bỏ khỏi đồ thị các cạnh dương của chính bước đó. Trong HAN, các cạnh này vẫn nằm trong đồ thị (Mục 3.3.2). Phần xác thực và thử nghiệm dùng toàn bộ đồ thị huấn luyện. Đề cương dự kiến dùng GAT với hàm \texttt{to\_hetero} của thư viện PyTorch Geometric. Hàm này tạo một bộ trọng số riêng cho mỗi loại quan hệ, tức biến GAT thành một mô hình dị thể. Đề án giữ GAT không phân biệt loại nút vì mô hình cơ sở này dùng để cho biết một mô hình đồng nhất trên toàn bộ đồ thị đạt được đến đâu khi không có meta-path.
+GAT: Như đã nêu ở Mục 2.6.3, GAT chạy trên đồ thị gồm mọi quan hệ của HIN và không dùng meta-path. Vì đồ thị chứa mọi cạnh huấn luyện nên khi tính điểm một cạnh huấn luyện $(u, p)$, các thông điệp của GAT có thể đi qua chính cạnh đó. Trong khi đó một cạnh thử nghiệm không bao giờ nằm trong đồ thị. Nếu được huấn luyện như vậy, GAT học cách dựa vào chính cạnh cần dự đoán và bị overfitting chỉ sau vài epoch. Vì vậy mỗi bước huấn luyện bỏ khỏi đồ thị các cạnh dương của chính bước đó. Trong HAN, các cạnh này vẫn nằm trong đồ thị (Mục 3.3.2). Phần xác thực và thử nghiệm dùng toàn bộ đồ thị huấn luyện. Đề cương dự kiến dùng GAT với hàm \texttt{to\_hetero} của thư viện PyTorch Geometric. Hàm này tạo một bộ trọng số riêng cho mỗi loại quan hệ, tức biến GAT thành một mô hình dị thể. Đề án giữ GAT không phân biệt loại nút vì mô hình cơ sở này dùng để cho biết một mô hình đồng nhất trên toàn bộ đồ thị đạt được đến đâu khi không có meta-path.
 
 \clearpage
 
@@ -1386,15 +1434,15 @@ Mục này trình bày các tập meta-path được so sánh, thiết lập c�
 \subsection*{4.3.1. Các tập meta-path}
 \addcontentsline{toc}{subsection}{4.3.1. Các tập meta-path}
 
-Đề án so sánh \val{v3-nsets-srch} tập tự động với \val{v3-nsets-man} tập thủ công, tổng cộng \val{v3-nsets} tập meta-path (Bảng \ref{tab:sets}). Mỗi meta-path được viết từ sản phẩm đi ra và đại diện cho cả meta-path ngược tương ứng (Mục 3.2.2). Chẳng hạn PUP nối hai sản phẩm được cùng một người dùng nhận xét.
+Đề án so sánh \val{v3-nsets-srch} tập tự động với \val{v3-nsets-man} tập thủ công, tổng cộng \val{v3-nsets} tập meta-path (Bảng \ref{tab:sets}). Mỗi meta-path được viết từ sản phẩm đi ra và đại diện cho cả meta-path ngược tương ứng (Mục 3.2.1). Chẳng hạn PUP nối hai sản phẩm được cùng một người dùng nhận xét.
 
-Các tập tự động: Sáu tập tự động gồm \texttt{a1}, \texttt{a2} và \texttt{c} cho mỗi kích thước 4 và 6 meta-path (Mục 3.2.3). Với 4 meta-path, quy tắc một sai số chuẩn chỉ giữ lại \val{search-window-4} tập là \texttt{a1} và \texttt{a2}. Với 6 meta-path, quy tắc này giữ lại \val{search-window-6} tập gần như giống nhau nên đề án chỉ lấy hai tập có tổng số bước nhỏ nhất. Ở cả hai kích thước, tập \texttt{c} là tập đồng thuận của phép bỏ phiếu.
+Các tập tự động: Sáu tập tự động gồm \texttt{a1}, \texttt{a2} và \texttt{c} cho mỗi kích thước 4 và 6 meta-path (Mục 3.2.2). Với 4 meta-path, quy tắc một sai số chuẩn chỉ giữ lại \val{search-window-4} tập là \texttt{a1} và \texttt{a2}. Với 6 meta-path, quy tắc này giữ lại \val{search-window-6} tập gần như giống nhau nên đề án chỉ lấy hai tập có tổng số bước nhỏ nhất. Ở cả hai kích thước, tập \texttt{c} là tập đồng thuận của phép bỏ phiếu.
 
 Các tập thủ công: Sáu tập thủ công gồm \val{v3-man-list}. Số trong tên chỉ là nhãn chứ không phải số meta-path của tập. Phần lớn các tập này được thiết kế theo bốn nguyên tắc nêu rõ nhằm mô phỏng cách một chuyên gia lựa chọn meta-path. Thứ nhất, mỗi loại liên kết giữa các sản phẩm sẽ có một meta-path: mua kèm (PP), đồng nhận xét (PUP) và cùng danh mục (PCP). Thứ hai, meta-path ngắn sẽ được ưu tiên. Thứ ba, các meta-path gần rỗng (Mục 4.2.3) cần được tránh nên PCCCP được dùng thay cho PCCP. Thứ tư, hai tập chính M5 và M6 có cùng số meta-path với các tập tự động. Mỗi tập trong \val{v3-man-other-n} tập còn lại thử một ý tưởng, chẳng hạn chỉ dùng hành vi tiêu dùng (M3) hoặc mọi meta-path dài tối đa hai bước (M7). Riêng M7 không cần kiến thức chuyên môn. Các tập thủ công vì thế có kích thước đa dạng từ \val{v3-size-min} đến \val{v3-size-max} meta-path.
 
 Hai tập thủ công khác: Mã nguồn còn hai tập thủ công M1 và M4 được thiết kế cùng lúc với các tập trên. M1 (\texttt{\val{set-m1}}) gồm một meta-path hành vi và một meta-path nội dung. M4 (\texttt{\val{set-m4}}) chỉ gồm meta-path danh mục. M1 là tập duy nhất có hai meta-path. M4 là tập duy nhất không có meta-path nào qua người dùng nên metapath2vec không huấn luyện được vectơ nhúng người dùng trên tập này (Mục 3.3.3). Sau khi đã có kết quả seed 1, phép so sánh được thu hẹp bằng cách bỏ hai tập này. Chúng chỉ được chạy với seed 1. Với seed này, HAN đạt Hit@10 lấy mẫu \val{han-m1-hit-s1} với M1 và \val{han-m4-hit-s1} với M4, so với khoảng \val{v3-han-hit-min}--\val{v3-han-hit-max} của \val{v3-nsets} tập (trung bình ba seed). metapath2vec đạt \valt{mtv-m1-hit-s1} với M1 và chỉ \val{mtv-m4-hit-s1} với M4. Vì vậy, đưa hai tập này vào so sánh sẽ làm trung bình Hit@10 của nhóm thủ công thấp đi trong cả hai mô hình. Phép so sánh các tập có cùng số meta-path không dùng chúng.
 
-Các tập thủ công được cố định trước khi có bất kỳ kết quả tìm kiếm tự động hay mô hình nào trên dữ liệu đã làm sạch. Tuy nhiên, khi đó đề án đã có một số kết quả của LMSPS và HAN trên dữ liệu chưa làm sạch. Các kết quả này có ảnh hưởng đến thiết kế, chẳng hạn M8 dùng các meta-path dài qua người dùng mà những lần tìm kiếm đó ưa thích. Các tập tự động được cố định trước mọi lần chạy HAN trên dữ liệu đã làm sạch. Cả \val{v3-distinct-paths} meta-path khác nhau trong \val{v3-nsets} tập đều nằm trong \val{search-cands} ứng viên nên việc tìm kiếm đã có thể chọn bất kỳ meta-path nào trong số đó. Tìm kiếm tự động chỉ được chạy với $M = 4$ và $M = 6$ meta-path, mỗi kích thước \val{search-runs} lần (Mục 3.2.3). Vì vậy, M2 và M3 với \val{v3-size-min} meta-path không có tập tự động nào cùng số meta-path nên chỉ được báo cáo để tham khảo. Các tập thủ công có số meta-path khác nhau vì chúng được thiết kế để thử nhiều ý tưởng khác nhau.
+Các tập thủ công được cố định trước khi có bất kỳ kết quả tìm kiếm tự động hay mô hình nào trên dữ liệu đã làm sạch. Tuy nhiên, khi đó đề án đã có một số kết quả của LMSPS và HAN trên dữ liệu chưa làm sạch. Các kết quả này có ảnh hưởng đến thiết kế, chẳng hạn M8 dùng các meta-path dài qua người dùng mà những lần tìm kiếm đó ưa thích. Các tập tự động được cố định trước mọi lần chạy HAN trên dữ liệu đã làm sạch. Cả \val{v3-distinct-paths} meta-path khác nhau trong \val{v3-nsets} tập đều nằm trong \val{search-cands} ứng viên nên việc tìm kiếm đã có thể chọn bất kỳ meta-path nào trong số đó. Tìm kiếm tự động chỉ được chạy với $M = 4$ và $M = 6$ meta-path, mỗi kích thước \val{search-runs} lần (Mục 3.2.2). Vì vậy, M2 và M3 với \val{v3-size-min} meta-path không có tập tự động nào cùng số meta-path nên chỉ được báo cáo để tham khảo. Các tập thủ công có số meta-path khác nhau vì chúng được thiết kế để thử nhiều ý tưởng khác nhau.
 
 \begin{table}[!htbp]
 \centering
@@ -1670,7 +1718,7 @@ Lý do thứ nhất: Các meta-path gần rỗng mang thông tin riêng trong su
 
 Lý do thứ hai: Super-net và HAN tổng hợp láng giềng theo hai cách khác nhau. Super-net lấy trung bình đặc trưng trên mọi điểm cuối của một meta-path, trong khi HAN chỉ chú ý trên \val{han-set-topk} láng giềng được chọn. Với một meta-path dày đặc, việc lấy trung bình trên rất nhiều sản phẩm có thể làm mờ các khác biệt nên LMSPS tận dụng meta-path này ít hơn HAN.
 
-Ngoài hai lý do trên, việc một super-net đánh giá chưa đúng các ứng viên còn là một vấn đề đã biết trong lĩnh vực tìm kiếm kiến trúc mạng nơ-ron \cite{chu2021fairnas}.
+Kết quả này cũng khớp với hạn chế của super-net đã nêu ở Mục 2.3.3.
 
 Cách đo: Hình \ref{fig:path_weights} so sánh mức ưa thích của tìm kiếm tự động đối với từng meta-path với trọng số mà HAN gán cho meta-path đó. Mức ưa thích là hạng $\alpha$ trung bình qua các lần chạy của cả hai kích thước 4 và 6. Trọng số là giá trị $\beta$ trung bình trên các tập chứa meta-path đó với seed 1, tính theo bội số của mức chia đều. Meta-path có $\beta$ gốc dưới \val{weight-drop} được xem là bị HAN loại.
 
@@ -1907,7 +1955,7 @@ Các kết luận trên có những giới hạn sau:
     \item Thiết lập thực nghiệm: Mọi tập meta-path dùng chung một cấu hình không được tinh chỉnh. Kết quả của HAN phụ thuộc vào giai đoạn khởi động của trọng số meta-path. Với giai đoạn khởi động ngắn hơn, cả ba tập tự động với 6 meta-path lại cao hơn M6 trong một phép kiểm tra chỉ dùng một seed (Mục 4.4.8). Việc huấn luyện HAN cũng chưa hội tụ hẳn. Quy tắc dừng sớm ở Mục 4.3.2 xét mức cải thiện của từng epoch nên các mức cải thiện nhỏ hơn ngưỡng vẫn có thể cộng dồn. Trong mười epoch cuối, BPR xác thực của HAN còn giảm tới \val{v3-han-gain-max}, riêng với các tập tự động thì nhiều nhất là \val{v3-searched-gain-max}. Vì vậy kết quả có thể thay đổi nếu huấn luyện lâu hơn.
     \item Thiết kế phép so sánh: Đề án chỉ so sánh tìm kiếm tự động với thiết kế thủ công nên những cách chọn tập khác có thể cho kết quả tương đương. Tìm kiếm tự động chỉ được chạy ở hai kích thước tập nên phép so sánh ở cùng số meta-path chỉ có $M = 4$ và $M = 6$. Với 6 meta-path, nhóm thủ công chỉ có một tập là M6 nên kết quả ở kích thước này phụ thuộc nhiều vào tập đó. Các tập và độ đo chính được cố định từ trước, nhưng phép so sánh được thu hẹp còn \val{v3-nsets} tập sau khi đã có kết quả seed 1 (Mục 4.3.1 và 4.3.3). Mọi tập thủ công có 4 hoặc 6 meta-path đều được giữ lại.
 
-    \item Tìm kiếm tự động và các tập thủ công: Mỗi lần chạy tìm kiếm nhỏ hơn so với thiết lập trong công bố gốc của LMSPS (Bảng \ref{tab:lmsps_changes}). Các lần chạy đồng thuận với nhau hơn mức ngẫu nhiên nhưng không nhiều (Mục 3.2.3) nên một phép tìm kiếm lớn hơn có thể chọn các tập khác. Sản phẩm cũng chỉ được nối với các danh mục lá (Mục 4.2.3). Nếu nối thêm các danh mục cha ở mọi cấp thì các đồ thị meta-path và lựa chọn của tìm kiếm có thể khác. Phần lớn các tập thủ công được thiết kế theo các nguyên tắc nhằm mô phỏng một chuyên gia, nhưng một chuyên gia thực sự có thể chọn các tập khác. Các tập này cũng được thiết kế sau khi đã có một số kết quả trên dữ liệu chưa làm sạch (Mục 4.3.1).
+    \item Tìm kiếm tự động và các tập thủ công: Mỗi lần chạy tìm kiếm nhỏ hơn so với thiết lập trong công bố gốc của LMSPS (Bảng \ref{tab:lmsps_changes}). Các lần chạy đồng thuận với nhau hơn mức ngẫu nhiên nhưng không nhiều (Mục 3.2.2) nên một phép tìm kiếm lớn hơn có thể chọn các tập khác. Sản phẩm cũng chỉ được nối với các danh mục lá (Mục 4.2.3). Nếu nối thêm các danh mục cha ở mọi cấp thì các đồ thị meta-path và lựa chọn của tìm kiếm có thể khác. Phần lớn các tập thủ công được thiết kế theo các nguyên tắc nhằm mô phỏng một chuyên gia, nhưng một chuyên gia thực sự có thể chọn các tập khác. Các tập này cũng được thiết kế sau khi đã có một số kết quả trên dữ liệu chưa làm sạch (Mục 4.3.1).
 
     \item Ứng dụng: Ứng dụng phục vụ kết quả của một lần huấn luyện trên bản dữ liệu từ năm \val{review-year-first} đến năm \val{review-year-last} nên chỉ gợi ý được cho những người dùng và sản phẩm có trong bản dữ liệu đó. Đề án có đề xuất huấn luyện lại định kỳ theo từng lô mới trên các nhận xét của một khoảng thời gian gần nhất để đưa người dùng, sản phẩm và nhận xét mới vào. Quy trình này chưa được cài đặt (Mục 4.5.3).
 \end{itemize}
