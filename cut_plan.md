@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 93 pages, counting every page, covers and CV included (25 December 2026, with the shorter Bảng 3.1 and Hình 3.2).
+- **Now:** 91 pages, counting every page, covers and CV included (27 December 2026, with the new 4.4.5 and the shorter 4.1, 4.3.4 and 4.4).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for the new app screenshots and for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## The steps
@@ -12,17 +12,17 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 90 |
-| 2 | 4.5 | Describe the app in fewer words | 2 | 88 |
-| 3 | 4.1, 4.3, 4.4 | Cut text that is told twice or only describes files and scripts | 3 | 85 |
+| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 88 |
+| 2 | 4.5 | Describe the app in fewer words | 2 | 86 |
+| 3 | 4.3.1, 4.4.7 | Shorten two long explanations | 1 | 85 |
 | 4 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.3 | 1 | 84 |
 | 5 | Chapter 5 | Shorten the list of goals and the points about the app | 1 | 83 |
 | 6 | Chapter 1 | Shorten 1.5 and two opening paragraphs | 1 | 82 |
 | 7 | Chapter 2 | Shorten the general background in 2.1 | 1 | 81 |
 
 - **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 and 2 give 88 pages.
-- The steps don't depend on each other. If only one is used, step 3 saves 2 pages instead of 3. The others save the same.
+- **To be comfortable:** steps 1 and 2 give 86 pages.
+- The steps don't depend on each other. If only one is used, step 3 saves no page. The others save the same.
 - Steps 6 and 7 come last because Chapters 1 and 2 have already been reviewed.
 - No step changes a main result, a formula or a conclusion. Steps 2 to 7 only leave out details and repeated text.
 - **Easy extra page:** after step 7, the last page of Chapter 2 has only 7 lines. Cutting that many more lines in the chapter saves another page.
@@ -36,7 +36,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the main comparison) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its tables and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 5 pages. The whole file then has 95 pages, and 93 after step 2.
+- The appendix has 5 pages. The whole file then has 93 pages, and 91 after step 2.
 
 ### Step 2. The app (4.5)
 
@@ -45,12 +45,11 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Best moment:** together with the new screenshots, because this text has to change then anyway.
 - **Watch:** the abbreviation API is no longer used, so its row has to leave the list of abbreviations.
 
-### Step 3. Repeated and technical text in 4.1, 4.3 and 4.4
+### Step 3. Two long explanations in 4.3.1 and 4.4.7
 
-- **Told twice:** the summary at the end of 4.4.8 (5.1 says the same), the paragraph in 4.4.4 that repeats the results of 4.4.2, and the averages of all 12 sets in 4.4.2 (they are also in Bảng 4.7 and 4.8).
-- **Too technical:** the list of CSV files in 4.1 and the way the scripts start the runs in 4.3.4.
 - **Shorter:** the paragraph about M1 and M4 in 4.3.1 and the explanation of the two rankings in 4.4.7.
-- **Watch:** keep the sentence that M1 and M4 were dropped after the seed 1 results. Without it, the report would hide a choice that the council may ask about. Also keep the two sentences in 4.3.4 about the `.bat` files and the unchanged training code, because 3.3.1 and 4.3.3 point to them.
+- **Already done on 27 December:** the file lists in 4.1, the scripts in 4.3.4 and the main results that 4.4.4 and 4.4.8 told again.
+- **Watch:** keep the sentence that M1 and M4 were dropped after the seed 1 results. Without it, the report would hide a choice that the council may ask about.
 
 ### Step 4. Chapter 3
 
@@ -104,7 +103,7 @@ Smaller letters, smaller margins or smaller line spacing in the main text are no
 
 These are the texts that were tested. Each entry gives the section and the first words of the old paragraph.
 
-**If a paragraph has been edited after 25 December, shorten the new version instead of pasting the text below.** Otherwise the edits from the review would be lost.
+**If a paragraph has been edited after 27 December, shorten the new version instead of pasting the text below.** Otherwise the edits from the review would be lost.
 
 ### Texts for step 1
 
@@ -238,81 +237,17 @@ gian \cite{ji2023leakage, meng2020splitting}. Đề án mới đề xuất chứ
 
 ### Texts for step 3
 
-**4.1:** replace “Mỗi bản ghi mô tả một sản phẩm.…” with:
-
-```latex
-Mỗi bản ghi mô tả một sản phẩm. Bảng \ref{tab:raw_fields} tóm tắt các phần của bản ghi và cách đề án
-dùng từng phần để dựng HIN ở Mục 2.2.
-```
-
-**4.1:** replace “Chương trình trích xuất tệp thô, làm sạch…” with:
-
-```latex
-Chương trình trích xuất tệp thô, làm sạch dữ liệu theo các bước sẽ được trình bày ở Mục 4.2 rồi ghi
-kết quả thành các bảng cho sản phẩm, người dùng, nhận xét, quan hệ mua kèm, danh mục và các ấn bản
-đã được gộp. Các bảng này được chuyển thành các tệp nút và tệp cạnh của đồ thị theo định dạng của bộ
-đánh giá chuẩn cho đồ thị dị thể của Lv và cộng sự \cite{lv2021hgb}, vốn là định dạng mà mã nguồn
-gốc của LMSPS đọc được.
-```
-
-**4.1:** delete the list of CSV files (from `{\raggedright` to `\end{itemize}\par}`) and the paragraph after it, “Bảng cuối cùng ghi lại các ấn bản…”.
-
 **4.3.1:** replace “Hai tập thủ công khác: Mã nguồn còn…” with:
 
 ```latex
 Hai tập thủ công khác: Mã nguồn còn hai tập thủ công M1 (\texttt{\val{set-m1}}) và M4
-(\texttt{\val{set-m4}}) được thiết kế cùng lúc với các tập trên. Sau khi đã có kết quả seed 1, phép
-so sánh được thu hẹp bằng cách bỏ hai tập này nên chúng chỉ được chạy với seed 1. HAN đạt Hit@10 lấy
-mẫu \val{han-m1-hit-s1} với M1 và \val{han-m4-hit-s1} với M4, so với khoảng
-\val{v3-han-hit-min}--\val{v3-han-hit-max} của \val{v3-nsets} tập. Vì vậy, đưa hai tập này vào so
-sánh sẽ làm trung bình Hit@10 của nhóm thủ công thấp đi. Phép so sánh các tập có cùng số meta-path
-không dùng chúng.
-```
-
-**4.3.4:** replace “Mọi lần chạy dùng một GPU NVIDIA ……” with:
-
-```latex
-Mọi lần chạy dùng một GPU NVIDIA \val{env-gpu} (\val{env-gpu-mem}~GB) chạy Windows với Python
-\val{env-python}, PyTorch \val{env-torch} cho CUDA \val{env-cuda} và NumPy \val{env-numpy}. Phần tìm
-kiếm tự động còn dùng thư viện Deep Graph Library \val{env-dgl} cho bước lan truyền đặc trưng, vốn
-chỉ chạy một lần và không dùng GPU. Mỗi bộ mã nguồn có các tệp lệnh \texttt{.bat} để chạy các giai
-đoạn theo thứ tự.
-```
-
-**4.3.4:** replace “Giai đoạn seed bổ sung của tệp lệnh…” with:
-
-```latex
-Toàn bộ \val{v3-runs-total} lần chạy được báo cáo của HAN và metapath2vec mất khoảng
-\val{v3-models-hours} giờ GPU: \val{v3-han-hours} giờ cho \val{v3-han-runs} lần chạy HAN và
-\val{v3-mtv-hours} giờ cho \val{v3-mtv-runs} lần chạy metapath2vec. Các kết quả đến từ commit
-\texttt{\val{repo-lmsps-commit}} của bộ mã nguồn LMSPS và commit \texttt{\val{v3-repo-han-commit}}
-của bộ mã nguồn HAN. Mã huấn luyện của bộ mã nguồn HAN không đổi kể từ commit
-\texttt{\val{repo-han-commit}} của các lần chạy đầu tiên.
-```
-
-**4.3.4:** replace “Phần tìm kiếm tự động chạy ở chế…” with:
-
-```latex
-Phần tìm kiếm tự động chạy ở chế độ buộc các kernel GPU luôn cho cùng một kết quả với cùng một đầu
-vào nên seed quyết định hoàn toàn một lần chạy. Việc huấn luyện HAN không lặp lại chính xác đến từng
-phần trên GPU nhưng khác biệt rất nhỏ.
-```
-
-**4.4.2:** replace “Trung bình cả … tập, để tham khảo:…” with:
-
-```latex
-Trung bình cả \val{v3-nsets} tập, để tham khảo: Trong HAN, số meta-path ảnh hưởng mạnh đến kết quả:
-cả \val{v3-han-6-nsets} tập $M = 6$ meta-path đều cao hơn mọi tập còn lại (Hình \ref{fig:sets_hit}).
-Nhóm tự động có ba tập như vậy còn nhóm thủ công chỉ có M6. Vì vậy trung bình trên cả
-\val{v3-nsets-man} tập của mỗi nhóm ở Bảng \ref{tab:main} và Bảng \ref{tab:main_mtv} trộn lẫn số
-meta-path với cách chọn các meta-path nên chỉ để tham khảo.
-```
-
-**4.4.4:** replace “Với chi phí này và ở cùng số…” with:
-
-```latex
-Bảng \ref{tab:cost} đặt chi phí này cạnh kết quả của HAN. Theo độ đo chính, các tập tự động đến gần
-nhưng chưa cao hơn các tập thủ công có cùng số meta-path, dù dùng HAN hay metapath2vec (Mục 4.4.2).
+(\texttt{\val{set-m4}}) được thiết kế cùng lúc với các tập trên. M1 là tập duy nhất chỉ có hai
+meta-path. M4 là tập duy nhất không có meta-path nào qua người dùng nên metapath2vec không học được
+vectơ nhúng người dùng (Mục 3.3.3). Sau khi đã có kết quả seed 1, phép so sánh được thu hẹp bằng
+cách bỏ hai tập này nên chúng chỉ được chạy với seed 1. HAN đạt Hit@10 lấy mẫu \val{han-m1-hit-s1}
+với M1 và \val{han-m4-hit-s1} với M4, so với khoảng \val{v3-han-hit-min}--\val{v3-han-hit-max} của
+\val{v3-nsets} tập. Vì vậy, đưa hai tập này vào so sánh sẽ làm trung bình Hit@10 của nhóm thủ công
+thấp đi trong cả hai mô hình. Phép so sánh các tập có cùng số meta-path không dùng chúng.
 ```
 
 **4.4.7:** replace “Danh sách gợi ý: Hai mô hình cũng…” with:
@@ -339,13 +274,6 @@ người dùng thử nghiệm (hệ số \valt{v3-mtv-distinct-fhit-rho} ở see
 với kết quả xếp hạng toàn bộ ở Mục 4.4.2. Đây là loại khác biệt giữa xếp hạng lấy mẫu và xếp hạng
 toàn bộ mà Krichene và Rendle đã cảnh báo \cite{krichene2022sampled}. Các hệ số trên chỉ gợi ý một
 cách giải thích chứ không phải kết quả của một phép kiểm tra riêng.
-```
-
-**4.4.8:** replace “Tóm tắt: Ở cùng số meta-path, HAN+LMSPS thấp…” with:
-
-```latex
-Tóm tắt: Theo độ đo chính, các tập tự động đến gần nhưng chưa cao hơn các tập thủ công có cùng số
-meta-path trong cả hai mô hình. Chương 5 sẽ tổng hợp các kết quả và trả lời câu hỏi nghiên cứu.
 ```
 
 ### Texts for step 4
