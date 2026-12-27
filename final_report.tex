@@ -554,7 +554,6 @@ Tôi là người đề xuất đề tài, các phương pháp nền tảng và 
 
 \noindent
 \begin{tabular}{@{}p{\dimexpr\textwidth-2.5em\relax}@{}>{\raggedleft\arraybackslash}p{2.5em}@{}}
-Bảng \ref{tab:search_methods}: Các cách tìm kiếm meta-path tự động. & \pageref{tab:search_methods} \\
 Bảng \ref{tab:lmsps_changes}: Các thay đổi so với LMSPS gốc và lý do. & \pageref{tab:lmsps_changes} \\
 Bảng \ref{tab:model_changes}: Các thay đổi so với HAN và metapath2vec gốc cùng lý do. & \pageref{tab:model_changes} \\
 Bảng \ref{tab:raw_fields}: Các phần của một bản ghi Amazon-Meta và cách đề án sử dụng. & \pageref{tab:raw_fields} \\
@@ -798,37 +797,10 @@ Việc định nghĩa rõ ràng cấu trúc HIN và các meta-path là cơ sở 
 
 \section*{2.3. Phương pháp tìm kiếm meta-path tự động LMSPS}
 \addcontentsline{toc}{section}{2.3. Phương pháp tìm kiếm meta-path tự động LMSPS}
-\subsection*{2.3.1. Các cách tìm kiếm meta-path tự động}
-\addcontentsline{toc}{subsection}{2.3.1. Các cách tìm kiếm meta-path tự động}
+HAN (Mục 2.4) và metapath2vec (Mục 2.5) cần một tập meta-path cho trước. Đề án dùng LMSPS để tìm tập này một cách tự động vì phương pháp này không cần huấn luyện mô hình gợi ý nhiều lần (Mục 1.2.4).
 
-Các mô hình dùng meta-path như HAN (Mục 2.4) và metapath2vec (Mục 2.5) cần các meta-path cho trước. Các phương pháp ở Mục 1.2.3 tìm meta-path một cách tự động nhưng khác nhau về kết quả và về cách đánh giá các ứng viên. Bảng \ref{tab:search_methods} tóm tắt những điểm khác nhau này.
-
-\begin{table}[!htb]
-\centering
-\caption{Các cách tìm kiếm meta-path tự động.}
-\label{tab:search_methods}
-{\setstretch{1}\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}X|}
-    \hline
-    \textbf{Cách tìm} & \textbf{Kết quả} & \textbf{Cách đánh giá ứng viên} \\
-    \hline
-    Truy vấn top-$k$ meta-path \cite{zhu2020topk} & $k$ meta-path giữa hai nút cho trước & Hàm đánh giá theo tần suất và độ hiếm \\
-    \hline
-    Thuật toán di truyền \cite{han2020genetic} & Các cấu trúc phức tạp hơn meta-path cho bài toán gợi ý & Huấn luyện mô hình gợi ý cho ứng viên triển vọng \\
-    \hline
-    Tìm kiếm khả vi \cite{ding2021diffmg} & Các cấu trúc phức tạp hơn meta-path cho từng bài toán & Tham số kiến trúc của một super-net \\
-    \hline
-    Học tăng cường (RMS) \cite{ning2022automatic} & Một tập meta-path cho mô hình gợi ý & Kết quả của mô hình gợi ý được huấn luyện nhiều lần \\
-    \hline
-    Lấy mẫu lũy tiến (LMSPS) \cite{li2024longrange} & Một tập $M$ meta-path cho một loại nút & Hàm mất mát xác thực của một super-net \\
-    \hline
-\end{tabularx}}
-\end{table}
-
-HAN là mô hình chính của đề án và cần một tập meta-path cho một loại nút. Trong bảng, chỉ học tăng cường và lấy mẫu lũy tiến cho kết quả dạng này. RMS đánh giá mỗi tập bằng chính mô hình gợi ý nên phải huấn luyện mô hình này nhiều lần \cite{ning2022automatic}. LMSPS chỉ huấn luyện một super-net rồi dùng mạng này để đánh giá các tập \cite{li2024longrange}. Vì vậy đề án chọn LMSPS.
-
-\subsection*{2.3.2. Super-net và lấy mẫu lũy tiến}
-\addcontentsline{toc}{subsection}{2.3.2. Super-net và lấy mẫu lũy tiến}
+\subsection*{2.3.1. Super-net và lấy mẫu lũy tiến}
+\addcontentsline{toc}{subsection}{2.3.1. Super-net và lấy mẫu lũy tiến}
 
 LMSPS chọn một tập gồm $M$ meta-path từ $K$ meta-path ứng viên liên quan đến loại nút đích \cite{li2024longrange}. Đề án gọi $M$ là kích thước của tập. Khi tìm kiếm, phương pháp này huấn luyện một super-net chứa mọi ứng viên để chọn ra tập meta-path.
 
@@ -846,7 +818,7 @@ Super-net gán cho mỗi ứng viên $\Phi_k$ một tham số kiến trúc $\alp
   q_k = \frac{\exp\bigl[(\alpha_k + g_k)/\tau\bigr]}{\sum_{j=1}^{K} \exp\bigl[(\alpha_j + g_j)/\tau\bigr]}
   \label{eq:lmsps_strength}
 \end{equation}
-trong đó $g_k = -\log(-\log U)$ là nhiễu Gumbel với $U$ được lấy ngẫu nhiên đều trong khoảng $(0, 1)$ và $\tau$ là nhiệt độ điều khiển mức làm mềm của phép chọn.
+trong đó $g_k = -\log(-\log U)$ là nhiễu Gumbel với $U$ được lấy ngẫu nhiên đều trong khoảng $(0, 1)$ và $\tau$ là nhiệt độ. Khi $\tau$ giảm, độ mạnh tập trung vào ít meta-path hơn.
 
 Để giảm chi phí, LMSPS dùng thuật toán lấy mẫu lũy tiến (Hình \ref{fig:lmsps_sampling}). Ở mỗi epoch phương pháp này chỉ giữ lại một nhóm ứng viên gồm $\lceil \lambda (K - V) \rceil + V$ meta-path có độ mạnh lớn nhất, trong đó hệ số $\lambda$ giảm dần từ 1 về 0 theo số epoch. Nhờ vậy nhóm ứng viên thu hẹp dần từ $K$ còn $V$ meta-path. Ở mỗi lần lặp, super-net lấy ngẫu nhiên đều $M$ meta-path từ nhóm ứng viên hiện tại rồi kết hợp chúng \cite{li2024longrange}:
 
@@ -875,8 +847,8 @@ trong đó $\mathcal{L}_{\mathrm{train}}$ và $\mathcal{L}_{\mathrm{val}}$ là h
 
 Khi quá trình lấy mẫu lũy tiến kết thúc, nhóm ứng viên cuối còn $V$ meta-path. Vì các meta-path có thể trùng lặp thông tin hoặc gây nhiễu cho nhau nên $M$ meta-path có độ mạnh lớn nhất chưa chắc tạo thành tập tốt nhất. Do đó LMSPS đánh giá từng tập thay vì từng meta-path. Phương pháp này lấy mẫu 200 tập gồm $M$ meta-path từ nhóm ứng viên cuối với xác suất theo độ mạnh rồi chọn tập có hàm mất mát xác thực nhỏ nhất \cite{li2024longrange}. Trong công bố gốc, mạng của LMSPS sau đó được huấn luyện lại với tập này.
 
-\subsection*{2.3.3. Hạn chế và cách sử dụng trong đề án}
-\addcontentsline{toc}{subsection}{2.3.3. Hạn chế và cách sử dụng trong đề án}
+\subsection*{2.3.2. Hạn chế và cách sử dụng trong đề án}
+\addcontentsline{toc}{subsection}{2.3.2. Hạn chế và cách sử dụng trong đề án}
 
 LMSPS đánh giá các tập bằng super-net chứ không phải bằng mô hình sẽ dùng chúng. Cách này giúp giảm chi phí nhưng super-net có thể đánh giá chưa đúng các ứng viên, một vấn đề đã biết trong lĩnh vực tìm kiếm kiến trúc mạng nơ-ron \cite{chu2021fairnas}. Ngoài ra, thực nghiệm của Ning và cộng sự cho thấy tập meta-path tốt nhất cho một mô hình gợi ý có thể không phù hợp với một mô hình khác \cite{ning2022automatic}. Vì vậy các tập do LMSPS chọn cần được kiểm chứng bằng chính mô hình sẽ dùng chúng.
 
@@ -1061,7 +1033,7 @@ trong đó $\alpha^{k}_{ij}$ là hệ số chú ý của cơ chế thứ $k$ và
 \subsection*{2.6.3. Đặc điểm và cách sử dụng trong đề án}
 \addcontentsline{toc}{subsection}{2.6.3. Đặc điểm và cách sử dụng trong đề án}
 
-Các tác giả nêu ba ưu điểm chính của tầng chú ý đồ thị \cite{velickovic2018graph}. Thứ nhất, tầng này hiệu quả về tính toán vì phép chú ý có thể được tính song song trên mọi cạnh và đặc trưng đầu ra có thể được tính song song trên mọi nút. Thứ hai, GAT có thể gán mức độ quan trọng khác nhau cho các nút trong cùng một tập láng giềng, điều mà mạng tích chập đồ thị không làm được. Các trọng số chú ý cũng giúp diễn giải mô hình. Thứ ba, cơ chế chú ý được dùng chung cho mọi cạnh và không cần biết trước toàn bộ cấu trúc đồ thị nên mô hình áp dụng được cho học quy nạp kể cả trên những đồ thị chưa xuất hiện khi huấn luyện.
+Các tác giả nêu ba ưu điểm chính của tầng chú ý đồ thị \cite{velickovic2018graph}. Phép chú ý có thể được tính song song trên mọi cạnh. GAT có thể gán mức độ quan trọng khác nhau cho các nút trong cùng một tập láng giềng. Mô hình cũng áp dụng được cho những đồ thị chưa xuất hiện khi huấn luyện.
 
 Trong đề án, GAT là mô hình cơ sở không dùng meta-path. Mô hình chạy trên một đồ thị gồm mọi quan hệ của HIN: mua kèm, sản phẩm thuộc danh mục lá, cha và con giữa các danh mục, cùng các nhận xét tích cực trong tập huấn luyện. Mô hình bỏ qua loại nút, ngoại trừ một phép chiếu đặc trưng đầu vào riêng cho từng loại nút. Vectơ của người dùng và của sản phẩm cùng được tạo ra từ mạng này và được huấn luyện bằng hàm mất mát BPR \cite{rendle2009bpr}. Cách dùng này khác với thực nghiệm trong bài báo gốc của HAN, nơi GAT được chạy trên đồ thị của từng meta-path và kết quả tốt nhất được báo cáo \cite{wang2019heterogeneous}. Kết quả của GAT cho biết một mô hình học trực tiếp trên toàn bộ đồ thị đạt được đến đâu khi không dùng meta-path. Chi tiết sẽ được trình bày rõ hơn ở Chương 3.
 
@@ -1711,7 +1683,7 @@ Lý do thứ nhất: Các meta-path gần rỗng mang thông tin riêng trong su
 
 Lý do thứ hai: Super-net và HAN tổng hợp láng giềng theo hai cách khác nhau. Super-net lấy trung bình đặc trưng trên mọi điểm cuối của một meta-path, trong khi HAN chỉ chú ý trên \val{han-set-topk} láng giềng được chọn. Với một meta-path dày đặc, việc lấy trung bình trên rất nhiều sản phẩm có thể làm mờ các khác biệt nên LMSPS tận dụng meta-path này ít hơn HAN.
 
-Kết quả này cũng khớp với hạn chế của super-net đã nêu ở Mục 2.3.3.
+Kết quả này cũng khớp với hạn chế của super-net đã nêu ở Mục 2.3.2.
 
 Cách đo: Hình \ref{fig:path_weights} so sánh mức ưa thích của tìm kiếm tự động đối với từng meta-path với trọng số mà HAN gán cho meta-path đó. Mức ưa thích là hạng $\alpha$ trung bình qua các lần chạy của cả hai kích thước 4 và 6. Trọng số là giá trị $\beta$ trung bình trên các tập chứa meta-path đó với seed 1, tính theo bội số của mức chia đều. Meta-path có $\beta$ gốc dưới \val{weight-drop} được xem là bị HAN loại.
 

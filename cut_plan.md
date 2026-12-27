@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 92 pages, counting every page, covers and CV included (27 December 2026, with the shorter 3.3 and 4.2).
+- **Now:** 91 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 2.6.3, 3.3 and 4.2).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## Pages outside the chapters
@@ -18,16 +18,16 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 4 | 88 |
-| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 87 |
-| 3 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 86 |
+| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 4 | 87 |
+| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 86 |
+| 3 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 85 |
 
 - **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 and 2 give 87 pages.
+- **To be comfortable:** steps 1 and 2 give 86 pages.
 - The steps don't depend on each other. Each one saves the same when it is used alone.
 - Step 3 comes last because Chapter 2 has already been reviewed.
 - No step changes a main result, a formula or a conclusion. Steps 2 and 3 only leave out details and repeated text.
-- **Already done on 27 December:** 4.1, 4.2, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.1, 4.3.1 and 4.4.7 have no step any more, because small cuts there no longer save a page.
+- **Already done:** 2.3, 2.6.3, 3.3, 4.1, 4.2, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.1, 4.3.1 and 4.4.7 have no step any more, because small cuts there no longer save a page.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does
@@ -38,7 +38,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the main comparison) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its tables and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 5 pages. The whole file then has 93 pages, and 92 after step 2.
+- The appendix has 5 pages. The whole file then has 92 pages, and 91 after step 2.
 
 ### Step 2. Chapter 3
 
@@ -219,12 +219,3 @@ các hệ số chú ý sau khi qua một hàm phi tuyến $\sigma$:
 ```
 
 **2.6.1:** delete Hình 2.4 (the whole `figure` with `fig:gat_arch`).
-
-**2.6.3:** replace “Các tác giả nêu ba ưu điểm chính…” with:
-
-```latex
-Các tác giả nêu ba ưu điểm chính của tầng chú ý đồ thị \cite{velickovic2018graph}. Phép chú ý có thể
-được tính song song trên mọi cạnh. GAT có thể gán mức độ quan trọng khác nhau cho các nút trong cùng
-một tập láng giềng. Mô hình cũng áp dụng được cho học quy nạp kể cả trên những đồ thị chưa xuất hiện
-khi huấn luyện.
-```
