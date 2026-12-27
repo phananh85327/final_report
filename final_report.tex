@@ -1153,23 +1153,23 @@ Cách gọi: Đề án gọi HAN dùng một tập thủ công là HAN và HAN d
 \caption{Các thay đổi so với HAN và metapath2vec gốc cùng lý do.}
 \label{tab:model_changes}
 {\setstretch{1}\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}X|}
     \hline
     \textbf{Mô hình gốc} & \textbf{Trong đề án} & \textbf{Lý do} \\
     \hline
     \multicolumn{3}{|l|}{HAN} \\
     \hline
-    Phân loại nút với hàm mất mát entropy chéo & Dự đoán liên kết với hàm mất mát BPR. HAN tạo vectơ nhúng cho sản phẩm, mỗi người dùng là một vectơ nhúng tự do & Mọi tập meta-path có cùng phía người dùng \\
+    Phân loại nút & Dự đoán liên kết (BPR), người dùng là vectơ tự do & Mọi tập meta-path có cùng phía người dùng \\
     \hline
-    Mọi láng giềng theo meta-path & Giữ \val{han-set-topk} láng giềng mạnh nhất sau mỗi bước. Đồ thị đối xứng, chỉ dùng cạnh huấn luyện và có cạnh tự nối & Meta-path dài không cắt tỉa nối một sản phẩm với phần lớn các sản phẩm \\
+    Mọi láng giềng theo meta-path & \val{han-set-topk} láng giềng mạnh nhất sau mỗi bước & Meta-path dài nối phần lớn sản phẩm với nhau \\
     \hline
-    Tầng chú ý của mỗi meta-path được khởi tạo ngẫu nhiên riêng và trọng số meta-path được học từ epoch đầu & Cùng một khởi tạo cho mọi meta-path và trọng số được giữ bằng nhau trong \val{han-set-beta-warmup} epoch đầu & Trọng số không phụ thuộc vào vị trí của meta-path trong danh sách và không bị một meta-path chiếm hết \\
+    Khởi tạo riêng, học trọng số $\beta$ từ epoch đầu & Cùng khởi tạo, $\beta$ bằng nhau trong \val{han-set-beta-warmup} epoch đầu & $\beta$ không bị thứ tự hay một meta-path chi phối \\
     \hline
     \multicolumn{3}{|l|}{metapath2vec} \\
     \hline
-    Mỗi mô hình dùng một meta-path & Mọi meta-path của một tập được đi cùng nhau & Mỗi tập cho một bộ vectơ nhúng như với HAN \\
+    Một meta-path cho mỗi mô hình & Mọi meta-path của một tập được đi cùng nhau & Mỗi tập cho một bộ vectơ nhúng như với HAN \\
     \hline
-    Mẫu âm rút theo phân phối $P(u)$ trên mọi loại nút & Mẫu âm rút đều trong cùng loại với nút ngữ cảnh & Mô hình không thể chỉ học cách phân biệt các loại nút \\
+    Mẫu âm từ mọi loại nút & Mẫu âm cùng loại với nút ngữ cảnh & Mô hình không thể chỉ học phân biệt loại nút \\
     \hline
 \end{tabularx}}
 \end{table}
