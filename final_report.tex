@@ -161,6 +161,12 @@
 \setval{review-bulk-pct}{86,4}
 % Report-only as well: cat-pcp-ratio (20,67) rounded down, for "hơn 20 lần" in Mục 4.2.3.
 \setval{cat-pcp-ratio-min}{20}
+% Report-only: the largest meta-path graph of the 12 sets is PCPUP with 1875343 edges, self-loops
+% included (HAN logs of seed 1), so "gần 2 triệu cạnh" in Mục 3.3.1.
+\setval{han-graph-edges-max}{2}
+% Report-only: the Spearman value and the noise in Mục 3.2.2 use the pairs of runs that share at least
+% 10 scored sets (min_common in reselect_fleet.py): 302 of the 435 pairs for M = 4 and 119 for M = 6.
+\setval{search-min-common}{10}
 
 % Report-only numbers for the control run in Mục 4.4.4 (12 Dec 2026, after the main results):
 % numbers_check.tex, written by tools/make_check_vals.py from evidence/check_pcp/ (the two run logs and
@@ -568,7 +574,7 @@ Tôi là người đề xuất đề tài, các phương pháp nền tảng và 
 \noindent
 \begin{tabular}{@{}p{\dimexpr\textwidth-2.5em\relax}@{}>{\raggedleft\arraybackslash}p{2.5em}@{}}
 Bảng \ref{tab:lmsps_changes}: Các thay đổi so với LMSPS gốc và lý do. & \pageref{tab:lmsps_changes} \\
-Bảng \ref{tab:model_changes}: Các thay đổi so với HAN và metapath2vec gốc cùng lý do. & \pageref{tab:model_changes} \\
+Bảng \ref{tab:model_changes}: Các thay đổi so với HAN và metapath2vec gốc và lý do. & \pageref{tab:model_changes} \\
 Bảng \ref{tab:raw_fields}: Các phần của một bản ghi Amazon-Meta và cách đề án sử dụng. & \pageref{tab:raw_fields} \\
 Bảng \ref{tab:clean_effect}: Dữ liệu trước và sau khi gộp ấn bản và loại tài khoản. & \pageref{tab:clean_effect} \\
 Bảng \ref{tab:graph}: Đồ thị dùng trong thực nghiệm. & \pageref{tab:graph} \\
@@ -1047,18 +1053,18 @@ trong đó $\alpha^{k}_{ij}$ là hệ số chú ý của cơ chế thứ $k$ và
 Để đi từ dữ liệu thô đến một ứng dụng gợi ý sản phẩm, đề án xây dựng một hệ thống gồm năm giai đoạn như ở Hình \ref{fig:system_pipeline}. Mỗi giai đoạn dùng kết quả đã lưu của các giai đoạn trước. Bốn giai đoạn đầu được viết bằng Python, còn ứng dụng gợi ý gồm một dịch vụ web và một giao diện web.
 
 \begin{itemize}
-    \item Xử lý dữ liệu và dựng đồ thị: Tệp dữ liệu thô của Amazon-Meta SNAP \cite{leskovec2007viral} được trích xuất và làm sạch thành các bảng sản phẩm, danh mục, người dùng và nhận xét. Từ các bảng này, hệ thống dựng một HIN gồm ba loại nút là sản phẩm, danh mục và người dùng cùng bốn loại quan hệ (Mục 2.2). Các cạnh người dùng--sản phẩm được chia ngẫu nhiên một lần thành tập huấn luyện, tập xác thực và tập thử nghiệm theo tỷ lệ 80/10/10. Mọi đồ thị dùng cho việc học chỉ được dựng từ các cạnh huấn luyện. Chi tiết sẽ được trình bày ở Mục 4.1 và 4.2.
+    \item Xử lý dữ liệu và dựng đồ thị (Mục 4.1 và 4.2): Tệp dữ liệu thô của Amazon-Meta SNAP \cite{leskovec2007viral} được làm sạch và chuyển thành một HIN gồm ba loại nút và bốn loại quan hệ (Mục 2.2). Các cạnh người dùng--sản phẩm được chia ngẫu nhiên một lần thành tập huấn luyện, tập xác thực và tập thử nghiệm theo tỷ lệ 80/10/10. Trong số các cạnh này, mọi đồ thị dùng cho việc học chỉ chứa các cạnh huấn luyện.
 
-    \item Chọn tập meta-path: Tập ứng viên gồm \val{search-cands-raw} meta-path dài từ 1 đến \val{search-hops} bước bắt đầu và kết thúc tại nút sản phẩm. Một meta-path và meta-path ngược tương ứng, chẳng hạn PPUP và PUPP, là hai chiều của cùng một quan hệ giữa các sản phẩm. Nếu giữ cả hai, một tập có thể dùng hai vị trí cho quan hệ đó. Vì vậy đề án chỉ giữ meta-path đứng trước theo thứ tự bảng chữ cái, ở đây là PPUP. Sau bước này, tập ứng viên còn \val{search-cands} meta-path. Từ các ứng viên này, các tập meta-path được chọn theo hai cách là tìm kiếm tự động bằng LMSPS (Mục 3.2) và thiết kế thủ công theo các nguyên tắc được nêu rõ. Các tập thủ công được cố định trước khi có kết quả trên dữ liệu đã làm sạch. Mọi tập meta-path sẽ được liệt kê ở Mục 4.3.
+    \item Chọn tập meta-path (Mục 3.2 và 4.3): Từ cùng \val{search-cands} meta-path ứng viên, các tập meta-path được chọn theo hai cách là tìm kiếm tự động bằng LMSPS và thiết kế thủ công theo các nguyên tắc được nêu rõ.
 
-    \item Huấn luyện mô hình: Mỗi tập meta-path được dùng để huấn luyện hai mô hình là HAN và metapath2vec với ba seed (Mục 3.3). Mô hình cơ sở không dùng meta-path là GAT. Mọi mô hình chỉ dùng các cạnh huấn luyện và đều lưu kết quả theo cùng một dạng gồm một vectơ cho mỗi người dùng và một vectơ cho mỗi sản phẩm. Điểm của một cặp người dùng và sản phẩm là tích vô hướng của hai vectơ này. Nhờ vậy, phần đánh giá và ứng dụng gợi ý xử lý mọi mô hình theo cùng một cách.
+    \item Huấn luyện mô hình (Mục 3.3): Mỗi tập meta-path được dùng để huấn luyện hai mô hình là HAN và metapath2vec với ba seed. Mô hình cơ sở không dùng meta-path là GAT. Mọi mô hình đều lưu một vectơ cho mỗi người dùng và một vectơ cho mỗi sản phẩm. Điểm của một cặp người dùng và sản phẩm là tích vô hướng của hai vectơ này nên phần đánh giá và ứng dụng xử lý mọi mô hình như nhau.
 
-    \item Đánh giá: Mọi mô hình được đánh giá trên cùng các cạnh thử nghiệm. Độ đo chính được cố định từ trước là Hit@10 khi xếp hạng sản phẩm của mỗi cạnh thử nghiệm cùng \val{split-negatives} sản phẩm ngẫu nhiên mà người dùng chưa tương tác. Kết quả được kiểm tra thêm bằng NDCG@10 và bằng phép xếp hạng trên toàn bộ sản phẩm. Chi phí của việc tìm kiếm tự động được đo bằng số giờ chạy trên bộ xử lý đồ họa (GPU). Chi tiết sẽ được trình bày ở Mục 4.4.
+    \item Đánh giá (Mục 4.4): Mọi mô hình được đánh giá trên cùng các cạnh thử nghiệm. Độ đo chính được cố định từ trước là Hit@10. Chi phí của việc tìm kiếm tự động được đo bằng số giờ chạy trên bộ xử lý đồ họa (GPU).
 
-    \item Ứng dụng gợi ý: Một dịch vụ web viết bằng Python đọc các vectơ đã lưu của các mô hình cùng các bảng người dùng, sản phẩm và danh mục. Dịch vụ này trả về danh sách sản phẩm gợi ý cho một người dùng và các sản phẩm tương tự với một sản phẩm. Giao diện web gọi dịch vụ này để hiển thị thông tin và danh mục của sản phẩm, các sản phẩm người dùng đã nhận xét cùng danh sách gợi ý của các mô hình đặt cạnh nhau. Vì ứng dụng dùng kết quả đã lưu nên không cần huấn luyện lại mô hình khi có truy vấn. Ứng dụng này sẽ được trình bày ở Mục 4.5.
+    \item Ứng dụng gợi ý (Mục 4.5): Một dịch vụ web đọc các vectơ đã lưu để trả về các sản phẩm gợi ý cho một người dùng và các sản phẩm tương tự với một sản phẩm. Giao diện web hiển thị danh sách gợi ý của các mô hình đặt cạnh nhau.
 \end{itemize}
 
-Hệ thống được cài đặt trong ba bộ mã nguồn. Bộ thứ nhất được xây dựng từ mã nguồn gốc của LMSPS \cite{li2024longrange} và chứa phần xử lý dữ liệu cùng phần tìm kiếm meta-path tự động. Bộ thứ hai cài đặt lại HAN \cite{wang2019heterogeneous} bằng PyTorch và chứa các mô hình, phần đánh giá cùng dịch vụ gợi ý. Bộ thứ ba chứa giao diện web. Dữ liệu đồ thị và các tập meta-path do LMSPS chọn được chép từ bộ thứ nhất sang bộ thứ hai. Sau đó, một bước kiểm tra bảo đảm các mô hình dùng đúng dữ liệu và phép chia của bước tìm kiếm (Mục 3.3).
+Hệ thống được cài đặt trong ba bộ mã nguồn. Bộ thứ nhất được xây dựng từ mã nguồn gốc của LMSPS \cite{li2024longrange} và chứa phần xử lý dữ liệu cùng phần tìm kiếm meta-path tự động. Bộ thứ hai cài đặt lại HAN \cite{wang2019heterogeneous} bằng PyTorch và chứa các mô hình, phần đánh giá cùng dịch vụ gợi ý. Bộ thứ ba chứa giao diện web. Dữ liệu đồ thị và các tập meta-path do LMSPS chọn được chép từ bộ thứ nhất sang bộ thứ hai (Mục 3.3).
 
 Hình \ref{fig:system_pipeline} tóm tắt năm giai đoạn trên. Mỗi khung nét đứt là một giai đoạn. Các khối có góc bo tròn là các bước xử lý hoặc các mô hình, còn các khối có góc vuông là dữ liệu được lưu lại.
 
@@ -1074,28 +1080,28 @@ Hình \ref{fig:system_pipeline} tóm tắt năm giai đoạn trên. Mỗi khung 
 \section*{3.2. Đề xuất phương pháp áp dụng tìm kiếm meta-path tự động}
 \addcontentsline{toc}{section}{3.2. Đề xuất phương pháp áp dụng tìm kiếm meta-path tự động}
 
-Mục này trình bày cách đề án dùng LMSPS (Mục 2.3) để chọn meta-path cho bài toán gợi ý. Mục 3.2.1 nêu những thay đổi để LMSPS làm việc được với bài toán dự đoán liên kết giữa người dùng và sản phẩm. Mục 3.2.2 trình bày cách kết hợp kết quả của nhiều lần chạy thành các tập meta-path được chuyển cho các mô hình.
+Mục này trình bày cách đề án điều chỉnh LMSPS (Mục 2.3) cho bài toán gợi ý và kết hợp kết quả của nhiều lần chạy thành các tập meta-path cho các mô hình.
 
 \subsection*{3.2.1. Điều chỉnh LMSPS cho bài toán dự đoán liên kết}
 \addcontentsline{toc}{subsection}{3.2.1. Điều chỉnh LMSPS cho bài toán dự đoán liên kết}
 
-LMSPS được xây dựng cho bài toán phân loại nút, còn đề án cần chọn meta-path cho bài toán dự đoán liên kết giữa người dùng và sản phẩm. Đề án bắt đầu từ mã nguồn gốc của LMSPS và thay đổi các điểm được trình bày dưới đây. Bảng \ref{tab:lmsps_changes} tóm tắt các thay đổi này cùng với lý do.
+LMSPS được xây dựng cho bài toán phân loại nút, còn đề án cần chọn meta-path cho bài toán dự đoán liên kết giữa người dùng và sản phẩm. Bảng \ref{tab:lmsps_changes} tóm tắt những thay đổi của đề án so với LMSPS gốc kèm lý do.
 
 
-Điểm và hàm mất mát: Nút đích là sản phẩm. Mỗi đặc trưng meta-path của sản phẩm $p$ đi qua một ánh xạ tuyến tính riêng rồi được cộng lại với trọng số là độ mạnh $q'_k$ như ở công thức \eqref{eq:lmsps_forward}. Kết quả đi qua một hàm kích hoạt phi tuyến và dropout để cho ra vectơ nhúng $\mathbf{h}_p$ của sản phẩm. Mỗi người dùng $u$ có một vectơ nhúng tự do $\mathbf{e}_u$ gồm \val{search-hidden} chiều, tức một vectơ tham số được học trực tiếp chứ không được tính từ đặc trưng. Điểm của một cặp người dùng và sản phẩm là tích vô hướng của hai vectơ này:
+Điểm và hàm mất mát: Nút đích là sản phẩm. Mỗi đặc trưng meta-path của sản phẩm $p$ đi qua một ánh xạ tuyến tính riêng, được nhân với độ mạnh $q'_k$ rồi được cộng lại như ở công thức \eqref{eq:lmsps_forward}. Kết quả đi qua một hàm kích hoạt phi tuyến và dropout để cho ra vectơ nhúng $\mathbf{z}_p$ của sản phẩm, tức một hàng của $\mathbf{Z}$. Mỗi người dùng $u$ có một vectơ nhúng tự do $\mathbf{e}_u$ gồm \val{search-hidden} chiều, tức một vectơ tham số được học trực tiếp chứ không được tính từ đặc trưng. Điểm của một cặp người dùng và sản phẩm là tích vô hướng của hai vectơ này:
 
 \begin{equation}
-  s(u, p) = \mathbf{e}_u^{\top} \mathbf{h}_p
+  s(u, p) = \mathbf{e}_u^{\top} \mathbf{z}_p
   \label{eq:score}
 \end{equation}
 
 Super-net được huấn luyện với hàm mất mát BPR \cite{rendle2009bpr}:
 
 \begin{equation}
-  \mathcal{L}_{\mathrm{BPR}} = -\sum_{(u, p^{+}, p^{-})} \log \sigma\bigl(s(u, p^{+}) - s(u, p^{-})\bigr)
+  \mathcal{L}_{\mathrm{BPR}} = -\frac{1}{|\mathcal{D}|} \sum_{(u, p^{+}, p^{-}) \in \mathcal{D}} \log \sigma\bigl(s(u, p^{+}) - s(u, p^{-})\bigr)
   \label{eq:bpr}
 \end{equation}
-trong đó $(u, p^{+})$ là một cạnh huấn luyện, $p^{-}$ là một sản phẩm được lấy ngẫu nhiên trong số các sản phẩm mà $u$ không có cạnh huấn luyện nối tới và $\sigma(x) = 1/(1 + e^{-x})$. Hàm mất mát này đẩy điểm của sản phẩm mà người dùng đã nhận xét tích cực lên cao hơn điểm của sản phẩm còn lại \cite{rendle2009bpr}. HAN sẽ dùng cùng cách tính điểm và hàm mất mát này (Mục 3.3).
+trong đó $\mathcal{D}$ là tập các bộ ba được lấy mẫu và $\sigma(x) = 1/(1 + e^{-x})$. Trong mỗi bộ ba, $(u, p^{+})$ là một cạnh huấn luyện (hoặc cạnh xác thực ở bước học $\alpha$), còn $p^{-}$ là một sản phẩm ngẫu nhiên không có cạnh huấn luyện với $u$. Hàm này đẩy điểm của sản phẩm mà người dùng đã nhận xét tích cực lên cao hơn điểm của sản phẩm còn lại \cite{rendle2009bpr}.
 
 \begin{table}[!htb]
 \centering
@@ -1110,7 +1116,7 @@ trong đó $(u, p^{+})$ là một cạnh huấn luyện, $p^{-}$ là một sản
     \hline
     Mọi meta-path từ loại nút đích đến loại nút bất kỳ & \val{search-cands} meta-path dài 1--\val{search-hops} bước từ sản phẩm đến sản phẩm & HAN cần đồ thị sản phẩm cho mỗi meta-path \\
     \hline
-    Đặc trưng meta-path tính trên toàn bộ đồ thị & Bước học $\omega$ tính đặc trưng khi bỏ lần lượt từng phần tư số cạnh huấn luyện & Mỗi cạnh huấn luyện cũng là một cạnh của đồ thị \\
+    Đặc trưng meta-path tính trên toàn bộ đồ thị & Bước học $\omega$ tính đặc trưng khi bỏ lần lượt từng phần tư số cạnh huấn luyện & Mỗi cạnh huấn luyện cũng là một cạnh đồ thị \\
     \hline
     $M = 30$ từ $V = 60$ trong 200 epoch & $M = 4$ hoặc 6 từ $V = \val{search-pool}$ trong \val{search-epochs} epoch & Nhóm ứng viên cuối đủ nhỏ để tính điểm mọi tập \\
     \hline
@@ -1118,25 +1124,23 @@ trong đó $(u, p^{+})$ là một cạnh huấn luyện, $p^{-}$ là một sản
     \hline
     Một lần tìm kiếm & \val{search-runs} lần cho mỗi kích thước tập, kết hợp bằng điểm trung bình và bỏ phiếu & Một lần chạy chưa đủ để xếp hạng các tập tốt nhất \\
     \hline
-    Huấn luyện lại mạng của LMSPS với tập đã chọn & Chuyển thẳng các tập cho HAN và metapath2vec & So sánh với tập thủ công trong chính hai mô hình đó \\
+    Huấn luyện lại mạng của LMSPS với tập đã chọn & Chuyển thẳng các tập cho HAN và metapath2vec & So sánh với tập thủ công trong cùng hai mô hình \\
     \hline
 \end{tabularx}}
 \end{table}
 
-Các meta-path ứng viên: LMSPS gốc dùng mọi meta-path đi từ loại nút đích đến một loại nút bất kỳ, kể cả chính đặc trưng gốc của nút đích. Đề án chỉ dùng các ứng viên là những meta-path dài từ 1 đến \val{search-hops} bước bắt đầu và kết thúc tại nút sản phẩm vì mỗi meta-path phải cho HAN một đồ thị trên tập sản phẩm (Mục 2.2). Có tổng cộng \val{search-cands-raw} meta-path như vậy. Một meta-path và meta-path ngược tương ứng là hai chiều của cùng một quan hệ giữa các sản phẩm nên đề án chỉ giữ một trong hai. Nhờ vậy một tập không dùng hai vị trí cho cùng một quan hệ, như đã xảy ra ở những lần tìm kiếm tự động đầu tiên. Meta-path được giữ là meta-path đứng trước theo thứ tự bảng chữ cái, chẳng hạn PPUP thay vì PUPP. Đây chỉ là một quy ước và được dùng như nhau cho các tập tự động và các tập thủ công. Tuy vậy, hai chiều cho đặc trưng khác nhau khi tìm kiếm và giữ lại những láng giềng khác nhau khi đồ thị của HAN được cắt tỉa (Mục 3.3.2). Vì vậy kết quả có thể khác nếu giữ chiều còn lại. Sau bước này, tập ứng viên còn $K = \val{search-cands}$ meta-path.
+Các meta-path ứng viên: LMSPS gốc dùng mọi meta-path đi từ loại nút đích đến một loại nút bất kỳ, kể cả meta-path có độ dài 0 (chính đặc trưng gốc của nút đích). Đề án chỉ dùng các meta-path dài từ 1 đến \val{search-hops} bước có nút đầu và nút cuối là sản phẩm vì mỗi meta-path phải cho HAN một đồ thị trên tập sản phẩm (Mục 2.2). Có tổng cộng \val{search-cands-raw} meta-path như vậy. Một meta-path và meta-path ngược tương ứng là hai chiều của cùng một quan hệ giữa các sản phẩm nên đề án chỉ giữ một trong hai. Nhờ vậy một tập không dùng hai vị trí cho cùng một quan hệ. Meta-path được giữ là meta-path đứng trước theo thứ tự bảng chữ cái, chẳng hạn PPUP thay vì PUPP. Đây chỉ là một quy ước và được dùng như nhau cho các tập tự động và các tập thủ công. Tuy vậy, hai chiều cho đặc trưng khác nhau khi tìm kiếm và giữ lại những láng giềng khác nhau khi đồ thị của HAN được cắt tỉa (Mục 3.3.1). Vì vậy kết quả có thể khác nếu giữ chiều còn lại. Sau bước này, tập ứng viên còn $K = \val{search-cands}$ meta-path.
 
-Biện pháp chống rò rỉ dữ liệu: Các đặc trưng meta-path được tính trên đồ thị huấn luyện, vốn chứa chính các cạnh huấn luyện. Vì vậy đặc trưng theo một meta-path qua người dùng như PUP của sản phẩm trong một cạnh huấn luyện đã chứa sẵn người dùng của chính cạnh đó. Các cạnh xác thực và thử nghiệm không bao giờ nằm trong đồ thị nên không có lợi thế này. Nếu không xử lý, các meta-path qua người dùng có thể trông hữu ích hơn thực tế khi tìm kiếm. Bước học $\alpha$ dùng các cạnh xác thực nên không gặp vấn đề này. Ở bước học $\omega$, mạng có thể dựa vào một lợi thế mà các cạnh xác thực không có. Vì vậy ở bước này, đặc trưng của các meta-path qua người dùng được tính \val{search-folds} lần. Mỗi lần tính bỏ đi một phần tư khác nhau của các cạnh huấn luyện rồi mỗi cạnh huấn luyện dùng đặc trưng từ lần tính không chứa cạnh đó.
+Biện pháp chống rò rỉ dữ liệu: Các đặc trưng meta-path được tính trên đồ thị huấn luyện, vốn chứa chính các cạnh huấn luyện. Vì vậy với một cạnh huấn luyện, đặc trưng của sản phẩm theo một meta-path qua người dùng như PUP đã chứa sẵn thông tin từ chính người dùng của cạnh đó. Các cạnh xác thực và thử nghiệm không bao giờ nằm trong đồ thị nên không có lợi thế này. Nếu học $\alpha$ trên các cạnh huấn luyện, các meta-path qua người dùng sẽ trông hữu ích hơn thực tế nên bước này dùng các cạnh xác thực. Nếu học $\omega$ với các đặc trưng trên, mạng sẽ dựa vào một lợi thế mà các cạnh xác thực không có. Khi đó các meta-path qua người dùng lại trông kém hữu ích hơn thực tế. Vì vậy ở bước này, đặc trưng của các meta-path qua người dùng được tính \val{search-folds} lần. Mỗi lần tính bỏ đi một phần tư khác nhau của các cạnh huấn luyện. Mỗi cạnh huấn luyện sau đó dùng đặc trưng từ lần tính không chứa cạnh đó.
 
-Lịch huấn luyện và cách chọn tập: Mỗi tập gồm $M = 4$ hoặc $M = 6$ meta-path. Nhóm ứng viên cuối gồm $V = \val{search-pool}$ meta-path để có thể tính điểm mọi tập gồm $M$ meta-path của nhóm này, tức \val{search-sets} tập với cả hai kích thước tập. Một lần chạy kéo dài \val{search-epochs} epoch. Nhóm ứng viên giữ nguyên cả $K$ meta-path trong \val{search-warmup} epoch đầu rồi thu hẹp dần còn $V$ meta-path ở epoch cuối.
+Lịch huấn luyện và cách chọn tập: Mỗi tập gồm $M = 4$ hoặc $M = 6$ meta-path. Nhóm ứng viên cuối chỉ có $V = \val{search-pool}$ meta-path nên đề án có thể tính điểm mọi tập lấy từ nhóm này, tức \val{search-sets} tập cho mỗi kích thước tập. Một lần chạy kéo dài \val{search-epochs} epoch. Nhóm ứng viên giữ nguyên cả $K$ meta-path trong \val{search-warmup} epoch đầu rồi thu hẹp dần còn $V$ meta-path ở epoch cuối.
 
-LMSPS gốc tính điểm các tập lấy mẫu với nhiễu Gumbel mới ở mỗi lần tính. Trên dữ liệu của đề án, nhiễu này làm điểm của cùng một tập thay đổi nhiều hơn chênh lệch giữa các tập. Vì vậy đề án tính điểm mỗi tập trong \val{search-sets} tập đúng một lần và không có nhiễu. Điểm của một tập là BPR xác thực, tức hàm mất mát BPR khi so sánh mỗi cạnh xác thực với \val{split-negatives} mẫu âm cố định. Điểm càng thấp thì tập càng tốt. Mỗi lần chạy cũng ghi lại các tập có điểm cách điểm của tập tốt nhất không quá ngưỡng $\delta = \valt{search-delta}$.
-
-Khác với công bố gốc, đề án không huấn luyện lại mạng của LMSPS với tập đã chọn mà chuyển thẳng các tập này cho HAN và metapath2vec. Nhờ vậy, các tập này được so sánh với các tập thủ công trong chính hai mô hình đó (Mục 3.3).
+LMSPS gốc tính điểm các tập lấy mẫu với nhiễu Gumbel mới ở mỗi lần tính. Trên dữ liệu của đề án, nhiễu này làm điểm của cùng một tập thay đổi nhiều hơn chênh lệch giữa các tập. Vì vậy đề án tính điểm cả \val{search-sets} tập, mỗi tập đúng một lần và không thêm nhiễu. Điểm của một tập là BPR xác thực, tức giá trị của công thức \eqref{eq:bpr} khi so sánh mỗi cạnh xác thực với \val{split-negatives} mẫu âm cố định. Điểm càng thấp thì tập càng tốt. Mỗi lần chạy cũng ghi lại nhóm dẫn đầu, tức các tập có điểm kém tập tốt nhất không quá ngưỡng $\delta = \valt{search-delta}$.
 
 \subsection*{3.2.2. Kết hợp kết quả của nhiều lần chạy}
 \addcontentsline{toc}{subsection}{3.2.2. Kết hợp kết quả của nhiều lần chạy}
 
-Một lần chạy chưa đủ để xếp hạng các tập tốt nhất vì nhiều tập có điểm gần bằng nhau. Hình \ref{fig:search_ties}a cho thấy điểm của \val{search-sets} tập trong lần chạy với seed 1. Với $M = 4$, có \val{search-tie-seed1-4} tập cách tập tốt nhất không quá ngưỡng $\delta$. Với $M = 6$, con số này là \val{search-tie-seed1-6}. Tính trên mọi lần chạy, trung vị của số tập như vậy là khoảng \val{search-tie-med-4} khi $M = 4$ và khoảng \val{search-tie-med-6} khi $M = 6$. Tập tốt nhất cũng thay đổi theo seed: \val{search-runs} lần chạy cho \val{search-winners-4} tập tốt nhất khác nhau khi $M = 4$ và \val{search-winners-6} tập khi $M = 6$ (Hình \ref{fig:search_ties}b). Vì vậy đề án chạy tìm kiếm tự động \val{search-runs} lần cho mỗi kích thước tập với seed từ 1 đến \val{search-runs} trên cùng dữ liệu và phép chia. Kết quả của mọi lần chạy được kết hợp thành một quyết định theo hai quy tắc là điểm trung bình (average) và bỏ phiếu.
+Một lần chạy chưa đủ để xếp hạng các tập tốt nhất vì nhiều tập có điểm gần bằng nhau. Hình \ref{fig:search_ties}a cho thấy chênh lệch điểm giữa từng tập và tập tốt nhất trong lần chạy với seed 1. Nhóm dẫn đầu gồm \val{search-tie-seed1-4} tập khi $M = 4$ và \val{search-tie-seed1-6} tập khi $M = 6$. Tính trên mọi lần chạy, trung vị là khoảng \val{search-tie-med-4} tập khi $M = 4$ và khoảng \val{search-tie-med-6} tập khi $M = 6$. Tập tốt nhất cũng thay đổi theo seed: \val{search-runs} lần chạy cho \val{search-winners-4} tập tốt nhất khác nhau khi $M = 4$ và \val{search-winners-6} tập khi $M = 6$ (Hình \ref{fig:search_ties}b). Vì vậy đề án chạy tìm kiếm tự động \val{search-runs} lần cho mỗi kích thước tập với seed từ 1 đến \val{search-runs} trên cùng dữ liệu và phép chia. Kết quả của mọi lần chạy được kết hợp theo hai quy tắc là điểm trung bình (average) và bỏ phiếu.
 
 \begin{figure}[!htb]
   \centering
@@ -1148,31 +1152,31 @@ Một lần chạy chưa đủ để xếp hạng các tập tốt nhất vì nh
 \end{figure}
 
 
-Điểm trung bình: Các lần chạy tính điểm những tập khác nhau vì nhóm ứng viên cuối của mỗi lần chạy khác nhau. Tuy nhiên, hai lần chạy thường xếp hạng khá giống nhau những tập có mặt trong cả hai. Hệ số tương quan Spearman trung vị giữa hai lần chạy trên các tập chung là \val{search-agree-4} khi $M = 4$ và \val{search-agree-6} khi $M = 6$. Để so sánh các tập qua nhiều lần chạy, đề án khớp hàm mất mát xác thực $\ell_{rs}$ của tập $s$ trong lần chạy $r$ theo mô hình
+Điểm trung bình: Các lần chạy tính điểm những tập khác nhau vì nhóm ứng viên cuối của mỗi lần chạy khác nhau. Tuy vậy, hai lần chạy thường xếp hạng khá giống nhau những tập có trong cả hai. Hệ số tương quan Spearman trung vị giữa hai lần chạy có ít nhất \val{search-min-common} tập chung là \val{search-agree-4} khi $M = 4$ và \val{search-agree-6} khi $M = 6$. Để so sánh các tập qua nhiều lần chạy, đề án khớp BPR xác thực $\ell_{rs}$ của tập $s$ ở lần chạy $r$ theo công thức
 \begin{equation}
   \ell_{rs} \approx a_r + b_s
   \label{eq:avg_score}
 \end{equation}
-bằng phương pháp bình phương tối thiểu, trong đó $a_r$ là mức chung của lần chạy $r$ và $b_s$ là điểm trung bình của tập $s$ sau khi đã trừ mức chung của từng lần chạy. Mỗi lần chạy chỉ tính điểm \val{search-sets} tập của riêng mình. Vì vậy đề án chỉ so sánh những tập được tính điểm trong ít nhất năm lần chạy, gồm \val{search-avg-sets-4} tập khi $M = 4$ và \val{search-avg-sets-6} tập khi $M = 6$.
+bằng phương pháp bình phương tối thiểu. Ở đây $a_r$ là mức chung của lần chạy $r$, còn $b_s$ là điểm trung bình của tập $s$ sau khi đã trừ mức chung của từng lần chạy. Mỗi lần chạy chỉ tính điểm \val{search-sets} tập của riêng mình nên phần lớn các tập chỉ có điểm từ một vài lần chạy. Vì vậy đề án chỉ so sánh những tập được tính điểm trong ít nhất năm lần chạy, gồm \val{search-avg-sets-4} tập khi $M = 4$ và \val{search-avg-sets-6} tập khi $M = 6$.
 
-Sau đó đề án áp dụng quy tắc một sai số chuẩn, tức giữ lại mọi tập có $b_s$ cách giá trị của tập tốt nhất không quá một sai số chuẩn. Sai số chuẩn này là độ nhiễu của điểm một tập giữa các lần chạy chia cho căn bậc hai của số lần chạy đã tính điểm tập tốt nhất, bằng \val{search-se-4} khi $M = 4$ và \valt{search-se-6} khi $M = 6$. Trong các tập được giữ lại, đề án ưu tiên tập đơn giản nhất, tức tập có tổng số bước của các meta-path nhỏ nhất. Nếu nhiều tập có cùng tổng số bước thì tập có điểm tốt hơn được chọn trước. Khi $M = 4$, chỉ có \val{search-window-4} tập được giữ lại là \texttt{a1} (tập tốt nhất) và \texttt{a2}. Cả hai tập này đều được chuyển cho các mô hình. Khi $M = 6$, có \val{search-window-6} tập được giữ lại với điểm gần ngang nhau nên việc tìm kiếm tự động không xếp hạng được các tập này. Đề án lấy hai tập có tổng số bước nhỏ nhất làm \texttt{a1} và \texttt{a2} để có cùng số tập như khi $M = 4$.
+Sau đó đề án áp dụng quy tắc một sai số chuẩn, tức giữ lại mọi tập có $b_s$ cách giá trị của tập tốt nhất không quá một sai số chuẩn. Sai số chuẩn này là độ nhiễu của điểm một tập giữa các lần chạy chia cho căn bậc hai của số lần chạy đã tính điểm tập tốt nhất. Giá trị này là \val{search-se-4} khi $M = 4$ và \valt{search-se-6} khi $M = 6$. Độ nhiễu được ước lượng từ các cặp lần chạy có ít nhất \val{search-min-common} tập chung. Với mỗi cặp, đề án tính độ lệch chuẩn của chênh lệch điểm trên các tập chung rồi chia cho $\sqrt{2}$. Độ nhiễu là trung vị của các kết quả này. Trong các tập được giữ lại, đề án ưu tiên tập đơn giản nhất, tức tập có tổng số bước của các meta-path nhỏ nhất. Nếu nhiều tập có cùng tổng số bước thì tập có điểm tốt hơn được chọn trước.
 
-Bỏ phiếu: Quy tắc thứ hai dựa trên số lần mỗi meta-path xuất hiện. Trong các tập cách tập tốt nhất của mình không quá ngưỡng $\delta$, mỗi lần chạy bỏ phiếu cho tập có các meta-path xuất hiện thường xuyên nhất trong các tập tốt nhất của những lần chạy khác. Tập đồng thuận \texttt{c} (consensus) gồm $M$ meta-path xuất hiện nhiều nhất trong các phiếu này. Bản thân cách bỏ phiếu đã tạo ra một mức đồng thuận nhất định nên đề án so sánh kết quả với \val{search-null-fleets} loạt chạy đối chứng, trong đó điểm của các tập bị xáo trộn trong từng lần chạy. Bỏ phiếu chọn ra \val{search-vote-4} tập khác nhau khi $M = 4$ và \val{search-vote-6} tập khác nhau khi $M = 6$, so với trung vị \val{search-null-med-4} và \val{search-null-med-6} của các loạt chạy đối chứng (Hình \ref{fig:search_ties}b). Như vậy các lần chạy đồng thuận với nhau hơn mức ngẫu nhiên nhưng không nhiều. Chỉ \valt{search-null-share-4}\% và \valt{search-null-share-6}\% số loạt chạy đối chứng có số lựa chọn khác nhau ít như vậy.
+Khi $M = 4$, chỉ có \val{search-window-4} tập được giữ lại là \texttt{a1} (tập tốt nhất) và \texttt{a2}. Khi $M = 6$, có \val{search-window-6} tập được giữ lại với điểm gần ngang nhau nên việc tìm kiếm tự động không xếp hạng được chúng. Các tập này cũng gần như giống hệt nhau vì mỗi tập đều gồm PUPUP, PUPPUP, thêm một meta-path qua người dùng và ba meta-path danh mục gần rỗng (Mục 4.2.3). Vì vậy huấn luyện cả \val{search-window-6} tập gần như là huấn luyện cùng một mô hình nhiều lần. Đề án chỉ lấy hai tập có tổng số bước nhỏ nhất làm \texttt{a1} và \texttt{a2} để có cùng số tập như khi $M = 4$. Đây là một lựa chọn chứ không phải kết quả thống kê.
 
-Vì sao chỉ hai tập với 6 meta-path: Có ba lý do. Thứ nhất, \val{search-window-6} tập được giữ lại gần như giống hệt nhau. Mỗi tập gồm PUPUP, PUPPUP, thêm một meta-path qua người dùng và ba meta-path danh mục gần rỗng (Mục 4.2.3). Vì vậy, huấn luyện cả \val{search-window-6} tập gần như là huấn luyện cùng một mô hình \val{search-window-6} lần. Thứ hai, với 4 meta-path chỉ có đúng \val{search-window-4} tập được giữ lại. Lấy hai tập với 6 meta-path giúp hai kích thước tập được xử lý như nhau. Thứ ba, tập thứ hai cho biết việc chọn tập nào trong \val{search-window-6} tập này có quan trọng hay không, còn \texttt{c} cho biết quy tắc chọn có quan trọng hay không. Số hai vì thế là một lựa chọn chứ không phải kết quả của một phép thống kê. Trong HAN, ba tập tự động với 6 meta-path sẽ đạt Hit@10 gần như bằng nhau (Mục 4.4.2), có lẽ vì HAN loại hơn một nửa các meta-path danh mục gần rỗng (Mục 4.4.4).
+Bỏ phiếu: Quy tắc thứ hai dựa trên số lần mỗi meta-path xuất hiện. Mỗi lần chạy bỏ phiếu cho một tập trong nhóm dẫn đầu của lần chạy đó. Đó là tập có các meta-path xuất hiện nhiều nhất trong các tập tốt nhất của những lần chạy khác. Tập đồng thuận \texttt{c} (consensus) gồm $M$ meta-path xuất hiện nhiều nhất trong các phiếu này. Bản thân cách bỏ phiếu đã tạo ra một mức đồng thuận nhất định. Để biết mức này, đề án so sánh kết quả với \val{search-null-fleets} loạt chạy đối chứng, trong đó điểm của các tập bị xáo trộn trong từng lần chạy. Bỏ phiếu chọn ra \val{search-vote-4} tập khác nhau khi $M = 4$ và \val{search-vote-6} tập khác nhau khi $M = 6$, so với trung vị \val{search-null-med-4} và \val{search-null-med-6} của các loạt chạy đối chứng (Hình \ref{fig:search_ties}b). Như vậy các lần chạy đồng thuận với nhau hơn mức ngẫu nhiên nhưng không nhiều. Chỉ \valt{search-null-share-4}\% và \valt{search-null-share-6}\% số loạt chạy đối chứng có số lựa chọn khác nhau ít như vậy.
 
-Các tập được chuyển cho các mô hình: Ba tập \texttt{a1}, \texttt{a2} và \texttt{c} của mỗi kích thước tập được chuyển cho HAN và metapath2vec như nhau. Ngưỡng $\delta$ được cố định trước các lần chạy cuối dựa trên nhiễu giữa các lần chạy trước đó. Điểm trung bình không phụ thuộc vào $\delta$ nên việc chọn \texttt{a1} và \texttt{a2} cũng vậy. Mọi tập tự động sẽ được liệt kê cùng các tập thủ công ở Mục 4.3.
+Các tập được chuyển cho các mô hình: Ba tập \texttt{a1}, \texttt{a2} và \texttt{c} của mỗi kích thước tập (xem Mục 4.3) được chuyển thẳng cho HAN và metapath2vec thay vì được dùng để huấn luyện lại mạng của LMSPS như trong công bố gốc. Ngưỡng $\delta$ được cố định trước các lần chạy này, dựa trên nhiễu đo được ở những lần chạy trước đó. Điểm trung bình không phụ thuộc vào $\delta$ nên việc chọn \texttt{a1} và \texttt{a2} cũng vậy.
 
-\section*{3.3. Cách tích hợp meta-path tự động vào mô hình}
-\addcontentsline{toc}{section}{3.3. Cách tích hợp meta-path tự động vào mô hình}
+\section*{3.3. Cách tích hợp các tập meta-path vào mô hình}
+\addcontentsline{toc}{section}{3.3. Cách tích hợp các tập meta-path vào mô hình}
 
-Mục này trình bày cách các tập meta-path được đưa vào hai mô hình dùng meta-path là HAN và metapath2vec, cùng cách xây dựng mô hình cơ sở GAT. Các tập tự động và các tập thủ công đều đi qua cùng một quy trình. Mọi mô hình dùng cùng phép chia dữ liệu, cùng cách tính điểm ở công thức \eqref{eq:score} và một cấu hình duy nhất cho mọi tập meta-path. Nhờ vậy các tập meta-path được so sánh trong cùng điều kiện. Bảng \ref{tab:model_changes} tóm tắt những thay đổi so với HAN và metapath2vec gốc cùng lý do.
+Mục này trình bày cách các tập meta-path được đưa vào hai mô hình dùng meta-path là HAN và metapath2vec, cùng cách xây dựng mô hình cơ sở GAT. Các tập tự động và các tập thủ công đều đi qua cùng một quy trình. Mọi mô hình dùng cùng phép chia dữ liệu, cùng cách tính điểm ở công thức \eqref{eq:score} và một cấu hình duy nhất cho mọi tập meta-path. Nhờ vậy các tập meta-path được so sánh trong cùng điều kiện. Bảng \ref{tab:model_changes} tóm tắt những thay đổi so với HAN và metapath2vec gốc kèm lý do.
 
-Cách gọi: Đề án gọi HAN dùng một tập thủ công là HAN và HAN dùng một tập do LMSPS chọn là HAN+LMSPS. Cách gọi metapath2vec và metapath2vec+LMSPS cũng tương tự. Dấu + chỉ hai bước nối tiếp: LMSPS chọn tập trước, rồi mô hình được huấn luyện với tập đó như với một tập thủ công. LMSPS và mô hình không được huấn luyện cùng nhau.
+Cách gọi: Đề án gọi HAN dùng một tập thủ công là HAN và HAN dùng một tập do LMSPS chọn là HAN+LMSPS. Cách gọi metapath2vec và metapath2vec+LMSPS cũng tương tự. Dấu + chỉ hai bước nối tiếp: LMSPS chọn tập trước, rồi mô hình được huấn luyện với tập đó như với một tập thủ công.
 
 \begin{table}[!htb]
 \centering
-\caption{Các thay đổi so với HAN và metapath2vec gốc cùng lý do.}
+\caption{Các thay đổi so với HAN và metapath2vec gốc và lý do.}
 \label{tab:model_changes}
 {\setstretch{1}\renewcommand{\arraystretch}{1.3}
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}X|}
@@ -1197,37 +1201,32 @@ Cách gọi: Đề án gọi HAN dùng một tập thủ công là HAN và HAN d
 \end{table}
 
 
-\subsection*{3.3.1. Chuyển giao các tập meta-path}
-\addcontentsline{toc}{subsection}{3.3.1. Chuyển giao các tập meta-path}
+Chuyển giao các tập: Các tập do LMSPS chọn được chép sang bộ mã nguồn HAN, nơi cũng chứa các tập thủ công. Bộ mã nguồn này nhận mọi meta-path bắt đầu và kết thúc tại nút sản phẩm rồi tự dựng đồ thị cho từng meta-path. Vì hai bộ mã nguồn đọc dữ liệu riêng nên đề án thêm một bước kiểm tra để so sánh số nút của từng loại và mã băm (hash) của các cạnh huấn luyện ở hai bên. Mã này thay đổi khi dữ liệu hoặc phép chia thay đổi. Kết quả cho thấy hai bên khớp nhau.
 
-Đề án không xây dựng một lớp tích hợp tự động đưa các meta-path do LMSPS chọn vào HAN. Các khâu tìm kiếm tự động và huấn luyện đều tốn nhiều giờ GPU nên được chạy riêng bằng các tệp lệnh \texttt{.bat} cho từng bộ mã nguồn (Mục 4.3.4). Bộ mã nguồn HAN nhận bất kỳ danh sách meta-path nào bắt đầu và kết thúc tại nút sản phẩm rồi tự dựng đồ thị cho từng meta-path. Mỗi meta-path là một chuỗi ký tự như PUP hay PPCP. Các tập tự động được chép từ tệp \texttt{arch.py} của bộ mã nguồn LMSPS sang tệp cùng tên trong bộ mã nguồn HAN. Tệp này cũng chứa các tập thủ công.
+\subsection*{3.3.1. Tích hợp meta-path vào HAN}
+\addcontentsline{toc}{subsection}{3.3.1. Tích hợp meta-path vào HAN}
 
-Vì hai bộ mã nguồn đọc dữ liệu riêng nên đề án thêm một bước kiểm tra để bảo đảm các mô hình được huấn luyện trên đúng dữ liệu và phép chia mà việc tìm kiếm tự động đã dùng. Mỗi lần chạy tìm kiếm lưu lại số nút của từng loại cùng một dấu vân tay của các cạnh huấn luyện. Dấu vân tay này phụ thuộc vào dữ liệu và vào seed của phép chia. Bước kiểm tra dựng lại phép chia từ dữ liệu của bộ mã nguồn HAN rồi so sánh với một bản ghi tìm kiếm. Kết quả kiểm tra cho thấy hai bên khớp nhau. Ngoài ra mỗi đồ thị meta-path và mỗi kết quả huấn luyện đều lưu dấu vân tay này. Các mô hình từ chối một đồ thị được dựng từ một phép chia khác.
+Dựng đồ thị cho từng meta-path: HAN cần một đồ thị trên tập sản phẩm cho mỗi meta-path (Mục 2.4). Đồ thị của một meta-path được tính bằng cách nhân lần lượt các ma trận kề dọc theo meta-path, trong đó quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện. Mỗi phần tử của tích là số đường đi theo meta-path giữa hai sản phẩm. Nếu không được cắt tỉa, một meta-path đi qua người dùng hai lần như PUPUP sẽ nối một sản phẩm với phần lớn các sản phẩm khác. Vì vậy sau mỗi bước nhân, đề án chỉ giữ lại \val{han-set-topk} láng giềng có số đường đi lớn nhất cho mỗi sản phẩm. Khi số đường đi bằng nhau, các láng giềng được chọn ngẫu nhiên với một seed cố định để không sản phẩm nào được ưu tiên theo mã sản phẩm. Đồ thị cuối cùng không có trọng số, được đối xứng hóa và có thêm một cạnh tự nối cho mỗi sản phẩm như Định nghĩa 3 ở Mục 2.2. HAN gốc không cắt tỉa mà dùng mọi láng giềng theo meta-path \cite{wang2019heterogeneous}. Khác với bước tìm kiếm tự động (Mục 3.2.1), đồ thị của các meta-path qua người dùng vẫn giữ cạnh huấn luyện đang được tính điểm.
 
-\subsection*{3.3.2. Tích hợp meta-path vào HAN}
-\addcontentsline{toc}{subsection}{3.3.2. Tích hợp meta-path vào HAN}
+Phía người dùng: HAN chỉ mã hóa các sản phẩm. Vectơ nhúng $\mathbf{z}_p$ của sản phẩm là kết quả của chú ý cấp độ ngữ nghĩa (Mục 2.4.3). Mỗi người dùng có một vectơ nhúng tự do $\mathbf{e}_u$ như ở bước tìm kiếm tự động. Một cặp được tính điểm bằng công thức \eqref{eq:score} và mô hình được huấn luyện với hàm mất mát BPR ở công thức \eqref{eq:bpr}. Vì phía người dùng được xây dựng như nhau với mọi tập meta-path nên phép so sánh giữa các tập chỉ phụ thuộc vào phía sản phẩm. Các vectơ nhúng người dùng chiếm \val{han-user-params} triệu trong số \val{v3-han-params-min}--\val{v3-han-params-max} triệu tham số của HAN.
 
-Dựng đồ thị cho từng meta-path: HAN cần một đồ thị trên tập sản phẩm cho mỗi meta-path (Mục 2.4). Đồ thị của một meta-path được tính bằng cách nhân lần lượt các ma trận kề dọc theo meta-path, trong đó quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện. Mỗi phần tử của tích là số đường đi theo meta-path giữa hai sản phẩm. Nếu không được cắt tỉa, một meta-path có hai bước qua người dùng sẽ nối một sản phẩm với phần lớn các sản phẩm khác. Vì vậy sau mỗi bước nhân, đề án chỉ giữ lại \val{han-set-topk} láng giềng có số đường đi lớn nhất cho mỗi sản phẩm. Khi số đường đi bằng nhau, các láng giềng được chọn ngẫu nhiên với một seed cố định để không sản phẩm nào được ưu tiên theo mã sản phẩm. Đồ thị cuối cùng không có trọng số, được đối xứng hóa và có thêm một cạnh tự nối cho mỗi sản phẩm như Định nghĩa 3 ở Mục 2.2. Cách cắt tỉa này khác với HAN gốc vốn dùng mọi láng giềng theo meta-path \cite{wang2019heterogeneous}. Khác với bước tìm kiếm tự động (Mục 3.2.1), đồ thị của các meta-path qua người dùng vẫn giữ cạnh huấn luyện đang được tính điểm. Các cạnh xác thực và thử nghiệm không bao giờ nằm trong các đồ thị này.
+Trọng số của các meta-path: Theo cách cài đặt thông thường, tầng chú ý cấp độ nút của mỗi meta-path được khởi tạo ngẫu nhiên riêng và trọng số $\beta$ của các meta-path được học ngay từ epoch đầu. Khi thử cách này, trọng số mà HAN gán cho một meta-path phụ thuộc vào vị trí của meta-path đó trong danh sách: đảo ngược danh sách làm một meta-path khác bị loại. Ngoài ra một meta-path chiếm toàn bộ trọng số chỉ sau vài epoch. Vì vậy đề án khởi tạo tầng chú ý của mọi meta-path với cùng một bộ trọng số và thêm một giai đoạn khởi động dài \val{han-set-beta-warmup} epoch. Trong giai đoạn này, các trọng số $\beta$ được giữ bằng nhau. Nhờ vậy các meta-path chỉ khác nhau ở đồ thị mà chúng dùng.
 
-Phía người dùng: HAN chỉ mã hóa các sản phẩm. Vectơ nhúng $\mathbf{h}_p$ của sản phẩm là kết quả của chú ý cấp độ ngữ nghĩa (Mục 2.4.3). Mỗi người dùng có một vectơ nhúng tự do $\mathbf{e}_u$ như ở bước tìm kiếm tự động. Một cặp được tính điểm bằng công thức \eqref{eq:score} và mô hình được huấn luyện với hàm mất mát BPR ở công thức \eqref{eq:bpr}. Vì phía người dùng giống nhau với mọi tập meta-path nên phép so sánh giữa các tập chỉ phụ thuộc vào phía sản phẩm. Các vectơ nhúng người dùng chiếm \val{han-user-params} triệu trong số \val{v3-han-params-min}--\val{v3-han-params-max} triệu tham số của HAN. Đề án chỉ dùng meta-path phía sản phẩm vì HAN chỉ mã hóa sản phẩm và mỗi meta-path phải cho một đồ thị sản phẩm.
+Cài đặt: Đề án tự cài đặt HAN bằng PyTorch. Chú ý cấp độ nút theo mã nguồn gốc của HAN, còn chú ý cấp độ ngữ nghĩa theo các công thức trong bài báo gốc \cite{wang2019heterogeneous}. Đề án cũng tự viết bước lan truyền ngược của phép nhân ma trận thưa. Nhờ vậy các đồ thị meta-path có tới gần \val{han-graph-edges-max} triệu cạnh vẫn vừa với bộ nhớ của một GPU \val{env-gpu-mem}~GB.
 
-Trọng số của các meta-path: Theo cách cài đặt thông thường, tầng chú ý cấp độ nút của mỗi meta-path được khởi tạo ngẫu nhiên riêng và trọng số $\beta$ của các meta-path được học ngay từ epoch đầu. Khi thử cách này, trọng số mà HAN gán cho một meta-path phụ thuộc vào vị trí của meta-path đó trong danh sách: đảo ngược danh sách làm một meta-path khác bị loại. Ngoài ra nếu không có giai đoạn khởi động, một meta-path chiếm toàn bộ trọng số chỉ sau vài epoch. Vì vậy đề án khởi tạo tầng chú ý của mọi meta-path với cùng một bộ trọng số và giữ các trọng số $\beta$ bằng nhau trong \val{han-set-beta-warmup} epoch đầu. Nhờ vậy các meta-path chỉ khác nhau ở đồ thị mà chúng dùng.
+\subsection*{3.3.2. Tích hợp meta-path vào metapath2vec}
+\addcontentsline{toc}{subsection}{3.3.2. Tích hợp meta-path vào metapath2vec}
 
-Cài đặt: Đề án tự cài đặt HAN bằng PyTorch. Chú ý cấp độ nút theo mã nguồn gốc của HAN, còn chú ý cấp độ ngữ nghĩa theo các công thức trong bài báo gốc \cite{wang2019heterogeneous}. Cách cài đặt riêng cho phép tự viết bước lan truyền ngược của phép nhân ma trận thưa. Nhờ vậy đồ thị của mỗi meta-path với hàng triệu cạnh vẫn vừa với bộ nhớ của một GPU \val{env-gpu-mem}~GB. Một cấu hình duy nhất được dùng cho mọi tập meta-path (Mục 4.3).
+metapath2vec dùng cùng các tập meta-path với HAN. Với mỗi tập, các bước đi ngẫu nhiên bắt đầu từ mọi sản phẩm và đi theo mọi meta-path của tập đó. Ở mỗi bước đi, nút tiếp theo được chọn ngẫu nhiên đều trong các láng giềng thuộc loại kế tiếp của meta-path. Quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện nên các cạnh xác thực và thử nghiệm không bao giờ xuất hiện trong các chuỗi. Mô hình skip-gram được huấn luyện với các mẫu âm cùng loại với nút ngữ cảnh như metapath2vec++ \cite{dong2017metapath2vec} để mô hình không thể chỉ học cách phân biệt các loại nút. Các mẫu âm này được lấy ngẫu nhiên đều. Sau khi huấn luyện, các vectơ nhúng được giữ cố định và một cặp người dùng và sản phẩm được tính điểm bằng công thức \eqref{eq:score}.
 
-\subsection*{3.3.3. Tích hợp meta-path vào metapath2vec}
-\addcontentsline{toc}{subsection}{3.3.3. Tích hợp meta-path vào metapath2vec}
+Đề án tự cài đặt metapath2vec vì lớp có sẵn của thư viện PyTorch Geometric chỉ được thiết kế cho một meta-path, trong khi mỗi tập có nhiều meta-path.
 
-metapath2vec dùng cùng các tập meta-path với HAN. Với mỗi tập, các bước đi ngẫu nhiên bắt đầu từ mọi sản phẩm và đi theo mọi meta-path của tập đó. Ở mỗi bước đi, nút tiếp theo được chọn đều trong các láng giềng thuộc loại kế tiếp của meta-path. Quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện nên các cạnh xác thực và thử nghiệm không bao giờ xuất hiện trong các chuỗi. Mô hình skip-gram được huấn luyện với các mẫu âm rút đều trong cùng loại với nút ngữ cảnh như metapath2vec++ \cite{dong2017metapath2vec} để mô hình không thể chỉ học cách phân biệt các loại nút. Sau khi huấn luyện, các vectơ nhúng được giữ cố định và một cặp người dùng và sản phẩm được tính điểm bằng công thức \eqref{eq:score}.
-
-Đề án tự cài đặt metapath2vec vì lớp có sẵn của thư viện PyTorch Geometric chỉ được thiết kế cho một meta-path, trong khi mỗi tập có nhiều meta-path. Nhờ vậy mô hình cũng dùng chung dữ liệu đầu vào, phép chia và phần đánh giá với HAN.
-
-\subsection*{3.3.4. Mô hình cơ sở}
-\addcontentsline{toc}{subsection}{3.3.4. Mô hình cơ sở}
+\subsection*{3.3.3. Mô hình cơ sở GAT}
+\addcontentsline{toc}{subsection}{3.3.3. Mô hình cơ sở GAT}
 
 GAT là mô hình cơ sở không dùng meta-path. Kết quả của GAT cho biết một mô hình học trực tiếp trên toàn bộ đồ thị đạt được đến đâu. Mô hình chạy trên một đồ thị gồm mọi quan hệ của HIN (Mục 2.2) và bỏ qua loại nút, ngoại trừ một phép chiếu đặc trưng đầu vào riêng cho từng loại nút. Vectơ của người dùng và của sản phẩm cùng được tạo ra từ mạng này và được huấn luyện bằng hàm mất mát BPR. Cách dùng này khác với thực nghiệm trong bài báo gốc của HAN, nơi GAT được chạy trên đồ thị của từng meta-path và kết quả tốt nhất được báo cáo \cite{wang2019heterogeneous}.
 
-Vì đồ thị chứa mọi cạnh huấn luyện nên khi tính điểm một cạnh huấn luyện $(u, p)$, GAT có thể dựa vào chính cạnh đó. Trong khi đó một cạnh thử nghiệm không bao giờ nằm trong đồ thị. Để điều kiện huấn luyện giống với khi thử nghiệm, mỗi bước huấn luyện tạm bỏ các cạnh đang được tính điểm khỏi đồ thị. Trong HAN, các cạnh này vẫn nằm trong đồ thị (Mục 3.3.2). Phần xác thực và thử nghiệm dùng toàn bộ đồ thị huấn luyện. Khác với GAT gốc, tầng cuối nối các đầu chú ý và không có hàm phi tuyến vì đầu ra là vectơ nhúng dùng để tính điểm chứ không phải để phân loại.
+Vì đồ thị chứa mọi cạnh huấn luyện nên khi tính điểm một cạnh huấn luyện $(u, p)$, GAT có thể dựa vào chính cạnh đó. Trong khi đó một cạnh thử nghiệm không bao giờ nằm trong đồ thị. Để điều kiện huấn luyện giống với khi thử nghiệm, mỗi bước huấn luyện tạm bỏ các cạnh đang được tính điểm khỏi đồ thị. Trong HAN, các cạnh này vẫn nằm trong đồ thị (Mục 3.3.1). Phần xác thực và thử nghiệm dùng toàn bộ đồ thị huấn luyện. Khác với GAT gốc, tầng cuối nối các đầu chú ý và không có hàm phi tuyến vì đầu ra là vectơ nhúng dùng để tính điểm chứ không phải để phân loại.
 
 \clearpage
 
