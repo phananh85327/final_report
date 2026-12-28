@@ -1761,16 +1761,16 @@ Dịch vụ tính điểm của người dùng với mọi sản phẩm bằng t
 \subsection*{4.5.2. Giao diện web}
 \addcontentsline{toc}{subsection}{4.5.2. Giao diện web}
 
-Giao diện web được viết bằng thư viện React và lấy mọi thông tin từ dịch vụ gợi ý. Tên sản phẩm và tên danh mục được giữ nguyên bằng tiếng Anh như trong dữ liệu.
+Giao diện web được viết bằng thư viện React và lấy mọi thông tin từ dịch vụ gợi ý. Giao diện hiển thị tên sản phẩm, mô tả danh mục, chỉ số đánh giá trung bình và danh sách sản phẩm gợi ý. Người xem cũng có thể so sánh trực tiếp các tập tự động với các tập thủ công trên cùng một người dùng hay một sản phẩm. Tên sản phẩm và tên danh mục được giữ nguyên bằng tiếng Anh như trong dữ liệu.
 
 Trang chủ (Hình \ref{fig:app_home}) cho phép xem gợi ý cho một mã khách hàng hoặc tìm một sản phẩm. Trang cũng có một số sản phẩm và người dùng mẫu được chọn sao cho người xem dễ nhận ra một danh sách gợi ý hợp lý. Chẳng hạn danh sách gợi ý cho một người dùng đã nhận xét nhiều sách lập trình nên gồm các sách lập trình khác. Ảnh bìa được lấy từ Open Library \cite{openlibrary_covers} và Cover Art Archive \cite{coverartarchive}. Các ảnh này chỉ được hiển thị chứ không được mô hình nào sử dụng.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
   \centering
   % Screenshot taken on the user's machine with han-recommend's scripts/shots.mjs (app_home.png). It
   % appears as soon as Images/app_home.png exists. Until then a framed placeholder keeps its place.
   \IfFileExists{Images/app_home.png}{%
-    \includegraphics[width=0.56\textwidth,height=0.72\textheight,keepaspectratio]{Images/app_home.png}%
+    \includegraphics[width=0.84\textwidth,height=0.78\textheight,keepaspectratio]{Images/app_home.png}%
   }{%
     \fbox{\parbox[c][7cm][c]{0.9\textwidth}{\centering Ảnh chụp màn hình trang chủ sẽ được chèn ở đây\\[0.5em] (\texttt{Images/app\_home.png})}}%
   }
@@ -1780,12 +1780,12 @@ Trang chủ (Hình \ref{fig:app_home}) cho phép xem gợi ý cho một mã khá
 
 Trang người dùng (Hình \ref{fig:app_user}) là trang chính để xem danh sách gợi ý. Phần đầu trang liệt kê các sản phẩm mà người dùng đã nhận xét tích cực. Phần dưới đặt danh sách gợi ý của các mô hình cạnh nhau, mỗi mô hình một cột cùng loại tập meta-path và Hit@10 lấy mẫu của lần chạy đó (Mục 4.4.1). Một sản phẩm có mặt trong nhiều danh sách được ghi kèm số danh sách đó nên người xem thấy ngay các mô hình đồng ý với nhau đến đâu. Người xem chọn được các mô hình, độ dài danh sách và việc có đưa các sản phẩm đã nhận xét vào danh sách hay không. Hình \ref{fig:app_user} là trang của một người dùng đã nhận xét nhiều sách lập trình. Hình này đặt cạnh nhau danh sách 5 sản phẩm của bốn phương án với 6 meta-path và của GAT.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
   \centering
   % Screenshot taken on the user's machine with han-recommend's scripts/shots.mjs. It appears as
   % soon as Images/app_user.png exists. Until then a framed placeholder keeps its place.
   \IfFileExists{Images/app_user.png}{%
-    \includegraphics[width=1.0\textwidth,height=0.72\textheight,keepaspectratio]{Images/app_user.png}%
+    \includegraphics[width=1.0\textwidth,height=0.78\textheight,keepaspectratio]{Images/app_user.png}%
   }{%
     \fbox{\parbox[c][7cm][c]{0.9\textwidth}{\centering Ảnh chụp màn hình trang người dùng sẽ được chèn ở đây\\[0.5em] (\texttt{Images/app\_user.png})}}%
   }
@@ -1795,12 +1795,12 @@ Trang người dùng (Hình \ref{fig:app_user}) là trang chính để xem danh 
 
 Trang sản phẩm (Hình \ref{fig:app_product}, sách Effective C++) hiện thông tin và mọi chuỗi danh mục của một sản phẩm cùng các sản phẩm tương tự theo từng mô hình.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
   \centering
   % Screenshot taken on the user's machine with han-recommend's scripts/shots.mjs. It appears as
   % soon as Images/app_product.png exists. Until then a framed placeholder keeps its place.
   \IfFileExists{Images/app_product.png}{%
-    \includegraphics[width=0.7\textwidth,height=0.72\textheight,keepaspectratio]{Images/app_product.png}%
+    \includegraphics[width=0.69\textwidth,height=0.78\textheight,keepaspectratio]{Images/app_product.png}%
   }{%
     \fbox{\parbox[c][7cm][c]{0.9\textwidth}{\centering Ảnh chụp màn hình trang sản phẩm sẽ được chèn ở đây\\[0.5em] (\texttt{Images/app\_product.png})}}%
   }
@@ -1810,20 +1810,18 @@ Trang sản phẩm (Hình \ref{fig:app_product}, sách Effective C++) hiện th�
 
 Trang Mô hình (Hình \ref{fig:app_models}) liệt kê các kết quả đang được phục vụ cùng meta-path, Hit@10, NDCG@10 và BPR xác thực của từng lần chạy. Trang này chỉ có các tập đại diện, còn kết quả của cả \val{v3-nsets} tập nằm ở Bảng \ref{tab:main}. Các giá trị này là của seed 1 nên có thể khác một chút so với trung bình ba seed ở Mục 4.4.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
   \centering
   % Screenshot taken on the user's machine with han-recommend's scripts/shots.mjs. It appears as
   % soon as Images/app_models.png exists. Until then a framed placeholder keeps its place.
   \IfFileExists{Images/app_models.png}{%
-    \includegraphics[width=1.0\textwidth,height=0.72\textheight,keepaspectratio]{Images/app_models.png}%
+    \includegraphics[width=1.0\textwidth,height=0.78\textheight,keepaspectratio]{Images/app_models.png}%
   }{%
     \fbox{\parbox[c][7cm][c]{0.9\textwidth}{\centering Ảnh chụp màn hình trang các mô hình sẽ được chèn ở đây\\[0.5em] (\texttt{Images/app\_models.png})}}%
   }
   \caption{Trang các mô hình đang được phục vụ.}
   \label{fig:app_models}
 \end{figure}
-
-Như vậy ứng dụng hiển thị tên sản phẩm, mô tả danh mục, chỉ số đánh giá trung bình và danh sách sản phẩm gợi ý. Ngoài ra người xem có thể so sánh trực tiếp các tập tự động với các tập thủ công trên cùng một người dùng hay một sản phẩm.
 
 \clearpage
 
