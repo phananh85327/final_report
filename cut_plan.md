@@ -18,17 +18,16 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 84 |
-| 2 | 4.3.1, 4.4.7 | Shorten two long explanations | 1 | 83 |
-| 3 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 82 |
-| 4 | Chapter 2 | Shorten the general background in 2.1 | 1 | 81 |
+| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 4 | 83 |
+| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 82 |
+| 3 | Chapter 2 | Shorten the general background in 2.1 | 1 | 81 |
 
 - **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 and 2 give 83 pages.
-- The steps don't depend on each other. If only one is used, step 2 saves none. The others save the same.
-- Step 4 comes last because Chapter 2 has already been reviewed.
-- No step changes a main result, a formula or a conclusion. Steps 2 to 4 only leave out details and repeated text.
-- **Already done:** 2.3, 3.3, 4.1, 4.2, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 have no step any more, because small cuts there no longer save a page.
+- **To be comfortable:** steps 1 and 2 give 82 pages.
+- The steps don't depend on each other. Each one saves the same when it is used alone.
+- Step 3 comes last because Chapter 2 has already been reviewed.
+- No step changes a main result, a formula or a conclusion. Steps 2 and 3 only leave out details and repeated text.
+- **Already done:** 2.3, 3.3, 4.1, 4.2, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.3.1 and 4.4.7 have no step any more, because small cuts there no longer save a page.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does
@@ -39,20 +38,15 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the main comparison) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its tables and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 4 pages. The whole file then has 88 pages, and 87 after step 2.
+- The appendix has 4 pages. The whole file then has 87 pages, and 86 after step 2.
 
-### Step 2. Two long explanations in 4.3.1 and 4.4.7
-
-- **Shorter:** the paragraph about M1 and M4 in 4.3.1 and the explanation of the two rankings in 4.4.7.
-- **Watch:** keep the sentence that M1 and M4 were dropped after the seed 1 results. Without it, the report would hide a choice that the council may ask about.
-
-### Step 3. Chapter 3
+### Step 2. Chapter 3
 
 - **Why it is safe:** the five points of 3.1 are explained again in 3.2 to 4.5, and Hình 3.1 shows them. Each point keeps one to three sentences and a pointer to its section.
 - **Also:** move the paragraph about the three code repositories behind Hình 3.1. Without this, the figure leaves most of the page before it empty.
 - **Watch:** check that Bảng 3.1, Hình 3.2 and Bảng 3.2 still stand next to their text.
 
-### Step 4. Chapter 2
+### Step 3. Chapter 2
 
 - **Why it is safe:** 2.1 is common knowledge. Every formula stays.
 
@@ -103,47 +97,6 @@ Phụ lục gồm các bảng và hình hỗ trợ cho Chương 4.
 ```
 
 ### Texts for step 2
-
-**4.3.1:** replace “Hai tập thủ công khác: Mã nguồn còn…” with:
-
-```latex
-Hai tập thủ công khác: Mã nguồn còn hai tập thủ công M1 (\texttt{\val{set-m1}}) và M4
-(\texttt{\val{set-m4}}) được thiết kế cùng lúc với các tập trên. M1 là tập duy nhất chỉ có hai
-meta-path. M4 là tập duy nhất không có meta-path nào qua người dùng nên metapath2vec không học được
-vectơ nhúng người dùng (Mục 3.3.3). Sau khi đã có kết quả seed 1, phép so sánh được thu hẹp bằng
-cách bỏ hai tập này nên chúng chỉ được chạy với seed 1. HAN đạt Hit@10 lấy mẫu \val{han-m1-hit-s1}
-với M1 và \val{han-m4-hit-s1} với M4, so với khoảng \val{v3-han-hit-min}--\val{v3-han-hit-max} của
-\val{v3-nsets} tập. Vì vậy, đưa hai tập này vào so sánh sẽ làm trung bình Hit@10 của nhóm thủ công
-thấp đi trong cả hai mô hình. Phép so sánh các tập có cùng số meta-path không dùng chúng.
-```
-
-**4.4.7:** replace “Danh sách gợi ý: Hai mô hình cũng…” with:
-
-```latex
-Danh sách gợi ý: Hai mô hình cũng gợi ý những sản phẩm rất khác nhau. Trong 10 sản phẩm đứng đầu khi
-xếp hạng toàn bộ cho \val{bg-users} người dùng thử nghiệm (seed 1), các sản phẩm của HAN có trung vị
-\val{v3-bg-han-deg-med} người dùng huấn luyện còn của metapath2vec là \val{v3-bg-mtv-deg-med}, so
-với \val{bg-all-deg} của một sản phẩm trung bình. Như vậy HAN gợi ý những sản phẩm phổ biến hơn
-nhiều so với metapath2vec.
-```
-
-**4.4.7:** replace “Vì sao hai cách xếp hạng khác nhau:…” with:
-
-```latex
-Vì sao hai cách xếp hạng khác nhau: Với HAN, thứ tự của \val{v3-nsets} tập theo hai cách xếp hạng
-khá giống nhau (hệ số Spearman \valt{v3-han-sf-rho}). Với metapath2vec, hệ số này chỉ là
-\valt{v3-mtv-sf-rho}. Theo Hit@10 lấy mẫu, một tập càng chứa nhiều meta-path danh mục gần rỗng thì
-kết quả của metapath2vec càng thấp (hệ số \valt{v3-mtv-empty-hit-rho}) vì mô hình này không có trọng
-số nào để giảm phần của một meta-path. Khi xếp hạng toàn bộ, thứ tự của metapath2vec đi theo mức đa
-dạng của danh sách gợi ý, tức số sản phẩm khác nhau trong 10 sản phẩm đứng đầu của \val{bg-users}
-người dùng thử nghiệm (hệ số \valt{v3-mtv-distinct-fhit-rho} ở seed 1). Danh sách của các tập tự
-động đa dạng hơn với 4 meta-path, còn danh sách của M6 đa dạng hơn với 6 meta-path. Điều này khớp
-với kết quả xếp hạng toàn bộ ở Mục 4.4.2. Đây là loại khác biệt giữa xếp hạng lấy mẫu và xếp hạng
-toàn bộ mà Krichene và Rendle đã cảnh báo \cite{krichene2022sampled}. Các hệ số trên chỉ gợi ý một
-cách giải thích chứ không phải kết quả của một phép kiểm tra riêng.
-```
-
-### Texts for step 3
 
 **3.1:** replace “Xử lý dữ liệu và dựng đồ thị:…” with:
 
@@ -214,7 +167,7 @@ từ dữ liệu của bộ mã nguồn HAN rồi so sánh với bản ghi này.
 tay này và các mô hình từ chối một đồ thị được dựng từ một phép chia khác.
 ```
 
-### Texts for step 4
+### Texts for step 3
 
 **2.1:** replace “Phương pháp lọc cộng tác: Đây là một…” with:
 
