@@ -1589,24 +1589,21 @@ Hạng $\alpha$ trung bình của các meta-path trong một tập cũng không 
 
 Cách đo: Hình \ref{fig:path_weights} so sánh mức ưa thích của tìm kiếm tự động đối với từng meta-path với trọng số mà HAN gán cho meta-path đó. Mức ưa thích là hạng $\alpha$ trung bình qua các lần chạy của cả hai kích thước 4 và 6. Trọng số là giá trị $\beta$ trung bình trên các tập chứa meta-path đó với seed 1, tính theo bội số của mức chia đều. Meta-path có $\beta$ gốc dưới \val{weight-drop} được xem là bị HAN loại.
 
-\begin{figure}[!htb]
-  \centering
-  \input{Figures/path_weights}
-  \caption{Mức ưa thích của tìm kiếm tự động và trọng số của HAN đối với từng meta-path của \val{v3-nsets} tập.}
-  \label{fig:path_weights}
-\end{figure}
-
 Các meta-path qua người dùng: PUPUP vốn nối các sản phẩm qua hai người dùng có mặt trong cả \val{searched-with-pupup} tập tự động, còn PUPPUP có mặt trong \val{searched-with-puppup} tập. Qua \val{v3-seeds} seed, HAN không loại meta-path qua người dùng nào trong \val{v3-kind-users-uses-all} lần dùng và gán cho chúng trọng số cao hơn mức chia đều (trung vị \val{v3-kind-users-weight} với seed 1).
 
 Các meta-path danh mục gần rỗng: Mỗi tập tự động chứa \val{searched-empty-min} đến \val{searched-empty-max} meta-path như vậy và \val{v3-empty-multi-sets} tập chứa ít nhất hai. Trong \val{v3-empty-kept-one} trên \val{v3-empty-multi-runs} lần chạy của \val{v3-empty-multi-sets} tập này, HAN chỉ giữ đúng một meta-path gần rỗng, khớp với lý do thứ nhất. Meta-path được giữ vẫn có thể nhận trọng số cao như PCCP ở Hình \ref{fig:path_weights}, có lẽ vì đồ thị này giữ đặc trưng riêng của từng sản phẩm. PPCCPP bị loại trong mọi lần chạy. Vì vậy các tập tự động có 6 meta-path vận hành như các tập có 4 meta-path.
 
 Các meta-path danh mục dày đặc: Trong HAN, các meta-path này nhận được khoảng mức chia đều hoặc hơn (trung vị \val{v3-kind-cat-weight}). Có \val{chk-dense-n} trong \val{search-cands} ứng viên là meta-path danh mục đến được gần như mọi sản phẩm. Không tập tự động nào chứa một trong số đó, trong khi mọi tập thủ công có 4 hoặc 6 meta-path đều chứa ít nhất một. Vì vậy, phép so sánh ở Mục 4.4.2 không tách được tác động của loại meta-path này khỏi các khác biệt khác giữa hai nhóm.
 
-Khoảng cách theo nhóm sản phẩm: Một bước đơn lẻ trên cây danh mục (PCCP) nối \val{bg-pccp-reach-products-pct}\% số sản phẩm với một sản phẩm khác. Các sản phẩm này phần lớn là DVD và video. Với $M = 6$, trên các sản phẩm mà PCCP không đến được, Hit@10 lấy mẫu của các tập tự động thấp hơn của M6 trung bình \val{v3-bg-6-gapabs-no}. Trên các sản phẩm mà PCCP đến được, khoảng cách này là \val{v3-bg-6-gapabs-reach} (seed 1). Như vậy, khoảng cách với 6 meta-path chủ yếu nằm ở sách và nhạc. Đây là những sản phẩm mà các meta-path danh mục của các tập tự động hiếm khi đến được. Với $M = 4$, hai khoảng cách này gần nhau hơn (\val{v3-bg-4-gapabs-no} và \val{v3-bg-4-gapabs-reach}).
+Khoảng cách theo nhóm sản phẩm: Một bước đơn lẻ trên cây danh mục (PCCP) nối \val{bg-pccp-reach-products-pct}\% số sản phẩm với một sản phẩm khác, phần lớn là DVD và video. Với $M = 6$, trên các sản phẩm mà PCCP không đến được, Hit@10 lấy mẫu của các tập tự động thấp hơn của M6 trung bình \val{v3-bg-6-gapabs-no}. Trên các sản phẩm mà PCCP đến được, khoảng cách này là \val{v3-bg-6-gapabs-reach} (seed 1). Như vậy, khoảng cách với 6 meta-path chủ yếu nằm ở sách và nhạc. Đây là những sản phẩm mà các meta-path danh mục của các tập tự động hiếm khi đến được. Với $M = 4$, hai khoảng cách này gần nhau hơn (\val{v3-bg-4-gapabs-no} và \val{v3-bg-4-gapabs-reach}).
 
 Kiểm tra bổ sung: Để xem một meta-path danh mục dày đặc có thu hẹp khoảng cách này không, đề án chạy thêm một lần với seed 1 cho mỗi kích thước tập. Trong tập \texttt{a1}, PPCCPP được thay bằng PCP. HAN loại PPCCPP trong mọi lần chạy, còn PCP có trong cả M5 và M6. Mọi thiết lập khác được giữ nguyên. Với 4 meta-path, Hit@10 lấy mẫu tăng \val{chk-f4-gain} và chỉ còn thấp hơn M5 \val{chk-f4-below-m5} (Bảng \ref{tab:check_pcp}). Với 6 meta-path, Hit@10 lấy mẫu tăng \val{chk-f6-gain} nhưng vẫn thấp hơn M6 \val{chk-f6-below-m6}. Tập này chỉ còn 4 meta-path có tác dụng vì HAN vẫn loại \val{chk-f6-dropped} meta-path danh mục gần rỗng còn lại. BPR xác thực cũng giảm ở cả hai kích thước tập. Phần tăng chủ yếu nằm ở các sản phẩm mà PCCP không đến được. Ở đó, khoảng cách với M5 giảm từ \val{chk-a1-4-gap-no} xuống \valt{chk-f4-gap-no} và khoảng cách với M6 giảm từ \val{chk-a1-6-gap-no} xuống \val{chk-f6-gap-no}.
 
-\begin{table}[!htb]
+Các lần chạy này được thực hiện sau khi đã có kết quả và chỉ dùng một seed nên không làm thay đổi các kết quả ở Mục 4.4.2. Tập đã thay cũng không còn là lựa chọn của LMSPS, trong khi đề án đánh giá chính các tập do LMSPS chọn.
+
+Giai đoạn khởi động: Kết quả của HAN còn phụ thuộc vào giai đoạn khởi động của trọng số meta-path. Với giai đoạn khởi động \val{wu5-warmup} epoch thay vì \val{han-set-beta-warmup} epoch (seed 1 trên cả \val{v3-nsets} tập), Hit@10 lấy mẫu của HAN thấp hơn về trung bình (\val{v3-wu5-diff-mean}) và HAN loại nhiều meta-path hơn (\val{v3-wu5-dropped} trọng số dưới \val{weight-drop} so với \val{v3-han-dropped}). Với $M = 4$, tập thủ công vẫn cao hơn trong \val{v3-wu5-4-wins-man} trên \val{v3-han-4-hit-pairs} cặp. Với $M = 6$, cả ba tập tự động đều cao hơn M6. Khi đó M6 chỉ giữ \val{wu5-m6-kept} trong 6 meta-path. Phép kiểm tra này dùng một seed và không được lên kế hoạch từ trước nên không làm thay đổi các kết quả ở Mục 4.4.2. Tuy nhiên, kết quả này cho thấy phép so sánh phụ thuộc vào cách HAN học trọng số meta-path nên trọng số $\beta$ chỉ là một chỉ dẫn chứ không phải một số đo chính xác.
+
+\begin{table}[H]
 \centering
 \caption{Kiểm tra bổ sung với seed 1: Hit@10 thử nghiệm của HAN khi thay PPCCPP bằng PCP trong tập \texttt{a1}.}
 \label{tab:check_pcp}
@@ -1626,9 +1623,12 @@ Kiểm tra bổ sung: Để xem một meta-path danh mục dày đặc có thu h
 \end{tabularx}}
 \end{table}
 
-Các lần chạy này được thực hiện sau khi đã có kết quả và chỉ dùng một seed nên không làm thay đổi các kết quả ở Mục 4.4.2. Tập đã thay cũng không còn là lựa chọn của LMSPS, trong khi đề án đánh giá chính các tập do LMSPS chọn.
-
-Giai đoạn khởi động: Kết quả của HAN còn phụ thuộc vào giai đoạn khởi động của trọng số meta-path. Với giai đoạn khởi động \val{wu5-warmup} epoch thay vì \val{han-set-beta-warmup} epoch (seed 1 trên cả \val{v3-nsets} tập), Hit@10 lấy mẫu của HAN thấp hơn về trung bình (\val{v3-wu5-diff-mean}) và HAN loại nhiều meta-path hơn (\val{v3-wu5-dropped} trọng số dưới \val{weight-drop} so với \val{v3-han-dropped}). Với $M = 4$, tập thủ công vẫn cao hơn trong \val{v3-wu5-4-wins-man} trên \val{v3-han-4-hit-pairs} cặp. Với $M = 6$, cả ba tập tự động đều cao hơn M6. Khi đó M6 chỉ giữ \val{wu5-m6-kept} trong 6 meta-path. Phép kiểm tra này dùng một seed và không được lên kế hoạch từ trước nên không làm thay đổi các kết quả ở Mục 4.4.2. Tuy nhiên, kết quả này cho thấy phép so sánh phụ thuộc vào cách HAN học trọng số meta-path nên trọng số $\beta$ chỉ là một chỉ dẫn chứ không phải một số đo chính xác.
+\begin{figure}[H]
+  \centering
+  \input{Figures/path_weights}
+  \caption{Mức ưa thích của tìm kiếm tự động và trọng số của HAN đối với từng meta-path của \val{v3-nsets} tập.}
+  \label{fig:path_weights}
+\end{figure}
 
 \subsection*{4.4.5. HAN và metapath2vec}
 \addcontentsline{toc}{subsection}{4.4.5. HAN và metapath2vec}
@@ -1647,7 +1647,11 @@ Hai cách xếp hạng trong metapath2vec: Trong HAN, thứ tự của \val{v3-n
 
 Khi khởi động, dịch vụ mở các tệp vectơ đã lưu của các mô hình rồi đọc đồ thị cùng các bảng sản phẩm, người dùng và danh mục của bước trích xuất (Mục 4.1). Sau đó dịch vụ trả lời các yêu cầu ở Bảng \ref{tab:api}, trong đó \texttt{<id>} là mã khách hàng hoặc chỉ số của người dùng và \texttt{<asin>} là mã ASIN của sản phẩm.
 
-\begin{table}[!htb]
+Dịch vụ phục vụ các lần chạy với seed 1 của HAN và metapath2vec trên hai tập thủ công M5 (4 meta-path) và M6 (6 meta-path), của HAN+LMSPS và metapath2vec+LMSPS trên tập \texttt{a1} của mỗi kích thước. Mọi kết quả khác có thể được phục vụ bằng một tùy chọn khi khởi động.
+
+Dịch vụ tính điểm của người dùng với mọi sản phẩm bằng tích vô hướng ở công thức \eqref{eq:score} rồi giữ lại các sản phẩm có điểm cao nhất. Mặc định mọi sản phẩm mà người dùng đã nhận xét tích cực đều bị loại khỏi danh sách, kể cả các sản phẩm thuộc cạnh xác thực và cạnh thử nghiệm. Nhờ vậy danh sách cho thấy mô hình sẽ gợi ý gì tiếp theo. Các sản phẩm tương tự với một sản phẩm được xếp theo độ tương tự cosin giữa các vectơ. Các vectơ đã được lưu sẵn nên mỗi truy vấn chỉ cần một phép nhân ma trận với vectơ và không cần huấn luyện lại.
+
+\begin{table}[H]
 \centering
 \caption{Các yêu cầu mà dịch vụ gợi ý trả lời.}
 \label{tab:api}
@@ -1674,10 +1678,6 @@ Khi khởi động, dịch vụ mở các tệp vectơ đã lưu của các mô 
     \hline
 \end{tabularx}}
 \end{table}
-
-Dịch vụ phục vụ các lần chạy với seed 1 của HAN và metapath2vec trên hai tập thủ công M5 (4 meta-path) và M6 (6 meta-path), của HAN+LMSPS và metapath2vec+LMSPS trên tập \texttt{a1} của mỗi kích thước. Mọi kết quả khác có thể được phục vụ bằng một tùy chọn khi khởi động.
-
-Dịch vụ tính điểm của người dùng với mọi sản phẩm bằng tích vô hướng ở công thức \eqref{eq:score} rồi giữ lại các sản phẩm có điểm cao nhất. Mặc định mọi sản phẩm mà người dùng đã nhận xét tích cực đều bị loại khỏi danh sách, kể cả các sản phẩm thuộc cạnh xác thực và cạnh thử nghiệm. Nhờ vậy danh sách cho thấy mô hình sẽ gợi ý gì tiếp theo. Các sản phẩm tương tự với một sản phẩm được xếp theo độ tương tự cosin giữa các vectơ. Các vectơ đã được lưu sẵn nên mỗi truy vấn chỉ cần một phép nhân ma trận với vectơ và không cần huấn luyện lại.
 
 \subsection*{4.5.2. Giao diện web}
 \addcontentsline{toc}{subsection}{4.5.2. Giao diện web}
