@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 85 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 3.3, 4.2 and 4.3).
+- **Now:** 84 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 3.3, 4.2, 4.3 and 4.4.2).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## Pages outside the chapters
@@ -18,27 +18,27 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 2 tables and 3 screenshots. Nothing is deleted. | 2 | 83 |
-| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 82 |
-| 3 | Chapter 2 | Shorten the general background in 2.1 | 1 | 81 |
+| 1 | Chapter 4 to a new Phụ lục | Move 1 table and 3 screenshots. Nothing is deleted. | 2 | 82 |
+| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 81 |
+| 3 | Chapter 2 | Shorten the general background in 2.1 | 1 | 80 |
 
 - **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 and 2 give 82 pages.
+- **To be comfortable:** steps 1 and 2 give 81 pages.
 - Keep this order, because step 2 saves a page only after step 1.
 - Step 3 comes last because Chapter 2 has already been reviewed.
 - No step changes a result, a formula or a conclusion. Steps 2 and 3 only leave out details and repeated text.
-- **Already done:** 2.3, 3.3, 4.1, 4.2, 4.3, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.3.1 and 4.4.7 have no step any more, because the steps above are enough.
+- **Already done:** 2.3, 3.3, 4.1, 4.2, 4.3, 4.4.2, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.3.1 and 4.4.7 have no step any more, because the steps above are enough.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does
 
-### Step 1. Move supporting tables and pictures to an appendix
+### Step 1. Move a supporting table and pictures to an appendix
 
-- **Move:** Bảng 4.8 (all 12 sets with metapath2vec), Bảng 4.11 (requests of the web service) and Hình 4.4, 4.6 and 4.7 (home page, product page, model page).
+- **Move:** Bảng 4.10 (requests of the web service) and Hình 4.4, 4.6 and 4.7 (home page, product page, model page).
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the results) and Hình 4.5 (the main screen of the app).
-- **Watch:** the appendix goes between the references and the CV. Its tables and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 3 pages. The whole file then has 86 pages, and 85 after step 2.
+- **Watch:** the appendix goes between the references and the CV. Its table and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
+- The appendix has 3 pages. The whole file then has 85 pages, and 84 after step 2.
 
 ### Step 2. Chapter 3
 
@@ -81,7 +81,7 @@ These are the texts that were tested. Each entry gives the section and the first
 
 ### Texts for step 1
 
-Put this after the references (after `\endgroup` and `\clearpage`) and before the CV. Then move the five tables and figures here in this order: `tab:main_mtv`, `tab:api`, `fig:app_home`, `fig:app_product`, `fig:app_models`.
+Put this after the references (after `\endgroup` and `\clearpage`) and before the CV. Then move the table and the three figures here in this order: `tab:api`, `fig:app_home`, `fig:app_product`, `fig:app_models`.
 
 ```latex
 \chapter*{PHỤ LỤC}
@@ -89,9 +89,9 @@ Put this after the references (after `\endgroup` and `\clearpage`) and before th
 \setcounter{table}{0}\setcounter{figure}{0}
 \renewcommand{\thetable}{PL.\arabic{table}}\renewcommand{\thefigure}{PL.\arabic{figure}}
 
-Phụ lục gồm các bảng và hình hỗ trợ cho Chương 4.
+Phụ lục gồm một bảng và ba hình hỗ trợ cho Mục 4.5.
 
-% the two tables and the three figures
+% the table and the three figures
 
 \clearpage
 ```

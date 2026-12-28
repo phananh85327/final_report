@@ -1,50 +1,42 @@
-% Hình 4.2: Hit@10 thử nghiệm của HAN cho cả 12 tập (22 December 2026, the 12-set design): the same
-% data as Figure 3 of paper_v2_vn (figures/f3_sets.tex), mean and SD over three seeds, drawn in black
-% and grey with every text at body size (13 pt), as HUIT asks. The two panels of the paper (sampled,
-% full ranking) are stacked here, so that the twelve set names fit at 13 pt. Data: Figures/v3/f3_*.dat,
-% written by tools/make_v3_vals.py from results.csv; x = the set's slot (M2 M3 | M5 M7 M8 a1 a2 c |
-% M6 a1 a2 c), whose order the script checks.
+% Hình 4.2: Hit@10 thử nghiệm của HAN cho cả 12 tập (the 12-set design): the same data as Figure 3 of
+% paper_v2_vn (figures/f3_sets.tex), mean and SD over three seeds, drawn in black and grey with every
+% text at body size (13 pt), as HUIT asks. The two panels (sampled, full ranking) are stacked and share
+% the set names below, so that the twelve names fit at 13 pt. Data: Figures/v3/f3_*.dat, written by
+% tools/make_v3_vals.py from results.csv; x = the set's slot (M2 M3 | M5 M7 M8 a1 a2 c | M6 a1 a2 c),
+% whose order the script checks.
 \pgfplotsset{setshitfr/.style={
-    width=0.97\linewidth, height=7.2cm, xmin=0.3, xmax=13.9, clip=false,
-    xtick={1,2,3.6,4.6,5.6,6.6,7.6,8.6,10.2,11.2,12.2,13.2},
-    xticklabels={M2,M3,M5,M7,M8,a1,a2,c,M6,a1,a2,c}, xtick style={draw=none},
-    tick label style={font=\normalsize}, label style={font=\normalsize},
-    title style={font=\normalsize, yshift=-2pt},
+    width=0.955\linewidth, height=4.75cm, xmin=0.3, xmax=13.9, clip=false,
+    xtick={1,2,3.6,4.6,5.6,6.6,7.6,8.6,10.2,11.2,12.2,13.2}, xtick style={draw=none},
+    tick label style={font=\normalsize}, xticklabel style={text height=1.55ex, text depth=0.3ex}, scaled y ticks=false,
+    every axis y label/.style={at={(axis description cs:-0.1,0.5)}, rotate=90, anchor=south, font=\normalsize},
     ymajorgrids, grid style={black!10}, axis line style={black}, ytick style={black},
     error bars/y dir=both, error bars/y explicit,
     error bars/error bar style={line width=0.7pt, black},
     error bars/error mark options={rotate=90, mark size=2.2pt, line width=0.7pt, black}}}
 \begin{tikzpicture}
   \pgfkeys{/pgf/number format/use comma}
-  \begin{axis}[setshitfr, ymin=0.628, ymax=0.695, ytick={0.63,0.64,0.65,0.66,0.67,0.68,0.69},
+  \begin{axis}[name=sampled, setshitfr, ymin=0.628, ymax=0.695, ytick={0.64,0.66,0.68}, xticklabels={},
       yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill,
         /pgf/number format/precision=2},
-      ylabel={Hit@10 lấy mẫu}, title={Lấy mẫu (độ đo chính)},
-      legend style={font=\normalsize, at={(0.02,0.97)}, anchor=north west, draw=none,
-        fill=white, fill opacity=0.85, text opacity=1}, legend cell align=left]
+      ylabel={Hit@10 lấy mẫu},
+      legend style={font=\normalsize, at={(0.01,0.98)}, anchor=north west, draw=none, fill=none},
+      legend cell align=left]
     \draw[black!30] (axis cs:2.8,0.628) -- (axis cs:2.8,0.695);
     \draw[black!30] (axis cs:9.4,0.628) -- (axis cs:9.4,0.695);
     \addplot[only marks, mark=*, mark size=3pt, mark options={fill=black, draw=black}]
       table[x=x, y=hit, y error=hitsd] {Figures/v3/f3_searched.dat};
-    \addlegendentry{tự động (LMSPS)}
+    \addlegendentry{\,tự động}
     \addplot[only marks, mark=square*, mark size=2.8pt,
         mark options={fill=white, draw=black, line width=0.6pt}]
       table[x=x, y=hit, y error=hitsd] {Figures/v3/f3_manual.dat};
-    \addlegendentry{thủ công}
-    \node[font=\normalsize, anchor=north] at (axis cs:1.5,0.628) [yshift=-16pt] {3 meta-path};
-    \node[font=\normalsize, anchor=north] at (axis cs:6.1,0.628) [yshift=-16pt] {4 meta-path};
-    \node[font=\normalsize, anchor=north] at (axis cs:11.7,0.628) [yshift=-16pt] {6 meta-path};
+    \addlegendentry{\,thủ công}
   \end{axis}
-\end{tikzpicture}
-
-\vspace{0.6cm}
-\begin{tikzpicture}
-  \pgfkeys{/pgf/number format/use comma}
-  \begin{axis}[setshitfr, ymin=0.0160, ymax=0.0262, ytick={0.016,0.018,0.020,0.022,0.024,0.026},
-      scaled y ticks=false,
+  \begin{axis}[at={(sampled.south)}, anchor=north, yshift=-0.35cm, setshitfr,
+      ymin=0.0160, ymax=0.0262, ytick={0.018,0.020,0.022,0.024},
+      xticklabels={M2,M3,M5,M7,M8,a1,a2,c,M6,a1,a2,c},
       yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill,
         /pgf/number format/precision=3},
-      ylabel={Hit@10 toàn bộ}, title={Xếp hạng toàn bộ}]
+      ylabel={Hit@10 toàn bộ}]
     \draw[black!30] (axis cs:2.8,0.0160) -- (axis cs:2.8,0.0262);
     \draw[black!30] (axis cs:9.4,0.0160) -- (axis cs:9.4,0.0262);
     \addplot[only marks, mark=*, mark size=3pt, mark options={fill=black, draw=black}]
