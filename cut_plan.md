@@ -18,12 +18,12 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 1 table and 3 screenshots. Nothing is deleted. | 2 | 78 |
-| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 77 |
-| 3 | Chapter 2 | Shorten the general background in 2.1 | 1 | 76 |
+| 1 | Chapter 4 to a new Phụ lục | Move 1 table and 3 screenshots. Nothing is deleted. | 1 | 79 |
+| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 78 |
+| 3 | Chapter 2 | Shorten the general background in 2.1 | 1 | 77 |
 
 - **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 and 2 give 77 pages.
+- **To be comfortable:** steps 1 and 2 give 78 pages.
 - Keep this order, because step 2 saves a page only after step 1.
 - Step 3 comes last because Chapter 2 has already been reviewed.
 - No step changes a result, a formula or a conclusion. Steps 2 and 3 only leave out details and repeated text.
@@ -38,7 +38,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the results) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its table and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 3 pages. The whole file then has 81 pages, and 80 after step 2.
+- The appendix has 3 pages. The whole file then has 82 pages, and 81 after step 2.
 
 ### Step 2. Chapter 3
 
@@ -54,7 +54,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Part | Why it has to stay |
 |---|---|
-| 1.2.3, 1.2.4, 1.3, 1.4 and 1.6 | The research gap, the contributions, the research question and the meaning of the work. The council compares the conclusion with them. |
+| 1.2.2, 1.2.3, 1.3, 1.4 and 1.6 | The research gap, the contributions, the research question and the meaning of the work. The council compares the conclusion with them. |
 | 2.2 to 2.5 | The definitions and formulas that Chapters 3 and 4 build on. |
 | 3.2.1 with Bảng 3.1, and 3.3 with Bảng 3.2 | They show what this project changed in LMSPS, HAN and metapath2vec. |
 | 4.2.1 with Bảng 4.2 | The duplicate editions and the data leakage. Without this part, the results are hard to trust. |

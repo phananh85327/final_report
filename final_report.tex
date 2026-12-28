@@ -644,20 +644,17 @@ Xuất phát từ nhu cầu giảm bớt công sức của chuyên gia trong vi�
 
 Nghiên cứu về hệ thống gợi ý trên HIN và các kỹ thuật khám phá meta-path đã thu hút sự quan tâm lớn của cộng đồng học thuật trong những năm gần đây. Để làm rõ bối cảnh và giá trị của đề tài, các công trình nghiên cứu liên quan được phân tích theo các hướng tiếp cận chính và đúc kết thành khoảng trống nghiên cứu như sau:
 
-\subsection*{1.2.1. Hệ thống gợi ý dựa trên HIN}
-\addcontentsline{toc}{subsection}{1.2.1. Hệ thống gợi ý dựa trên HIN}
+\subsection*{1.2.1. Các mô hình dựa trên meta-path}
+\addcontentsline{toc}{subsection}{1.2.1. Các mô hình dựa trên meta-path}
 
-Trước sự hạn chế của các đồ thị đồng nhất trong việc biểu diễn dữ liệu thương mại điện tử thực tế, HIN ngày càng được quan tâm và sử dụng trong các hệ thống gợi ý \cite{yan2021attention}. Nhiều nghiên cứu đã khai thác HIN thông qua các mô hình học máy dựa trên ngữ cảnh meta-path. Tiêu biểu là mô hình MCRec do Hu và cộng sự đề xuất. Mô hình này dùng cơ chế đồng chú ý (co-attention) giúp các biểu diễn của người dùng, sản phẩm và ngữ cảnh meta-path bổ trợ lẫn nhau, từ đó nâng cao chất lượng gợi ý \cite{hu2018leveraging}. Sau đó, Mu và Zha giới thiệu mô hình FHRec, dùng mạng nơ-ron đồ thị cho thông tin bậc một và tổng hợp ngữ nghĩa theo meta-path cho thông tin bậc cao, rồi dung hợp hai loại thông tin này để gợi ý \cite{mu2021fhrec}. Cả hai mô hình đều dùng một tập meta-path được chọn sẵn \cite{hu2018leveraging, mu2021fhrec}.
-
-\subsection*{1.2.2. Sự phát triển của mô hình HAN}
-\addcontentsline{toc}{subsection}{1.2.2. Sự phát triển của mô hình HAN}
+Trước sự hạn chế của các đồ thị đồng nhất trong việc biểu diễn dữ liệu thương mại điện tử thực tế, HIN ngày càng được quan tâm và sử dụng trong các hệ thống gợi ý \cite{yan2021attention}. Nhiều nghiên cứu đã khai thác HIN thông qua các mô hình học máy dựa trên ngữ cảnh meta-path. Tiêu biểu là mô hình MCRec do Hu và cộng sự đề xuất. Mô hình này dùng cơ chế đồng chú ý (co-attention) giúp các biểu diễn của người dùng, sản phẩm và ngữ cảnh meta-path bổ trợ lẫn nhau, từ đó nâng cao chất lượng gợi ý \cite{hu2018leveraging}. Sau đó, Mu và Zha giới thiệu mô hình FHRec, dùng mạng nơ-ron đồ thị cho thông tin bậc một và tổng hợp ngữ nghĩa theo meta-path cho thông tin bậc cao, rồi dung hợp hai loại thông tin này để gợi ý \cite{mu2021fhrec}.
 
 Mô hình HAN được Wang và cộng sự đề xuất năm 2019. Theo các tác giả, đây là công trình đầu tiên nghiên cứu mạng nơ-ron đồ thị dị thể dựa trên cơ chế chú ý \cite{wang2019heterogeneous}. HAN áp dụng cơ chế chú ý phân cấp (hierarchical attention) gồm cấp độ nút (node-level attention) và cấp độ ngữ nghĩa (semantic-level attention). Ở cấp độ nút, mô hình đánh giá và gán trọng số khác nhau cho các nút láng giềng theo một meta-path cụ thể. Trong khi đó, cấp độ ngữ nghĩa tự động học cách dung hợp thông tin từ nhiều meta-path khác nhau để tạo ra vectơ nhúng (embedding) cuối cùng \cite{wang2019heterogeneous}.
 
-Sau HAN, nhiều mô hình khác cũng dùng cơ chế chú ý trên các meta-path. HGRec tổng hợp các nút láng giềng nhiều bước theo meta-path và dung hợp nhiều meta-path bằng cơ chế chú ý \cite{shi2020hgrec}. AMERec của Yan và cộng sự xét cả sự khác biệt về ngữ nghĩa giữa các meta-path và sự khác biệt về ảnh hưởng giữa các cặp láng giềng trong từng meta-path cho bài toán dự đoán điểm đánh giá \cite{yan2021attention}. Tuy nhiên, các mô hình này đều nhận một tập meta-path cho sẵn làm đầu vào \cite{wang2019heterogeneous, shi2020hgrec, yan2021attention}. Theo Ning và cộng sự, các tập này thường được chọn thủ công dựa trên kiến thức của chuyên gia. Việc chọn đúng rất khó vì độ phức tạp của việc tìm tập meta-path tốt nhất tăng theo hàm mũ của độ dài và số lượng meta-path \cite{ning2022automatic}.
+Sau HAN, nhiều mô hình khác cũng dùng cơ chế chú ý trên các meta-path. HGRec tổng hợp các nút láng giềng nhiều bước theo meta-path và dung hợp nhiều meta-path bằng cơ chế chú ý \cite{shi2020hgrec}. AMERec của Yan và cộng sự xét cả sự khác biệt về ngữ nghĩa giữa các meta-path và sự khác biệt về ảnh hưởng giữa các cặp láng giềng trong từng meta-path cho bài toán dự đoán điểm đánh giá \cite{yan2021attention}. Tuy nhiên, cả năm mô hình trên đều nhận một tập meta-path cho sẵn làm đầu vào \cite{hu2018leveraging, mu2021fhrec, wang2019heterogeneous, shi2020hgrec, yan2021attention}. Theo Ning và cộng sự, các tập này thường được chọn thủ công dựa trên kiến thức của chuyên gia. Việc chọn đúng rất khó vì độ phức tạp của việc tìm tập meta-path tốt nhất tăng theo hàm mũ của độ dài và số lượng meta-path \cite{ning2022automatic}.
 
-\subsection*{1.2.3. Bài toán khám phá và lựa chọn meta-path tự động}
-\addcontentsline{toc}{subsection}{1.2.3. Bài toán khám phá và lựa chọn meta-path tự động}
+\subsection*{1.2.2. Bài toán khám phá và lựa chọn meta-path tự động}
+\addcontentsline{toc}{subsection}{1.2.2. Bài toán khám phá và lựa chọn meta-path tự động}
 
 Nhận thấy hạn chế của việc lựa chọn meta-path thủ công, nhiều nghiên cứu đã hướng tới việc tự động hóa quá trình này. Zhu và cộng sự đề xuất truy vấn top-$k$ meta-path: với hai nút cho trước, phương pháp tìm $k$ meta-path quan trọng nhất nối hai nút đó, dựa trên một hàm đánh giá kết hợp tần suất và độ hiếm của meta-path, cùng một khung xử lý nhiều bước để sớm loại bỏ những meta-path không thể nằm trong kết quả \cite{zhu2020topk}. Phương pháp này cho biết quan hệ giữa hai nút cụ thể, chứ không chọn một tập meta-path cho mô hình. Các nghiên cứu khác tìm những cấu trúc phức tạp hơn meta-path bằng thuật toán di truyền \cite{han2020genetic} hoặc bằng tìm kiếm khả vi (differentiable search) \cite{ding2021diffmg}.
 
@@ -665,8 +662,8 @@ Cho bài toán gợi ý, Ning và cộng sự đề xuất RMS (Reinforcement le
 
 Gần đây hơn, Li và cộng sự đề xuất LMSPS (Long-range Meta-path Search through Progressive Sampling) \cite{li2024longrange}. Vì số meta-path tăng theo cấp số mũ khi số bước tối đa tăng, LMSPS xây dựng một không gian tìm kiếm gồm mọi meta-path liên quan đến loại nút mục tiêu rồi dùng thuật toán lấy mẫu lũy tiến để thu hẹp dần không gian này. Giai đoạn tìm kiếm chỉ huấn luyện một mạng chứa mọi meta-path ứng viên, sau đó mô hình được huấn luyện lại với một số lượng cố định các meta-path hiệu quả nhất \cite{li2024longrange}.
 
-\subsection*{1.2.4. Đánh giá chung và khoảng trống nghiên cứu}
-\addcontentsline{toc}{subsection}{1.2.4. Đánh giá chung và khoảng trống nghiên cứu}
+\subsection*{1.2.3. Đánh giá chung và khoảng trống nghiên cứu}
+\addcontentsline{toc}{subsection}{1.2.3. Đánh giá chung và khoảng trống nghiên cứu}
 
 Từ các phân tích trên, có thể thấy các thành phần chính đã tồn tại: các mô hình dựa trên meta-path như MCRec, FHRec, HGRec, AMERec và HAN cùng các phương pháp tìm kiếm meta-path tự động như RMS và LMSPS. RMS đã kết hợp tìm kiếm meta-path với mô hình gợi ý và cho kết quả tốt hơn cả tìm kiếm ngẫu nhiên lẫn các tập thủ công, nhưng phải huấn luyện mô hình gợi ý nhiều lần. LMSPS chỉ cần huấn luyện một super-net (mạng chứa mọi meta-path ứng viên) để tìm kiếm và đã được kiểm chứng trên các đồ thị lớn. Trong công bố gốc, các meta-path do LMSPS chọn cũng giúp cải thiện kết quả của HAN \cite[Bảng 4]{li2024longrange}.
 
@@ -803,7 +800,7 @@ Việc định nghĩa rõ ràng cấu trúc HIN và các meta-path là cơ sở 
 
 \section*{2.3. Phương pháp tìm kiếm meta-path tự động LMSPS}
 \addcontentsline{toc}{section}{2.3. Phương pháp tìm kiếm meta-path tự động LMSPS}
-HAN (Mục 2.4) và metapath2vec (Mục 2.5) cần một tập meta-path cho trước. Đề án dùng LMSPS để tìm tập này một cách tự động vì phương pháp này không cần huấn luyện mô hình gợi ý nhiều lần (Mục 1.2.4).
+HAN (Mục 2.4) và metapath2vec (Mục 2.5) cần một tập meta-path cho trước. Đề án dùng LMSPS để tìm tập này một cách tự động vì phương pháp này không cần huấn luyện mô hình gợi ý nhiều lần (Mục 1.2.3).
 
 \subsection*{2.3.1. Super-net và lấy mẫu lũy tiến}
 \addcontentsline{toc}{subsection}{2.3.1. Super-net và lấy mẫu lũy tiến}
@@ -1552,6 +1549,8 @@ Xếp hạng toàn bộ: Khi xếp hạng toàn bộ, kết quả khác nhau the
 \end{figure}
 
 metapath2vec: Kết quả của metapath2vec+LMSPS theo độ đo chính thấp hơn của metapath2vec \val{v3-mtv-4-hit-relabs}\% với $M = 4$ và \valt{v3-mtv-6-hit-relabs}\% với $M = 6$ (Bảng \ref{tab:main}). Tập thủ công cao hơn trong \val{v3-mtv-same-hit-wins-man} trên \val{v3-mtv-same-hit-pairs} cặp có cùng số meta-path và cả \val{v3-mtv-same-hit-sig-man} cặp này đều có $p < 0,05$. Ở cặp còn lại, \texttt{c} cao hơn M8 với $p < 0,05$. Khi xếp hạng toàn bộ, hai kích thước tập cho kết quả ngược nhau. Với $M = 4$, các tập tự động cao hơn \val{v3-mtv-4-fhit-relabs}\% và cao hơn với $p < 0,05$ trong \val{v3-mtv-4-fhit-sig-srch} trên \val{v3-mtv-4-fhit-pairs} cặp. Với $M = 6$, các tập tự động thấp hơn \val{v3-mtv-6-fhit-relabs}\% và M6 cao hơn với $p < 0,05$ trong cả \val{v3-mtv-6-fhit-sig-man} cặp. Mục 4.4.5 sẽ đưa ra một cách giải thích.
+
+NDCG@10 và Recall@20: NDCG@10 cho cùng kết luận với Hit@10 lấy mẫu. HAN+LMSPS thấp hơn HAN \val{v3-han-4-ndcg-relabs}\% với 4 meta-path và \val{v3-han-6-ndcg-relabs}\% với 6 meta-path, còn metapath2vec+LMSPS thấp hơn metapath2vec \val{v3-mtv-4-ndcg-relabs}\% và \val{v3-mtv-6-ndcg-relabs}\%. Recall@20 cho cùng kết luận với Hit@10 xếp hạng toàn bộ. HAN+LMSPS cao hơn HAN \val{v3-han-4-frec-relabs}\% với 4 meta-path và gần như bằng HAN với 6 meta-path (\val{v3-han-6-frec-rel}\%). metapath2vec+LMSPS cao hơn metapath2vec \val{v3-mtv-4-frec-relabs}\% với 4 meta-path và thấp hơn \valt{v3-mtv-6-frec-relabs}\% với 6 meta-path.
 
 Số meta-path: Trong HAN, cả \val{v3-han-6-nsets} tập $M = 6$ đều cao hơn mọi tập còn lại (Hình \ref{fig:sets_hit}). Trong metapath2vec, các tập tự động có 6 meta-path lại thấp hơn các tập tự động có 4 meta-path (\val{v3-mtv-6-hit-mean-srch} so với \valt{v3-mtv-4-hit-mean-srch}). Vì số meta-path ảnh hưởng đến kết quả, đề án chỉ so sánh các tập có cùng số meta-path.
 
