@@ -850,12 +850,10 @@ trong đó $\mathcal{L}_{\mathrm{train}}$ và $\mathcal{L}_{\mathrm{val}}$ là h
 
 Khi quá trình lấy mẫu lũy tiến kết thúc, nhóm ứng viên cuối còn $V$ meta-path. Vì các meta-path có thể trùng lặp thông tin hoặc gây nhiễu cho nhau nên $M$ meta-path có độ mạnh lớn nhất chưa chắc tạo thành tập tốt nhất. Do đó LMSPS đánh giá từng tập thay vì từng meta-path. Phương pháp này lấy mẫu 200 tập gồm $M$ meta-path từ nhóm ứng viên cuối với xác suất theo độ mạnh rồi chọn tập có hàm mất mát xác thực nhỏ nhất \cite{li2024longrange}. Trong công bố gốc, mạng của LMSPS sau đó được huấn luyện lại với tập này.
 
-\subsection*{2.3.2. Hạn chế và cách sử dụng trong đề án}
-\addcontentsline{toc}{subsection}{2.3.2. Hạn chế và cách sử dụng trong đề án}
+\subsection*{2.3.2. Hạn chế của super-net}
+\addcontentsline{toc}{subsection}{2.3.2. Hạn chế của super-net}
 
 LMSPS đánh giá các tập bằng super-net chứ không phải bằng mô hình sẽ dùng chúng. Cách này giúp giảm chi phí nhưng super-net có thể đánh giá chưa đúng các ứng viên, một vấn đề đã biết trong lĩnh vực tìm kiếm kiến trúc mạng nơ-ron \cite{chu2021fairnas}. Ngoài ra, thực nghiệm của Ning và cộng sự cho thấy tập meta-path tốt nhất cho một mô hình gợi ý có thể không phù hợp với một mô hình khác \cite{ning2022automatic}. Vì vậy các tập do LMSPS chọn cần được kiểm chứng bằng chính mô hình sẽ dùng chúng.
-
-Trong đề án, LMSPS được điều chỉnh từ bài toán phân loại nút sang bài toán dự đoán liên kết giữa người dùng và sản phẩm (Mục 3.2). Các tập được chọn sau đó được chuyển cho HAN và metapath2vec (Mục 3.3).
 
 \section*{2.4. Mô hình HAN}
 \addcontentsline{toc}{section}{2.4. Mô hình HAN}
@@ -981,12 +979,7 @@ Việc tính mẫu số trên toàn bộ tập nút rất tốn kém nên metapa
 \end{equation}
 trong đó $\sigma(x) = 1/(1 + e^{-x})$ và $P(u)$ là phân phối dùng để rút các nút âm. metapath2vec phân biệt loại của các nút ngữ cảnh khi xây dựng $N_t(v)$ nhưng bỏ qua loại nút trong hàm softmax và rút các nút âm không phân biệt loại. Phiên bản mở rộng metapath2vec++ chuẩn hóa hàm softmax theo loại của nút ngữ cảnh $c_t$, tức là thay tập $V$ ở mẫu số bằng tập $V_t$ các nút cùng loại với $c_t$ và cũng rút các nút âm trong cùng loại đó \cite{dong2017metapath2vec}.
 
-\subsection*{2.5.4. Hạn chế và cách sử dụng trong đề án}
-\addcontentsline{toc}{subsection}{2.5.4. Hạn chế và cách sử dụng trong đề án}
-
-Theo Wang và cộng sự, metapath2vec chỉ dùng được một meta-path và có thể bỏ qua một số thông tin hữu ích \cite{wang2019heterogeneous}. Ngoài ra mỗi nút ứng với một hàng của ma trận $\mathbf{X}$ được học trực tiếp nên mô hình không tạo được vectơ cho những nút không có trong dữ liệu huấn luyện.
-
-Trong đề án, metapath2vec là mô hình thứ hai dùng cùng các tập meta-path với HAN. Để so sánh trên cùng một tập meta-path, bước đi ngẫu nhiên bắt đầu từ mọi sản phẩm và đi theo mọi meta-path trong tập. Mỗi meta-path được lặp lại như một khuôn mẫu, chẳng hạn PUP cho chuỗi P, U, P, U. Các nút âm được rút trong cùng loại với nút ngữ cảnh. Vì người dùng chỉ xuất hiện trong các chuỗi khi meta-path đi qua nút người dùng, một tập meta-path không chứa nút người dùng sẽ không học được vectơ cho người dùng. Sau khi huấn luyện, vectơ của người dùng và sản phẩm được giữ cố định và dùng để tính điểm cho bài toán gợi ý. Chi tiết sẽ được trình bày rõ hơn ở Chương 3.
+metapath2vec có hai hạn chế. Theo Wang và cộng sự, mô hình chỉ dùng được một meta-path và có thể bỏ qua một số thông tin hữu ích \cite{wang2019heterogeneous}. Ngoài ra mỗi nút ứng với một hàng của ma trận $\mathbf{X}$ được học trực tiếp nên mô hình không tạo được vectơ cho những nút không có trong dữ liệu huấn luyện.
 
 \clearpage
 
@@ -1174,7 +1167,7 @@ Cài đặt: Đề án tự cài đặt HAN bằng PyTorch. Chú ý cấp độ 
 \subsection*{3.3.3. Tích hợp meta-path vào metapath2vec}
 \addcontentsline{toc}{subsection}{3.3.3. Tích hợp meta-path vào metapath2vec}
 
-Như đã nêu ở Mục 2.5.4, metapath2vec dùng cùng các tập meta-path với HAN và thực hiện các bước đi ngẫu nhiên trên mọi meta-path của một tập cùng nhau. Ở mỗi bước đi, nút tiếp theo được chọn đều trong các láng giềng thuộc loại kế tiếp của meta-path. Quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện nên các cạnh xác thực và thử nghiệm không bao giờ xuất hiện trong các chuỗi. Mô hình skip-gram được huấn luyện với các mẫu âm rút đều trong cùng loại với nút ngữ cảnh như metapath2vec++ \cite{dong2017metapath2vec} để mô hình không thể chỉ học cách phân biệt các loại nút. Sau khi huấn luyện, các vectơ nhúng được giữ cố định và một cặp người dùng và sản phẩm được tính điểm bằng công thức \eqref{eq:score}.
+metapath2vec dùng cùng các tập meta-path với HAN. Với mỗi tập, các bước đi ngẫu nhiên bắt đầu từ mọi sản phẩm và đi theo mọi meta-path của tập đó. Ở mỗi bước đi, nút tiếp theo được chọn đều trong các láng giềng thuộc loại kế tiếp của meta-path. Quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện nên các cạnh xác thực và thử nghiệm không bao giờ xuất hiện trong các chuỗi. Mô hình skip-gram được huấn luyện với các mẫu âm rút đều trong cùng loại với nút ngữ cảnh như metapath2vec++ \cite{dong2017metapath2vec} để mô hình không thể chỉ học cách phân biệt các loại nút. Sau khi huấn luyện, các vectơ nhúng được giữ cố định và một cặp người dùng và sản phẩm được tính điểm bằng công thức \eqref{eq:score}.
 
 Đề án tự cài đặt metapath2vec vì lớp có sẵn của thư viện PyTorch Geometric chỉ được thiết kế cho một meta-path, trong khi mỗi tập có nhiều meta-path. Nhờ vậy mô hình cũng dùng chung dữ liệu đầu vào, phép chia và phần đánh giá với HAN.
 
