@@ -18,7 +18,7 @@ One step is enough, because the report is far below the limit. It was tried on a
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 1 table and 3 screenshots. Nothing is deleted. | 1 | 77 |
+| 1 | Chapter 4 to a new Phụ lục | Move 1 table and 3 screenshots. Nothing is deleted. | 2 | 76 |
 
 - The step changes no result, no formula and no conclusion.
 - **Already done:** 2.3, 2.5, 3.1 to 3.3, 4.1 to 4.5, 5.1 and 5.3 are shorter. The other parts have no step, because the step above is enough.
@@ -32,7 +32,7 @@ One step is enough, because the report is far below the limit. It was tried on a
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the results) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its table and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 3 pages. The whole file then has 80 pages.
+- The appendix has 3 pages. The whole file then has 79 pages.
 
 ## Do not cut
 
