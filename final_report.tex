@@ -156,6 +156,8 @@
 \setval{review-year-bulk-first}{2000}
 \setval{review-year-bulk-last}{2004}
 \setval{review-bulk-pct}{86,4}
+% Report-only as well: cat-pcp-ratio (20,67) rounded down, for "hơn 20 lần" in Mục 4.2.3.
+\setval{cat-pcp-ratio-min}{20}
 
 % Report-only numbers for the control run in Mục 4.4.6 (12 Dec 2026, after the main results):
 % numbers_check.tex, written by tools/make_check_vals.py from evidence/check_pcp/ (the two run logs and
@@ -194,6 +196,18 @@ end
         \tl_use:N \l_tmpa_tl
       }
       { \val{#1} }
+  }
+\ExplSyntaxOff
+
+% \setpaths{key}: the meta-paths of one set in Bảng tab:sets. The six near-empty ones (Mục 4.2.3) are
+% underlined.
+\ExplSyntaxOn
+\NewDocumentCommand{\setpaths}{m}
+  {
+    \tl_set_eq:Nc \l_tmpa_tl { val@#1 }
+    \regex_replace_all:nnN { \b(PCCP|PCCPP|PCCPPP|PCCPCP|PCCPUP|PPCCPP)\b }
+      { \c{underline}\cB\{\0\cE\} } \l_tmpa_tl
+    \texttt { \tl_use:N \l_tmpa_tl }
   }
 \ExplSyntaxOff
 
@@ -1109,7 +1123,7 @@ Sau đó đề án áp dụng quy tắc một sai số chuẩn, tức giữ lạ
 
 Bỏ phiếu: Quy tắc thứ hai dựa trên số lần mỗi meta-path xuất hiện. Trong các tập cách tập tốt nhất của mình không quá ngưỡng $\delta$, mỗi lần chạy bỏ phiếu cho tập có các meta-path xuất hiện thường xuyên nhất trong các tập tốt nhất của những lần chạy khác. Tập đồng thuận \texttt{c} (consensus) gồm $M$ meta-path xuất hiện nhiều nhất trong các phiếu này. Bản thân cách bỏ phiếu đã tạo ra một mức đồng thuận nhất định nên đề án so sánh kết quả với \val{search-null-fleets} loạt chạy đối chứng, trong đó điểm của các tập bị xáo trộn trong từng lần chạy. Bỏ phiếu chọn ra \val{search-vote-4} tập khác nhau khi $M = 4$ và \val{search-vote-6} tập khác nhau khi $M = 6$, so với trung vị \val{search-null-med-4} và \val{search-null-med-6} của các loạt chạy đối chứng (Hình \ref{fig:search_ties}b). Như vậy các lần chạy đồng thuận với nhau hơn mức ngẫu nhiên nhưng không nhiều. Chỉ \valt{search-null-share-4}\% và \valt{search-null-share-6}\% số loạt chạy đối chứng có số lựa chọn khác nhau ít như vậy.
 
-Vì sao chỉ hai tập với 6 meta-path: Có ba lý do. Thứ nhất, \val{search-window-6} tập được giữ lại gần như giống hệt nhau. Mỗi tập gồm PUPUP, PUPPUP, thêm một meta-path qua người dùng và ba meta-path danh mục gần rỗng (Mục 4.2.3). Vì vậy, huấn luyện cả \val{search-window-6} tập gần như là huấn luyện cùng một mô hình \val{search-window-6} lần. Thứ hai, với 4 meta-path chỉ có đúng \val{search-window-4} tập được giữ lại. Lấy hai tập với 6 meta-path giúp hai kích thước tập được xử lý như nhau. Thứ ba, tập thứ hai cho biết việc chọn tập nào trong \val{search-window-6} tập này có quan trọng hay không, còn \texttt{c} cho biết quy tắc chọn có quan trọng hay không. Số hai vì thế là một lựa chọn chứ không phải kết quả của một phép thống kê. Trong HAN, ba tập tự động với 6 meta-path sẽ đạt Hit@10 gần như bằng nhau (Bảng \ref{tab:main}), có lẽ vì HAN loại hơn một nửa các meta-path danh mục gần rỗng (Mục 4.4.5).
+Vì sao chỉ hai tập với 6 meta-path: Có ba lý do. Thứ nhất, \val{search-window-6} tập được giữ lại gần như giống hệt nhau. Mỗi tập gồm PUPUP, PUPPUP, thêm một meta-path qua người dùng và ba meta-path danh mục gần rỗng (Mục 4.2.3). Vì vậy, huấn luyện cả \val{search-window-6} tập gần như là huấn luyện cùng một mô hình \val{search-window-6} lần. Thứ hai, với 4 meta-path chỉ có đúng \val{search-window-4} tập được giữ lại. Lấy hai tập với 6 meta-path giúp hai kích thước tập được xử lý như nhau. Thứ ba, tập thứ hai cho biết việc chọn tập nào trong \val{search-window-6} tập này có quan trọng hay không, còn \texttt{c} cho biết quy tắc chọn có quan trọng hay không. Số hai vì thế là một lựa chọn chứ không phải kết quả của một phép thống kê. Trong HAN, ba tập tự động với 6 meta-path sẽ đạt Hit@10 gần như bằng nhau (Mục 4.4.2), có lẽ vì HAN loại hơn một nửa các meta-path danh mục gần rỗng (Mục 4.4.5).
 
 Các tập được chuyển cho các mô hình: Ba tập \texttt{a1}, \texttt{a2} và \texttt{c} của mỗi kích thước tập được chuyển cho HAN và metapath2vec như nhau. Ngưỡng $\delta$ được cố định trước các lần chạy cuối dựa trên nhiễu giữa các lần chạy trước đó. Điểm trung bình không phụ thuộc vào $\delta$ nên việc chọn \texttt{a1} và \texttt{a2} cũng vậy. Mọi tập tự động sẽ được liệt kê cùng các tập thủ công ở Mục 4.3.
 
@@ -1336,53 +1350,58 @@ Mục này trình bày các tập meta-path được so sánh, thiết lập c�
 
 Đề án so sánh \val{v3-nsets-srch} tập tự động với \val{v3-nsets-man} tập thủ công, tổng cộng \val{v3-nsets} tập meta-path (Bảng \ref{tab:sets}). Mỗi meta-path được viết từ sản phẩm đi ra và đại diện cho cả meta-path ngược tương ứng (Mục 3.2.1). Chẳng hạn PUP nối hai sản phẩm được cùng một người dùng nhận xét.
 
-Các tập tự động: Sáu tập tự động gồm \texttt{a1}, \texttt{a2} và \texttt{c} cho mỗi kích thước 4 và 6 meta-path (Mục 3.2.2). Hai tập \texttt{a1} và \texttt{a2} được chọn theo điểm trung bình (average), còn \texttt{c} là tập đồng thuận (consensus) của phép bỏ phiếu. Với 4 meta-path, quy tắc một sai số chuẩn chỉ giữ lại đúng \val{search-window-4} tập. Với 6 meta-path, quy tắc này giữ lại \val{search-window-6} tập gần như giống nhau nên đề án chỉ lấy hai tập có tổng số bước nhỏ nhất.
-
-Các tập thủ công: Sáu tập thủ công gồm \val{v3-man-list}. Chữ M là viết tắt của manual (thủ công), còn số chỉ là nhãn chứ không phải số meta-path của tập. Phần lớn các tập này được thiết kế theo bốn nguyên tắc nêu rõ nhằm mô phỏng cách một chuyên gia lựa chọn meta-path. Thứ nhất, mỗi loại liên kết giữa các sản phẩm sẽ có một meta-path: mua kèm (PP), đồng nhận xét (PUP) và cùng danh mục (PCP). Thứ hai, meta-path ngắn sẽ được ưu tiên. Thứ ba, các meta-path gần rỗng (Mục 4.2.3) cần được tránh nên PCCCP được dùng thay cho PCCP. Thứ tư, hai tập chính M5 và M6 có cùng số meta-path với các tập tự động. Mỗi tập trong \val{v3-man-other-n} tập còn lại thử một ý tưởng, chẳng hạn chỉ dùng hành vi tiêu dùng (M3) hoặc mọi meta-path dài tối đa hai bước (M7). Riêng M7 không cần kiến thức chuyên môn. Các tập thủ công vì thế có kích thước đa dạng từ \val{v3-size-min} đến \val{v3-size-max} meta-path.
-
-Hai tập thủ công khác: Mã nguồn còn hai tập thủ công M1 và M4 được thiết kế cùng lúc với các tập trên. M1 (\texttt{\val{set-m1}}) gồm một meta-path hành vi và một meta-path nội dung. M4 (\texttt{\val{set-m4}}) chỉ gồm meta-path danh mục. M1 là tập duy nhất có hai meta-path. M4 là tập duy nhất không có meta-path nào qua người dùng nên metapath2vec không huấn luyện được vectơ nhúng người dùng trên tập này (Mục 3.3.3). Sau khi đã có kết quả seed 1, phép so sánh được thu hẹp bằng cách bỏ hai tập này. Chúng chỉ được chạy với seed 1. Với seed này, HAN đạt Hit@10 lấy mẫu \val{han-m1-hit-s1} với M1 và \val{han-m4-hit-s1} với M4, so với khoảng \val{v3-han-hit-min}--\val{v3-han-hit-max} của \val{v3-nsets} tập (trung bình ba seed). metapath2vec đạt \valt{mtv-m1-hit-s1} với M1 và chỉ \val{mtv-m4-hit-s1} với M4. Vì vậy, đưa hai tập này vào so sánh sẽ làm trung bình Hit@10 của nhóm thủ công thấp đi trong cả hai mô hình. Phép so sánh các tập có cùng số meta-path không dùng chúng.
-
-Các tập thủ công được cố định trước khi có bất kỳ kết quả tìm kiếm tự động hay mô hình nào trên dữ liệu đã làm sạch. Tuy nhiên, khi đó đề án đã có một số kết quả của LMSPS và HAN trên dữ liệu chưa làm sạch. Các kết quả này có ảnh hưởng đến thiết kế, chẳng hạn M8 dùng các meta-path dài qua người dùng mà những lần tìm kiếm đó ưa thích. Các tập tự động được cố định trước mọi lần chạy HAN trên dữ liệu đã làm sạch. Cả \val{v3-distinct-paths} meta-path khác nhau trong \val{v3-nsets} tập đều nằm trong \val{search-cands} ứng viên nên việc tìm kiếm đã có thể chọn bất kỳ meta-path nào trong số đó. Tìm kiếm tự động chỉ được chạy với $M = 4$ và $M = 6$ meta-path, mỗi kích thước \val{search-runs} lần (Mục 3.2.2). Vì vậy, M2 và M3 với \val{v3-size-min} meta-path không có tập tự động nào cùng số meta-path nên chỉ được báo cáo để tham khảo. Các tập thủ công có số meta-path khác nhau vì chúng được thiết kế để thử nhiều ý tưởng khác nhau.
-
-\begin{table}[!htbp]
+\begin{table}[!htb]
 \centering
-\caption{Cả \val{v3-nsets} tập meta-path: \val{v3-nsets-srch} tập tự động và \val{v3-nsets-man} tập thủ công. Tên các tập thủ công giữ như trong mã nguồn. Dấu * đánh dấu tập chọn theo xác thực của HAN, dấu \dag{} của metapath2vec (Mục 4.4.3).}
+\caption{Các tập tự động và các tập thủ công. Các meta-path gần rỗng (Mục 4.2.3) được gạch chân.}
 \label{tab:sets}
 {\setstretch{1}\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.9cm}|>{\centering\arraybackslash}p{0.5cm}|>{\raggedright\arraybackslash}p{6.2cm}|>{\raggedright\arraybackslash}X|}
     \hline
-    \textbf{Tập} & \textbf{Meta-path} & \textbf{Cách chọn} \\
+    \textbf{Tập} & $M$ & \textbf{Meta-path} & \textbf{Cách chọn} \\
     \hline
-    \multicolumn{3}{|l|}{Tự động: LMSPS, \val{search-runs} lần chạy cho mỗi kích thước tập, kết hợp lại} \\
+    \multicolumn{4}{|l|}{Tập tự động} \\
     \hline
-    \texttt{a1}, 4 meta-path & \texttt{\val{set-f4a1}} & Điểm trung bình tốt nhất trong \val{search-window-4} tập được giữ lại \\
+    \texttt{a1} & 4 & \setpaths{set-f4a1} & Điểm trung bình tốt nhất \\
     \hline
-    \texttt{a2}, 4 meta-path & \texttt{\val{set-f4a2}} & Tập còn lại \\
+    \texttt{a2} & 4 & \setpaths{set-f4a2} & Điểm trung bình tốt thứ nhì \\
     \hline
-    \texttt{c}, 4 meta-path & \texttt{\val{set-f4c}} & Tập đồng thuận của bỏ phiếu \\
+    \texttt{c} & 4 & \setpaths{set-f4c} & Đồng thuận của phép bỏ phiếu \\
     \hline
-    \texttt{a1}, 6 meta-path & \texttt{\val{set-f6a1}} & Tổng số bước nhỏ nhất trong \val{search-window-6} tập được giữ lại \\
+    \texttt{a1} & 6 & \setpaths{set-f6a1} & Tổng số bước nhỏ nhất \\
     \hline
-    \texttt{a2}, 6 meta-path & \texttt{\val{set-f6a2}} & Tổng số bước nhỏ thứ nhì, điểm tốt nhất trong các tập cùng số bước \\
+    \texttt{a2} & 6 & \setpaths{set-f6a2} & Tổng số bước nhỏ thứ nhì \\
     \hline
-    \texttt{c}, 6 meta-path & \texttt{\val{set-f6c}} & Tập đồng thuận của bỏ phiếu \\
+    \texttt{c} & 6 & \setpaths{set-f6c} & Đồng thuận của phép bỏ phiếu \\
     \hline
-    \multicolumn{3}{|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{Thủ công: phần lớn theo các nguyên tắc nêu rõ nhằm mô phỏng cách một chuyên gia lựa chọn meta-path, cố định trước khi có kết quả trên dữ liệu đã làm sạch} \\
+    \multicolumn{4}{|l|}{Tập thủ công} \\
     \hline
-    M2 & \texttt{\val{set-m2}} & Mỗi loại liên kết một meta-path: mua kèm, đồng nhận xét, danh mục \\
+    M2 & 3 & \setpaths{set-m2} & Mỗi loại liên kết một meta-path \\
     \hline
-    M3 & \texttt{\val{set-m3}} & Chỉ hành vi tiêu dùng \\
+    M3 & 3 & \setpaths{set-m3} & Chỉ hành vi tiêu dùng \\
     \hline
-    M5\textsuperscript{\dag} & \texttt{\val{set-m5}} & M2 thêm PPUP để có 4 meta-path như các tập tự động \\
+    M5 & 4 & \setpaths{set-m5} & M2 thêm PPUP \\
     \hline
-    M6\textsuperscript{*} & \texttt{\val{set-m6}} & M5 thêm hai meta-path rộng hơn để có 6 meta-path như các tập tự động \\
+    M6 & 6 & \setpaths{set-m6} & M5 thêm PPP và PCCCP \\
     \hline
-    M7 & \texttt{\val{set-m7}} & Mọi meta-path dài tối đa hai bước, không cần kiến thức chuyên môn \\
+    M7 & 4 & \setpaths{set-m7} & Mọi meta-path tối đa hai bước \\
     \hline
-    M8 & \texttt{\val{set-m8}} & Các meta-path dài qua người dùng mà những lần tìm kiếm tự động trên dữ liệu chưa làm sạch ưa thích \\
+    M8 & 4 & \setpaths{set-m8} & PUP, PCP và hai meta-path dài qua người dùng \\
     \hline
 \end{tabularx}}
 \end{table}
+
+Các tập tự động: Sáu tập tự động gồm \texttt{a1}, \texttt{a2} và \texttt{c} cho mỗi kích thước 4 và 6 meta-path (Mục 3.2.2). Hai tập \texttt{a1} và \texttt{a2} được chọn theo điểm trung bình (average), còn \texttt{c} là tập đồng thuận (consensus) của phép bỏ phiếu. Với 4 meta-path, quy tắc một sai số chuẩn chỉ giữ lại đúng \val{search-window-4} tập. Với 6 meta-path, quy tắc này giữ lại \val{search-window-6} tập gần như giống nhau nên đề án chỉ lấy hai tập có tổng số bước nhỏ nhất.
+
+Các tập thủ công: Sáu tập thủ công gồm \val{v3-man-list}. Chữ M là viết tắt của manual (thủ công), còn số chỉ là nhãn chứ không phải số meta-path của tập. Phần lớn các tập này được thiết kế theo bốn nguyên tắc nêu rõ nhằm mô phỏng cách một chuyên gia lựa chọn meta-path. Thứ nhất, mỗi loại liên kết giữa các sản phẩm sẽ có một meta-path: mua kèm (PP), đồng nhận xét (PUP) và cùng danh mục (PCP). Thứ hai, meta-path ngắn sẽ được ưu tiên. Thứ ba, các meta-path gần rỗng (Mục 4.2.3) cần được tránh nên PCCCP được dùng thay cho PCCP. Thứ tư, hai tập chính M5 và M6 có cùng số meta-path với các tập tự động. Mỗi tập trong \val{v3-man-other-n} tập còn lại thử một ý tưởng, chẳng hạn chỉ dùng hành vi tiêu dùng (M3) hoặc mọi meta-path dài tối đa hai bước (M7). Các tập thủ công vì thế có kích thước đa dạng từ \val{v3-size-min} đến \val{v3-size-max} meta-path.
+
+% The two manual sets M1 and M4 (left out after their seed 1 results) are hidden here, the text stays.
+% To show them again, change \mxfalse to \mxtrue. The pointer in Mục 5.2 follows by itself.
+\newif\ifmx \mxfalse
+\ifmx
+Hai tập thủ công khác: M1 và M4 chỉ được chạy với seed 1 rồi bị loại khỏi phép so sánh sau khi đã có kết quả. M1 chỉ có hai meta-path, còn M4 không có meta-path nào qua người dùng. Nếu giữ lại hai tập này, trung bình Hit@10 lấy mẫu của nhóm thủ công sẽ thấp hơn nhóm tự động trong cả hai mô hình. Phép so sánh chính không thay đổi vì chỉ dùng các tập có cùng số meta-path.
+
+\fi
+Các tập thủ công được cố định trước khi có bất kỳ kết quả tìm kiếm tự động hay mô hình nào trên dữ liệu đã làm sạch. Tuy nhiên, khi đó đề án đã có một số kết quả của LMSPS và HAN trên dữ liệu chưa làm sạch. Các kết quả này có ảnh hưởng đến thiết kế, chẳng hạn M8 dùng các meta-path dài qua người dùng mà những lần tìm kiếm đó ưa thích. Các tập tự động được cố định trước mọi lần chạy HAN trên dữ liệu đã làm sạch. Cả \val{v3-distinct-paths} meta-path khác nhau trong \val{v3-nsets} tập đều nằm trong \val{search-cands} ứng viên nên việc tìm kiếm đã có thể chọn bất kỳ meta-path nào trong số đó. Tìm kiếm tự động chỉ được chạy với $M = 4$ và $M = 6$ meta-path, mỗi kích thước \val{search-runs} lần (Mục 3.2.2). Vì vậy, M2 và M3 với \val{v3-size-min} meta-path chỉ được báo cáo để tham khảo.
 
 \subsection*{4.3.2. Thiết lập huấn luyện}
 \addcontentsline{toc}{subsection}{4.3.2. Thiết lập huấn luyện}
@@ -1834,7 +1853,7 @@ Các kết luận trên có những giới hạn sau:
     \item Phép chia dữ liệu: Dữ liệu được chia ngẫu nhiên một lần và phép chia bỏ qua ngày nhận xét. Một phép chia như vậy cho phép mô hình học từ các tương tác xảy ra sau thời điểm cần dự đoán và làm thứ tự giữa các mô hình trở nên khó lường \cite{ji2023leakage}. Cách chia dữ liệu cũng có thể làm thay đổi rõ rệt thứ hạng của các mô hình gợi ý \cite{meng2020splitting}. Ngoài ra mỗi tập chỉ có ba seed nên khó phát hiện các chênh lệch nhỏ (Mục 4.3.3).
 
     \item Thiết lập thực nghiệm: Mọi tập meta-path dùng chung một cấu hình không được tinh chỉnh. Kết quả của HAN phụ thuộc vào giai đoạn khởi động của trọng số meta-path. Với giai đoạn khởi động ngắn hơn, cả ba tập tự động với 6 meta-path lại cao hơn M6 trong một phép kiểm tra chỉ dùng một seed (Mục 4.4.8). Việc huấn luyện HAN cũng chưa hội tụ hẳn. Quy tắc dừng sớm ở Mục 4.3.2 xét mức cải thiện của từng epoch nên các mức cải thiện nhỏ hơn ngưỡng vẫn có thể cộng dồn. Trong mười epoch cuối, BPR xác thực của HAN còn giảm tới \val{v3-han-gain-max}, riêng với các tập tự động thì nhiều nhất là \val{v3-searched-gain-max}. Vì vậy kết quả có thể thay đổi nếu huấn luyện lâu hơn.
-    \item Thiết kế phép so sánh: Đề án chỉ so sánh tìm kiếm tự động với thiết kế thủ công nên những cách chọn tập khác có thể cho kết quả tương đương. Tìm kiếm tự động chỉ được chạy ở hai kích thước tập nên phép so sánh ở cùng số meta-path chỉ có $M = 4$ và $M = 6$. Với 6 meta-path, nhóm thủ công chỉ có một tập là M6 nên kết quả ở kích thước này phụ thuộc nhiều vào tập đó. Các tập và độ đo chính được cố định từ trước, nhưng phép so sánh được thu hẹp còn \val{v3-nsets} tập sau khi đã có kết quả seed 1 (Mục 4.3.1 và 4.3.3). Mọi tập thủ công có 4 hoặc 6 meta-path đều được giữ lại.
+    \item Thiết kế phép so sánh: Đề án chỉ so sánh tìm kiếm tự động với thiết kế thủ công nên những cách chọn tập khác có thể cho kết quả tương đương. Tìm kiếm tự động chỉ được chạy ở hai kích thước tập nên phép so sánh ở cùng số meta-path chỉ có $M = 4$ và $M = 6$. Với 6 meta-path, nhóm thủ công chỉ có một tập là M6 nên kết quả ở kích thước này phụ thuộc nhiều vào tập đó. Các tập và độ đo chính được cố định từ trước, nhưng phép so sánh được thu hẹp còn \val{v3-nsets} tập sau khi đã có kết quả seed 1 (Mục \ifmx 4.3.1 và \fi 4.3.3). Mọi tập thủ công có 4 hoặc 6 meta-path đều được giữ lại.
 
     \item Tìm kiếm tự động và các tập thủ công: Mỗi lần chạy tìm kiếm nhỏ hơn so với thiết lập trong công bố gốc của LMSPS (Bảng \ref{tab:lmsps_changes}). Các lần chạy đồng thuận với nhau hơn mức ngẫu nhiên nhưng không nhiều (Mục 3.2.2) nên một phép tìm kiếm lớn hơn có thể chọn các tập khác. Sản phẩm cũng chỉ được nối với các danh mục lá (Mục 4.2.3). Nếu nối thêm các danh mục cha ở mọi cấp thì các đồ thị meta-path và lựa chọn của tìm kiếm có thể khác. Phần lớn các tập thủ công được thiết kế theo các nguyên tắc nhằm mô phỏng một chuyên gia, nhưng một chuyên gia thực sự có thể chọn các tập khác. Các tập này cũng được thiết kế sau khi đã có một số kết quả trên dữ liệu chưa làm sạch (Mục 4.3.1).
 

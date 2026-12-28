@@ -18,12 +18,12 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 83 |
-| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 82 |
-| 3 | Chapter 2 | Shorten the general background in 2.1 | 1 | 81 |
+| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 4 | 82 |
+| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 81 |
+| 3 | Chapter 2 | Shorten the general background in 2.1 | 1 | 80 |
 
 - **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 and 2 give 82 pages.
+- **To be comfortable:** steps 1 and 2 give 81 pages.
 - Keep this order, because step 2 saves a page only after step 1.
 - Step 3 comes last because Chapter 2 has already been reviewed.
 - No step changes a main result, a formula or a conclusion. Steps 2 and 3 only leave out details and repeated text.
@@ -38,7 +38,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the main comparison) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its tables and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 4 pages. The whole file then has 87 pages, and 86 after step 2.
+- The appendix has 4 pages. The whole file then has 86 pages, and 85 after step 2.
 
 ### Step 2. Chapter 3
 
