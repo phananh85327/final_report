@@ -1765,8 +1765,8 @@ Giai đoạn khởi động: Kết quả của HAN còn phụ thuộc vào giai 
   \label{fig:path_weights}
 \end{figure}
 
-\subsection*{4.4.5. Các mô hình khác}
-\addcontentsline{toc}{subsection}{4.4.5. Các mô hình khác}
+\subsection*{4.4.5. HAN, metapath2vec và GAT}
+\addcontentsline{toc}{subsection}{4.4.5. HAN, metapath2vec và GAT}
 
 HAN và metapath2vec: HAN có Hit@10 lấy mẫu cao hơn metapath2vec trên cả \val{v3-han-wins-sampled} tập, nhưng khi xếp hạng toàn bộ thì metapath2vec cao hơn ở \val{v3-mtv-wins-full} tập. Thứ tự của \val{v3-nsets} tập trong hai mô hình cũng khác nhau (hệ số Spearman \val{v3-han-mtv-rho} theo Hit@10 lấy mẫu). Hai mô hình gợi ý những sản phẩm rất khác nhau. Khi gợi ý 10 sản phẩm theo xếp hạng toàn bộ cho \val{bg-users} người dùng thử nghiệm (seed 1), HAN chọn các sản phẩm có trung bình khoảng \val{v3-bg-han-deg-med} người dùng huấn luyện, metapath2vec khoảng \val{v3-bg-mtv-deg-med} và GAT khoảng \val{bg-gat-deg}. Hai giá trị đầu là trung vị trên \val{v3-nsets} tập. Trung bình của mọi sản phẩm là \val{bg-all-deg}. Các sản phẩm phổ biến mà HAN gợi ý dễ xếp trên \val{split-negatives} mẫu âm ngẫu nhiên. Ngược lại, các sản phẩm ít phổ biến hơn của metapath2vec có kết quả tương đối tốt hơn khi so với mọi sản phẩm. Đây là loại khác biệt giữa xếp hạng lấy mẫu và xếp hạng toàn bộ mà Krichene và Rendle đã cảnh báo \cite{krichene2022sampled}. Vì vậy nên đọc kết quả lấy mẫu cùng với kết quả xếp hạng toàn bộ, nhất là khi đổi mô hình.
 
