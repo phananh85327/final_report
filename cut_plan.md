@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 87 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 3.3 and 4.2).
+- **Now:** 86 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 3.3 and 4.2).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## Pages outside the chapters
@@ -18,16 +18,16 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 4 | 83 |
+| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 83 |
 | 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 82 |
 | 3 | Chapter 2 | Shorten the general background in 2.1 | 1 | 81 |
 
 - **Slightly too long:** step 1 is enough.
 - **To be comfortable:** steps 1 and 2 give 82 pages.
-- The steps don't depend on each other. Each one saves the same when it is used alone.
+- Keep this order, because step 2 saves a page only after step 1.
 - Step 3 comes last because Chapter 2 has already been reviewed.
 - No step changes a main result, a formula or a conclusion. Steps 2 and 3 only leave out details and repeated text.
-- **Already done:** 2.3, 3.3, 4.1, 4.2, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.3.1 and 4.4.7 have no step any more, because small cuts there no longer save a page.
+- **Already done:** 2.3, 3.3, 4.1, 4.2, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.3.1 and 4.4.7 have no step any more, because the steps above are enough.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does
