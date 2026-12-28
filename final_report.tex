@@ -1810,21 +1810,19 @@ Các kết luận trên có những giới hạn sau:
 \section*{5.3. Hướng phát triển}
 \addcontentsline{toc}{section}{5.3. Hướng phát triển}
 
-HAN+LMSPS và metapath2vec+LMSPS là một mốc tham chiếu cho các phương pháp tìm kiếm meta-path tự động sau này và vẫn còn nhiều điều để khám phá. Từ các kết quả và hạn chế trên, đề án đề xuất các hướng phát triển sau:
+HAN+LMSPS và metapath2vec+LMSPS là một mốc tham chiếu cho các phương pháp tìm kiếm meta-path tự động sau này. Đề án đề xuất các hướng phát triển sau:
 \begin{itemize}
-    \item Mức độ đến được từng nhóm sản phẩm: Phép kiểm tra bổ sung ở Mục 4.4.4 gợi ý rằng một meta-path danh mục dày đặc có thể thu hẹp khoảng cách với các tập thủ công. Vì vậy, bước đầu tiên là đưa số sản phẩm mà các meta-path đến được trong từng nhóm vào mục tiêu tìm kiếm để tránh các meta-path gần rỗng. Hai cách khác là cho super-net thấy đặc trưng của chính sản phẩm như LMSPS gốc hoặc loại các meta-path gần rỗng khỏi tập ứng viên. Mỗi cách sửa đều cần một phép thử mới và độc lập.
+    \item Tránh các meta-path gần rỗng: Phép kiểm tra bổ sung ở Mục 4.4.4 gợi ý rằng một meta-path danh mục dày đặc có thể thu hẹp khoảng cách với các tập thủ công. Vì vậy, số sản phẩm mà các meta-path đến được trong từng nhóm có thể được đưa vào mục tiêu tìm kiếm. Cách sửa này cần một phép thử mới và độc lập.
 
-    \item Đánh giá tìm kiếm tự động bằng chính mô hình gợi ý: Thay vì chỉ dựa vào super-net của LMSPS, một danh sách ngắn các tập do LMSPS chọn có thể được xếp hạng lại bằng kết quả xác thực của chính HAN theo tinh thần của RMS \cite{ning2022automatic}. Cách này tốn thêm chi phí huấn luyện nhưng đánh giá các tập bằng chính mô hình sẽ dùng chúng.
+    \item Đánh giá các tập bằng chính mô hình gợi ý: Một danh sách ngắn các tập do LMSPS chọn có thể được xếp hạng lại bằng kết quả xác thực của chính HAN theo tinh thần của RMS \cite{ning2022automatic}. Cách này tốn thêm chi phí huấn luyện.
 
-    \item Phương pháp top-$k$ của Zhu và cộng sự: Truy vấn top-$k$ meta-path có thể được dùng làm phương pháp tìm kiếm tự động thứ hai \cite{zhu2020topk}. Phương pháp này tìm các meta-path tốt nhất giữa hai nút cho trước nên cần một cách tổng hợp kết quả trên nhiều cặp nút để có một tập meta-path chung cho HAN. Tập này sau đó có thể được đánh giá theo cùng khung đối chứng với các tập thủ công của đề án.
+    \item Thử một phương pháp tìm kiếm khác: Truy vấn top-$k$ meta-path của Zhu và cộng sự \cite{zhu2020topk} có thể được đánh giá theo cùng khung đối chứng. Phương pháp này tìm các meta-path giữa hai nút cho trước nên cần một cách tổng hợp trên nhiều cặp nút.
 
-    \item Meta-path phía người dùng: HAN trong đề án chỉ mã hóa các sản phẩm, còn mỗi người dùng là một vectơ nhúng tự do (Mục 3.3.2). Một mô hình mã hóa cả người dùng bằng các meta-path như UPUP hay UPCP sẽ cho biết cách biểu diễn người dùng ảnh hưởng đến kết quả đến mức nào. Khi đó không gian tìm kiếm cũng cần gồm cả các meta-path phía người dùng.
+    \item Meta-path phía người dùng: HAN trong đề án chỉ mã hóa các sản phẩm, còn mỗi người dùng là một vectơ nhúng tự do (Mục 3.3.2). Một mô hình mã hóa cả người dùng bằng các meta-path như UPUP hay UPCP sẽ cho biết cách biểu diễn người dùng ảnh hưởng đến kết quả đến mức nào.
 
-    \item Lược đồ lớn hơn và các bộ dữ liệu khác: Tìm kiếm tự động có thể có lợi thế trên các lược đồ có nhiều loại nút và quan hệ hơn, nơi thiết kế thủ công khó hơn. Đề án chưa kiểm chứng được điều này do giới hạn về thời gian và quy mô. Việc lặp lại khung đối chứng của đề án trên các lược đồ và bộ dữ liệu như vậy sẽ cho biết các kết quả này còn đúng đến mức nào.
+    \item Dữ liệu và cách đánh giá: Tìm kiếm tự động có thể có lợi thế trên các lược đồ có nhiều loại nút và quan hệ hơn, nơi thiết kế thủ công khó hơn. Vì vậy, phép so sánh nên được lặp lại trên các lược đồ lớn hơn và các bộ dữ liệu khác. Dữ liệu cũng có thể được chia theo ngày nhận xét để mô hình chỉ học từ các tương tác trước thời điểm cần dự đoán \cite{ji2023leakage}. Xếp hạng toàn bộ cũng có thể là độ đo chính \cite{krichene2022sampled}.
 
-    \item Phép chia theo thời gian: Dữ liệu có thể được chia theo ngày nhận xét để mô hình chỉ học từ các tương tác trước thời điểm cần dự đoán, theo cách đánh giá dựa trên dòng thời gian mà Ji và cộng sự đề xuất \cite{ji2023leakage}. Phép xếp hạng toàn bộ cũng có thể được dùng làm độ đo chính vì các độ đo lấy mẫu có thể xếp thứ tự các mô hình khác với phép xếp hạng toàn bộ \cite{krichene2022sampled}.
-
-    \item Hoàn thiện ứng dụng: Đây là các hướng khắc phục hạn chế ở Mục 4.5.3. Với người dùng mới, vectơ của họ có thể được học từ các tương tác đầu tiên trong khi các vectơ sản phẩm đã lưu được giữ nguyên. Cách cập nhật này đã được dùng cho bài toán dự đoán điểm đánh giá và theo Rendle và cộng sự cũng dùng được cho BPR \cite{rendle2009bpr}. Với sản phẩm mới, trọng số đã huấn luyện của HAN có thể được lưu lại để tính vectơ của sản phẩm từ đặc trưng và các láng giềng theo meta-path của sản phẩm đó mà không cần huấn luyện lại. metapath2vec không làm được như vậy vì mô hình này học trực tiếp một vectơ cho mỗi nút. Cuối cùng, quy trình huấn luyện lại định kỳ theo lô ở Mục 4.5.3 có thể được cài đặt cùng với phép chia theo thời gian ở trên để đưa các nhận xét mới vào danh sách gợi ý.
+    \item Hoàn thiện ứng dụng: Với người dùng mới, vectơ có thể được học từ các tương tác đầu tiên trong khi các vectơ sản phẩm được giữ nguyên \cite{rendle2009bpr}. Với sản phẩm mới, vectơ có thể được tính từ đặc trưng và các láng giềng của sản phẩm đó bằng trọng số đã huấn luyện của HAN. Quy trình huấn luyện lại định kỳ ở Mục 4.5.3 cũng cần được cài đặt.
 \end{itemize}
 
 \clearpage
