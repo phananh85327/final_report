@@ -1,35 +1,32 @@
 % Hình 3.1: sơ đồ kiến trúc tổng quan của hệ thống, vẽ cho đề án (không phỏng theo nguồn nào).
-% Written by figlib.py together with the .drawio file of the same name: same boxes, positions
-% (22 December 2026: the random-draw and popularity boxes removed by hand in both files, the other
-% boxes of their rows re-centred, Metapath2Vec written metapath2vec as in the papers; in the version
-% without GAT the GAT box and its arrow removed too, HAN and metapath2vec re-centred)
-% and labels. 25 December 2026: the box of the saved files no longer names the edge split, which is not
-% saved but rebuilt from the fixed seed in every run (link_data.py). 1 draw.io px = 1 pt, y downwards. Text is \normalsize (13 pt), as in the body.
+% The .drawio file of the same name has the same boxes, positions and labels. 1 draw.io px = 1 pt, y
+% downwards. Text is \normalsize (13 pt), as in the body. The box of the saved files does not name the
+% edge split, because the split is not saved but rebuilt from the fixed seed in every run (link_data.py).
 \begin{tikzpicture}[x=1pt, y=-1pt, >=latex, line width=0.6pt,
   every node/.style={inner sep=2pt, align=center, text=black}]
-  \node[draw, dashed, rounded corners=5pt, minimum width=394pt, minimum height=68pt, font={\setstretch{1}\normalsize}] (s1) at (219, 34) {};
-  \node[font={\setstretch{1}\normalsize}, anchor=west] (s1_t) at (30, 10) {\textbf{Xử lý dữ liệu và dựng đồ thị}};
-  \node[draw, minimum width=112pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (raw) at (86, 41) {Tệp dữ liệu thô\\ Amazon-Meta};
-  \node[draw, rounded corners=4pt, minimum width=112pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (ext) at (219, 41) {Trích xuất\\ và làm sạch};
-  \node[draw, rounded corners=4pt, minimum width=112pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (hin) at (352, 41) {Dựng HIN và chia\\ cạnh 80/10/10};
-  \node[draw, minimum width=230pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (files) at (265, 100) {Tệp bảng dữ liệu\\ và tệp đồ thị (HIN)};
-  \node[draw, dashed, rounded corners=5pt, minimum width=394pt, minimum height=68pt, font={\setstretch{1}\normalsize}] (s2) at (219, 166) {};
-  \node[font={\setstretch{1}\normalsize}, anchor=west] (s2_t) at (30, 142) {\textbf{Chọn tập meta-path} từ \val{search-cands} ứng viên};
-  \node[draw, rounded corners=4pt, minimum width=120pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (lmsps) at (147, 173) {Tìm kiếm tự động\\ bằng LMSPS};
-  \node[draw, rounded corners=4pt, minimum width=120pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (manual) at (291, 173) {Thiết kế thủ công\\ theo các nguyên tắc};
-  \node[draw, minimum width=298pt, minimum height=24pt, font={\setstretch{1}\normalsize}] (sets) at (219, 225) {Các tập meta-path};
-  \node[draw, dashed, rounded corners=5pt, minimum width=394pt, minimum height=68pt, font={\setstretch{1}\normalsize}] (s3) at (219, 284) {};
-  \node[font={\setstretch{1}\normalsize}, anchor=west] (s3_t) at (30, 260) {\textbf{Huấn luyện mô hình}};
-  \node[draw, rounded corners=4pt, minimum width=87pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (han) at (170.5, 291) {HAN\\ (chính)};
-  \node[draw, rounded corners=4pt, minimum width=87pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (m2v) at (267.5, 291) {metapath2vec};
-  \node[draw, minimum width=318pt, minimum height=24pt, font={\setstretch{1}\normalsize}] (vec) at (219, 343) {Vectơ người dùng và sản phẩm đã lưu};
-  \node[draw, dashed, rounded corners=5pt, minimum width=190pt, minimum height=82pt, font={\setstretch{1}\normalsize}] (s4) at (117, 409) {};
-  \node[font={\setstretch{1}\normalsize}, anchor=west] (s4_t) at (30, 378) {\textbf{Đánh giá}};
-  \node[draw, rounded corners=4pt, minimum width=174pt, minimum height=52pt, font={\setstretch{1}\normalsize}] (eval) at (117, 416) {Hit@10 (độ đo chính)\\ NDCG@10, xếp hạng toàn bộ\\ chi phí tìm kiếm (giờ GPU)};
-  \node[draw, dashed, rounded corners=5pt, minimum width=190pt, minimum height=82pt, font={\setstretch{1}\normalsize}] (s5) at (321, 409) {};
-  \node[font={\setstretch{1}\normalsize}, anchor=west] (s5_t) at (234, 378) {\textbf{Ứng dụng gợi ý}};
-  \node[draw, rounded corners=4pt, minimum width=80pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (ui) at (274, 416) {Giao diện\\ web};
-  \node[draw, rounded corners=4pt, minimum width=80pt, minimum height=38pt, font={\setstretch{1}\normalsize}] (svc) at (368, 416) {Dịch vụ web\\ (Python)};
+  \node[draw, dashed, rounded corners=5pt, minimum width=394pt, minimum height=62pt, font={\setstretch{1}\normalsize}] (s1) at (219, 31) {};
+  \node[font={\setstretch{1}\normalsize}, anchor=west] (s1_t) at (30, 9) {\textbf{Xử lý dữ liệu và dựng đồ thị}};
+  \node[draw, minimum width=112pt, minimum height=36pt, font={\setstretch{1}\normalsize}] (raw) at (86, 38) {Tệp dữ liệu thô\\ Amazon-Meta};
+  \node[draw, rounded corners=4pt, minimum width=112pt, minimum height=36pt, font={\setstretch{1}\normalsize}] (ext) at (219, 38) {Trích xuất\\ và làm sạch};
+  \node[draw, rounded corners=4pt, minimum width=112pt, minimum height=36pt, font={\setstretch{1}\normalsize}] (hin) at (352, 38) {Dựng HIN và chia\\ cạnh 80/10/10};
+  \node[draw, minimum width=230pt, minimum height=36pt, font={\setstretch{1}\normalsize}] (files) at (265, 90) {Tệp bảng dữ liệu\\ và tệp đồ thị (HIN)};
+  \node[draw, dashed, rounded corners=5pt, minimum width=394pt, minimum height=62pt, font={\setstretch{1}\normalsize}] (s2) at (219, 149) {};
+  \node[font={\setstretch{1}\normalsize}, anchor=west] (s2_t) at (30, 127) {\textbf{Chọn tập meta-path} từ \val{search-cands} ứng viên};
+  \node[draw, rounded corners=4pt, minimum width=120pt, minimum height=36pt, font={\setstretch{1}\normalsize}] (lmsps) at (147, 156) {Tìm kiếm tự động\\ bằng LMSPS};
+  \node[draw, rounded corners=4pt, minimum width=120pt, minimum height=36pt, font={\setstretch{1}\normalsize}] (manual) at (291, 156) {Thiết kế thủ công\\ theo các nguyên tắc};
+  \node[draw, minimum width=330pt, minimum height=22pt, font={\setstretch{1}\normalsize}] (sets) at (219, 201) {Các tập meta-path};
+  \node[draw, dashed, rounded corners=5pt, minimum width=394pt, minimum height=34pt, font={\setstretch{1}\normalsize}] (s3) at (219, 239) {};
+  \node[font={\setstretch{1}\normalsize}, anchor=west] (s3_t) at (30, 239) {\textbf{Huấn luyện mô hình}};
+  \node[draw, rounded corners=4pt, minimum width=50pt, minimum height=24pt, font={\setstretch{1}\normalsize}] (han) at (235, 239) {HAN};
+  \node[draw, rounded corners=4pt, minimum width=84pt, minimum height=24pt, font={\setstretch{1}\normalsize}] (m2v) at (330, 239) {metapath2vec};
+  \node[draw, minimum width=318pt, minimum height=22pt, font={\setstretch{1}\normalsize}] (vec) at (219, 277) {Vectơ người dùng và sản phẩm đã lưu};
+  \node[draw, dashed, rounded corners=5pt, minimum width=190pt, minimum height=77pt, font={\setstretch{1}\normalsize}] (s4) at (117, 336.5) {};
+  \node[font={\setstretch{1}\normalsize}, anchor=west] (s4_t) at (30, 307) {\textbf{Đánh giá}};
+  \node[draw, rounded corners=4pt, minimum width=174pt, minimum height=50pt, font={\setstretch{1}\normalsize}] (eval) at (117, 343) {Hit@10 (độ đo chính)\\ NDCG@10, xếp hạng toàn bộ\\ chi phí tìm kiếm (giờ GPU)};
+  \node[draw, dashed, rounded corners=5pt, minimum width=190pt, minimum height=77pt, font={\setstretch{1}\normalsize}] (s5) at (321, 336.5) {};
+  \node[font={\setstretch{1}\normalsize}, anchor=west] (s5_t) at (234, 307) {\textbf{Ứng dụng gợi ý}};
+  \node[draw, rounded corners=4pt, minimum width=80pt, minimum height=36pt, font={\setstretch{1}\normalsize}] (ui) at (274, 343) {Giao diện\\ web};
+  \node[draw, rounded corners=4pt, minimum width=80pt, minimum height=36pt, font={\setstretch{1}\normalsize}] (svc) at (368, 343) {Dịch vụ web\\ (Python)};
   \draw[->] (raw.east) -- (raw.east -| ext.west);
   \draw[->] (ext.east) -- (ext.east -| hin.west);
   \draw[->] (ext.south) -- (ext.south |- files.north);
@@ -44,7 +41,7 @@
   \draw[->] (eval.north |- vec.south) -- (eval.north);
   \draw[->] (svc.north |- vec.south) -- (svc.north);
   \draw[->] (svc) -- (ui);
-  \draw[->] (380, 100) -- (430, 100) -- (430, 260) -- (416, 260);
-  \draw[->] (380, 100) -- (430, 100) -- (430, 416) -- (408, 416);
-  \draw[->] (150, 100) -- (8, 100) -- (8, 416) -- (30, 416);
+  \draw[->] (380, 90) -- (430, 90) -- (430, 239) -- (416, 239);
+  \draw[->] (380, 90) -- (430, 90) -- (430, 343) -- (408, 343);
+  \draw[->] (150, 90) -- (8, 90) -- (8, 343) -- (30, 343);
 \end{tikzpicture}

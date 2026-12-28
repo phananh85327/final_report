@@ -3,32 +3,28 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 79 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 2.5, 3.3, 4.2, 4.3, 4.4 and 5.3).
+- **Now:** 78 pages, counting every page, covers and CV included (28 December 2026, after the review of Chapters 1 to 3).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## Pages outside the chapters
 
 - **Lời mở đầu is hidden** (1 page), because Tóm tắt and Chapter 1 say almost the same. Its text is still in `final_report.tex`. To show the page again, change `\lmdfalse` to `\lmdtrue` just above it.
-- **The lists of tables and figures** (2 pages) are not asked for by the guide either. They help the reader to find things, so hide them only if the steps below are not enough.
+- **The lists of tables and figures** (2 pages) are not asked for by the guide either. They help the reader to find things, so hide them only if the step below is not enough.
 - The guide asks for all other pages outside the chapters.
 
-## The steps
+## The step
 
-Do the steps in this order and stop when the report is short enough. Each step was tried on a copy of this version, and the pages were counted in the new PDF.
+One step is enough, because the report is far below the limit. It was tried on a copy of this version, and the pages were counted in the new PDF.
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 1 table and 3 screenshots. Nothing is deleted. | 1 | 78 |
-| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 77 |
+| 1 | Chapter 4 to a new Phụ lục | Move 1 table and 3 screenshots. Nothing is deleted. | 1 | 77 |
 
-- **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 and 2 give 77 pages.
-- Keep this order, because step 2 saves a page only after step 1.
-- No step changes a result, a formula or a conclusion. Step 2 only leaves out details and repeated text.
-- **Already done:** 2.3, 2.5, 3.3, 4.1 to 4.5, 5.1 and 5.3 are shorter. Chapters 1, 2 and 5 and the text of 4.3.1 have no step any more, because the steps above are enough.
-- Later edits can move these counts by a page. Count again after each step.
+- The step changes no result, no formula and no conclusion.
+- **Already done:** 2.3, 2.5, 3.1 to 3.3, 4.1 to 4.5, 5.1 and 5.3 are shorter. The other parts have no step, because the step above is enough.
+- Later edits can move these counts by a page. Count again after the step.
 
-## What each step does
+## What the step does
 
 ### Step 1. Move a supporting table and pictures to an appendix
 
@@ -36,13 +32,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the results) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its table and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 3 pages. The whole file then has 81 pages, and 80 after step 2.
-
-### Step 2. Chapter 3
-
-- **Why it is safe:** the five points of 3.1 are explained again in 3.2 to 4.5, and Hình 3.1 shows them. Each point keeps one to three sentences and a pointer to its section.
-- **Also:** move the paragraph about the three code repositories behind Hình 3.1. Without this, the figure leaves most of the page before it empty.
-- **Watch:** check that Bảng 3.1, Hình 3.2 and Bảng 3.2 still stand next to their text.
+- The appendix has 3 pages. The whole file then has 80 pages.
 
 ## Do not cut
 
@@ -59,7 +49,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 Smaller letters, smaller margins or smaller line spacing in the main text are not an option either, because the guide fixes them.
 
-## After every step
+## After the step
 
 1. Build the PDF and count the pages without the appendix.
 2. Search the PDF for "??" and look for lines that run over the margin.
@@ -67,13 +57,7 @@ Smaller letters, smaller margins or smaller line spacing in the main text are no
 4. Check the contents, the list of tables and the list of figures.
 5. If the slides name a table or a figure by its number, check that the number is still right.
 
-## Texts to paste
-
-These are the texts that were tested. Each entry gives the section and the first words of the old paragraph.
-
-**If a paragraph has been edited after 27 December, shorten the new version instead of pasting the text below.** Otherwise the edits from the review would be lost.
-
-### Texts for step 1
+## Text to paste
 
 Put this after the references (after `\endgroup` and `\clearpage`) and before the CV. Then move the table and the three figures here in this order: `tab:api`, `fig:app_home`, `fig:app_product`, `fig:app_models`.
 
@@ -88,75 +72,4 @@ Phụ lục gồm một bảng và ba hình hỗ trợ cho Mục 4.5.
 % the table and the three figures
 
 \clearpage
-```
-
-### Texts for step 2
-
-**3.1:** replace “Xử lý dữ liệu và dựng đồ thị:…” with:
-
-```latex
-\item Xử lý dữ liệu và dựng đồ thị (Mục 4.1 và 4.2): Tệp dữ liệu thô của Amazon-Meta SNAP
-\cite{leskovec2007viral} được làm sạch và chuyển thành một HIN với ba loại nút và bốn loại quan hệ
-(Mục 2.2). Các cạnh người dùng--sản phẩm được chia ngẫu nhiên một lần và mọi đồ thị dùng cho việc
-học chỉ được dựng từ các cạnh huấn luyện.
-```
-
-**3.1:** replace “Chọn tập meta-path: Tập ứng viên gồm ……” with:
-
-```latex
-\item Chọn tập meta-path (Mục 3.2 và 4.3): Từ cùng \val{search-cands} meta-path ứng viên, các tập
-meta-path được chọn theo hai cách là tìm kiếm tự động bằng LMSPS và thiết kế thủ công theo các
-nguyên tắc được nêu rõ.
-```
-
-**3.1:** replace “Huấn luyện mô hình: Mỗi tập meta-path được…” with:
-
-```latex
-\item Huấn luyện mô hình (Mục 3.3): Mỗi tập meta-path được dùng để huấn luyện HAN và metapath2vec
-với ba seed. Mọi mô hình đều lưu một vectơ cho mỗi người dùng và một vectơ cho mỗi sản phẩm. Điểm
-của một cặp là tích vô hướng của hai vectơ này nên phần đánh giá và ứng dụng gợi ý xử lý mọi mô hình
-theo cùng một cách.
-```
-
-**3.1:** replace “Đánh giá: Mọi mô hình được đánh giá…” with:
-
-```latex
-\item Đánh giá (Mục 4.4): Mọi mô hình được đánh giá trên cùng các cạnh thử nghiệm với độ đo chính là
-Hit@10. Chi phí của việc tìm kiếm tự động được đo bằng số giờ chạy trên bộ xử lý đồ họa (GPU).
-```
-
-**3.1:** replace “Ứng dụng gợi ý: Một dịch vụ web…” with:
-
-```latex
-\item Ứng dụng gợi ý (Mục 4.5): Một dịch vụ web đọc các vectơ đã lưu để trả về các danh sách gợi ý.
-Giao diện web đặt danh sách của các mô hình cạnh nhau.
-```
-
-**3.1:** move the paragraph “Hệ thống được cài đặt trong ba bộ mã nguồn…” to the place right after Hình 3.1.
-
-**3.2.2:** replace “Vì sao chỉ hai tập với 6 meta-path:…” with:
-
-```latex
-Vì sao chỉ hai tập với 6 meta-path: \val{search-window-6} tập được giữ lại gần như giống hệt nhau
-nên huấn luyện cả \val{search-window-6} tập gần như là huấn luyện cùng một mô hình nhiều lần. Lấy
-hai tập cũng giúp hai kích thước tập được xử lý như nhau. Số hai vì thế là một lựa chọn chứ không
-phải kết quả của một phép thống kê.
-```
-
-**3.3.1:** replace “Đề án không xây dựng một lớp tích…” with:
-
-```latex
-Các khâu tìm kiếm tự động và huấn luyện đều tốn nhiều giờ GPU nên chúng được chạy riêng thay vì được
-nối liền thành một lớp tích hợp. Bộ mã nguồn HAN nhận bất kỳ danh sách meta-path nào bắt đầu và kết
-thúc tại nút sản phẩm rồi tự dựng đồ thị cho từng meta-path. Các tập tự động được chép từ bộ mã
-nguồn LMSPS sang bộ mã nguồn HAN, nơi cũng chứa các tập thủ công.
-```
-
-**3.3.1:** replace “Vì hai bộ mã nguồn đọc dữ liệu…” with:
-
-```latex
-Vì hai bộ mã nguồn đọc dữ liệu riêng nên đề án thêm một bước kiểm tra. Mỗi lần chạy tìm kiếm lưu lại
-số nút của từng loại cùng một dấu vân tay của các cạnh huấn luyện. Bước kiểm tra dựng lại phép chia
-từ dữ liệu của bộ mã nguồn HAN rồi so sánh với bản ghi này. Mỗi đồ thị meta-path cũng lưu dấu vân
-tay này và các mô hình từ chối một đồ thị được dựng từ một phép chia khác.
 ```
