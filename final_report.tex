@@ -164,6 +164,9 @@
 % Report-only: the largest meta-path graph of the 12 sets is PCPUP with 1875343 edges, self-loops
 % included (HAN logs of seed 1), so "gần 2 triệu cạnh" in Mục 3.3.1.
 \setval{han-graph-edges-max}{2}
+% Report-only: the processor and the memory (GB) of the test computer, for Mục 4.3.4.
+\setval{env-cpu}{Ryzen 7 5700X}
+\setval{env-ram}{32}
 % Report-only: the Spearman value and the noise in Mục 3.2.2 use the pairs of runs that share at least
 % 10 scored sets (min_common in reselect_fleet.py): 302 of the 435 pairs for M = 4 and 119 for M = 6.
 \setval{search-min-common}{10}
@@ -1494,7 +1497,7 @@ Mỗi cặp được so sánh bằng kiểm định $t$ hai phía của Welch tr
 \subsection*{4.3.4. Môi trường thực nghiệm}
 \addcontentsline{toc}{subsection}{4.3.4. Môi trường thực nghiệm}
 
-Mọi lần chạy dùng một GPU NVIDIA \val{env-gpu} (\val{env-gpu-mem}~GB) chạy Windows với Python \val{env-python}, PyTorch \val{env-torch} cho CUDA \val{env-cuda} và NumPy \val{env-numpy}. Phần tìm kiếm tự động còn dùng thư viện Deep Graph Library \val{env-dgl} cho bước lan truyền đặc trưng, vốn chỉ chạy một lần và không dùng GPU. Mỗi bộ mã nguồn có các tệp lệnh \texttt{.bat} để chạy các giai đoạn theo thứ tự.
+Mọi lần chạy đều dùng một máy cá nhân với CPU AMD \val{env-cpu}, RAM \val{env-ram}~GB và GPU NVIDIA \val{env-gpu} (\val{env-gpu-mem}~GB). Máy chạy Windows với Python \val{env-python}, PyTorch \val{env-torch} cho CUDA \val{env-cuda} và NumPy \val{env-numpy}. Phần tìm kiếm tự động còn dùng Deep Graph Library \val{env-dgl} để lan truyền đặc trưng một lần trên CPU.
 
 Toàn bộ \val{v3-runs-total} lần chạy được báo cáo của HAN và metapath2vec mất khoảng \val{v3-models-hours} giờ GPU: \val{v3-han-hours} giờ cho \val{v3-han-runs} lần chạy HAN và \val{v3-mtv-hours} giờ cho \val{v3-mtv-runs} lần chạy metapath2vec. GAT mất thêm \val{v3-gat-hours} giờ GPU cho \val{v3-gat-runs} lần chạy.
 
@@ -1503,7 +1506,7 @@ Phần tìm kiếm tự động chạy ở chế độ buộc các kernel GPU lu
 \section*{4.4. Đánh giá kết quả thực nghiệm}
 \addcontentsline{toc}{section}{4.4. Đánh giá kết quả thực nghiệm}
 
-Mục này trình bày các độ đo rồi trả lời câu hỏi nghiên cứu của đề án: ở cùng số lượng meta-path, các tập do LMSPS chọn cho kết quả như thế nào so với các tập thủ công trong HAN và chi phí tìm kiếm tự động là bao nhiêu. Trừ khi có ghi chú khác, mọi con số đều là trung bình qua \val{v3-seeds} seed trên tập thử nghiệm.
+Mục này trình bày các độ đo rồi trả lời câu hỏi nghiên cứu của đề án: ở cùng số lượng meta-path, các tập do LMSPS chọn cho kết quả như thế nào so với các tập thủ công trong HAN và chi phí tìm kiếm tự động là bao nhiêu. Trừ khi có ghi chú khác, mọi con số đều là trung bình qua \val{v3-seeds} seed trên tập thử nghiệm. Các lần chạy đều được thực hiện trên cùng một cấu hình phần cứng (Mục 4.3.4).
 
 \subsection*{4.4.1. Độ đo đánh giá}
 \addcontentsline{toc}{subsection}{4.4.1. Độ đo đánh giá}
