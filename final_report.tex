@@ -551,38 +551,81 @@ Tôi là người đề xuất đề tài, các phương pháp nền tảng và 
 \chapter*{DANH MỤC CÁC CHỮ VIẾT TẮT}
 \addcontentsline{toc}{chapter}{DANH MỤC CÁC CHỮ VIẾT TẮT}
 
-\begin{table}[H]
-\centering
-\setlength{\tabcolsep}{6pt}
-\renewcommand{\arraystretch}{1.6}
-\begin{tabular}{|c|c|>{\raggedright\arraybackslash}p{5.5cm}|>{\raggedright\arraybackslash}p{5cm}|}
+% The table can run over two pages. \stt counts the rows.
+\newcounter{abbrno}\newcommand{\stt}{\stepcounter{abbrno}\theabbrno}
+\begingroup
+\setstretch{1}\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|>{\centering\arraybackslash}p{2.25cm}|>{\raggedright\arraybackslash}p{5.6cm}|>{\raggedright\arraybackslash}p{5.17cm}|}
     \hline
     \textbf{STT} & \textbf{Từ viết tắt} & \textbf{Tiếng Anh} & \textbf{Nghĩa tiếng Việt} \\
     \hline
-    1 & ASIN & Amazon Standard Identification Number & Mã định danh sản phẩm chuẩn của Amazon \\
+    \endhead
+    \stt & Adam & Adaptive Moment~Estimation & Thuật toán tối ưu \\
     \hline
-    2 & BPR & Bayesian Personalized Ranking & Xếp hạng cá nhân hóa theo Bayes \\
+    \stt & AMERec & Attention-aware Metapath-based network Embedding for HIN based~Recommendation & Mô hình gợi ý nhúng mạng theo meta-path với cơ chế chú~ý \\
     \hline
-    3 & CPU & Central Processing Unit & Bộ xử lý trung tâm \\
+    \stt & API & Application Programming~Interface & Giao diện lập trình ứng~dụng \\
     \hline
-    4 & GAT & Graph Attention Network & Mạng nơ-ron đồ thị với cơ chế chú ý \\
+    \stt & ASIN & Amazon Standard Identification~Number & Mã định danh sản phẩm chuẩn của~Amazon \\
     \hline
-    5 & GPU & Graphics Processing Unit & Bộ xử lý đồ họa \\
+    \stt & BPR & Bayesian Personalized~Ranking & Xếp hạng cá nhân hóa theo~Bayes \\
     \hline
-    6 & HAN & Heterogeneous Graph Attention Network & Mạng nơ-ron đồ thị dị thể với cơ chế chú ý \\
+    \stt & CD & Compact Disc & Đĩa quang chứa nhạc \\
     \hline
-    7 & HIN & Heterogeneous Information Network & Mạng thông tin dị thể \\
+    \stt & CPU & Central Processing~Unit & Bộ xử lý trung tâm \\
     \hline
-    8 & LMSPS & Long-range Meta-path Search through Progressive Sampling & Tìm kiếm meta-path tầm xa thông qua lấy mẫu lũy tiến \\
+    \stt & CUDA & Compute Unified Device~Architecture & Nền tảng tính toán trên GPU của~NVIDIA \\
     \hline
-    9 & NDCG & Normalized Discounted Cumulative Gain & Độ lợi tích lũy có chiết khấu chuẩn hóa (độ đo chất lượng xếp hạng) \\
+    \stt & DVD & Digital Versatile~Disc & Đĩa quang chứa video \\
     \hline
-    10 & RMS & Reinforcement learning-based Meta-path Selection & Lựa chọn meta-path dựa trên học tăng cường \\
+    \stt & FHRec & First-order and High-order Information Fusion over Heterogeneous Information Network for Top-N Recommender~System & Mô hình gợi ý dung hợp thông tin bậc một và bậc~cao \\
     \hline
-    11 & SNAP & Stanford Network Analysis Project & Dự án phân tích mạng của trường Stanford \\
+    \stt & GAT & Graph Attention~Network & Mạng nơ-ron đồ thị với cơ chế chú~ý \\
     \hline
-\end{tabular}
-\end{table}
+    \stt & GB & Gigabyte & Đơn vị dung lượng bộ~nhớ \\
+    \hline
+    \stt & GPU & Graphics Processing~Unit & Bộ xử lý đồ họa \\
+    \hline
+    \stt & HAN & Heterogeneous Graph Attention~Network & Mạng nơ-ron đồ thị dị thể với cơ chế chú~ý \\
+    \hline
+    \stt & HGRec & Heterogeneous Graph neural network for~Recommendation & Mô hình gợi ý dùng mạng nơ-ron đồ thị dị~thể \\
+    \hline
+    \stt & HIN & Heterogeneous Information~Network & Mạng thông tin dị~thể \\
+    \hline
+    \stt & Hit@10 & Hit Ratio at~10 & Tỷ lệ cạnh thử nghiệm có sản phẩm đúng nằm trong 10 sản phẩm đứng~đầu \\
+    \hline
+    \stt & LeakyReLU & Leaky Rectified Linear~Unit & Hàm kích hoạt có độ dốc nhỏ khi đầu vào~âm \\
+    \hline
+    \stt & LMSPS & Long-range Meta-path Search through Progressive~Sampling & Tìm kiếm meta-path tầm xa thông qua lấy mẫu lũy~tiến \\
+    \hline
+    \stt & MCRec & Meta-path based Context for~Recommendation & Mô hình gợi ý dùng ngữ cảnh meta-path \\
+    \hline
+    \stt & NDCG & Normalized Discounted Cumulative~Gain & Độ lợi tích lũy có chiết khấu chuẩn hóa (độ đo chất lượng xếp~hạng) \\
+    \hline
+    \stt & RAM & Random Access~Memory & Bộ nhớ truy cập ngẫu~nhiên \\
+    \hline
+    \stt & Recall@20 & Recall at~20 & Tỷ lệ sản phẩm thử nghiệm của người dùng nằm trong 20 gợi ý đầu~tiên \\
+    \hline
+    \stt & RMS & Reinforcement learning-based Meta-path~Selection & Lựa chọn meta-path dựa trên học tăng~cường \\
+    \hline
+    \stt & SNAP & Stanford Network Analysis~Project & Dự án phân tích mạng của trường Stanford \\
+    \hline
+    \stt & TF-IDF & Term Frequency--Inverse Document~Frequency & Tần suất của từ nhân với nghịch đảo tần suất văn~bản \\
+    \hline
+    \stt & VHS & Video Home System & Chuẩn băng video gia~đình \\
+    \hline
+    \multicolumn{4}{|l|}{Ký hiệu của các nút, meta-path và tập meta-path} \\
+    \hline
+    \stt & \texttt{a1}, \texttt{a2} & Average & Hai tập tự động được chọn theo điểm trung~bình \\
+    \hline
+    \stt & \texttt{c} & Consensus & Tập tự động đồng thuận của phép bỏ~phiếu \\
+    \hline
+    \stt & M2, M3, M5--M8 & Manual & Sáu tập thủ công, số chỉ là~nhãn \\
+    \hline
+    \stt & P, U, C & Product, User, Category & Nút sản phẩm, người dùng và danh~mục. Các chữ này tạo thành tên của meta-path, ví dụ~PUP \\
+    \hline
+\end{longtable}
+\endgroup
 
 \clearpage
 
@@ -1515,7 +1558,7 @@ Mỗi cặp được so sánh bằng kiểm định $t$ hai phía của Welch tr
 \subsection*{4.3.4. Môi trường thực nghiệm}
 \addcontentsline{toc}{subsection}{4.3.4. Môi trường thực nghiệm}
 
-Mọi lần chạy đều dùng một máy cá nhân với bộ xử lý trung tâm (CPU) AMD \val{env-cpu}, RAM \val{env-ram}~GB và GPU NVIDIA \val{env-gpu} (\val{env-gpu-mem}~GB). Máy chạy Windows với Python \val{env-python}, PyTorch \val{env-torch} cho CUDA \val{env-cuda} và NumPy \val{env-numpy}. Phần tìm kiếm tự động còn dùng Deep Graph Library \val{env-dgl} để lan truyền đặc trưng một lần trên CPU.
+Mọi lần chạy đều dùng một máy cá nhân với bộ xử lý trung tâm (CPU) AMD \val{env-cpu}, bộ nhớ truy cập ngẫu nhiên (RAM) \val{env-ram}~GB và GPU NVIDIA \val{env-gpu} (\val{env-gpu-mem}~GB). Máy chạy Windows với Python \val{env-python}, PyTorch \val{env-torch} cho CUDA \val{env-cuda} và NumPy \val{env-numpy}. Phần tìm kiếm tự động còn dùng Deep Graph Library \val{env-dgl} để lan truyền đặc trưng một lần trên CPU.
 
 Toàn bộ \val{v3-runs-total} lần chạy được báo cáo của HAN và metapath2vec mất khoảng \val{v3-models-hours} giờ GPU: \val{v3-han-hours} giờ cho \val{v3-han-runs} lần chạy HAN và \val{v3-mtv-hours} giờ cho \val{v3-mtv-runs} lần chạy metapath2vec. GAT mất thêm \val{v3-gat-hours} giờ GPU cho \val{v3-gat-runs} lần chạy.
 
