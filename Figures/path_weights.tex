@@ -5,7 +5,7 @@
 \begin{tikzpicture}
   \pgfkeys{/pgf/number format/use comma}
   \begin{axis}[
-      width=0.95\linewidth, height=8.6cm,
+      width=0.95\linewidth, height=7.3cm,
       xmin=0, xmax=33, ymin=-0.1, ymax=2.05, xtick={1,8,16,24,32},
       xlabel={Mức ưa thích của tìm kiếm tự động: hạng $\alpha$ trung bình (1 = tốt nhất trong \val{search-cands})},
       ylabel={Trọng số của HAN (1 = mức chia đều)},
@@ -18,22 +18,22 @@
     \draw[black!60, dashed] (axis cs:0,1) -- (axis cs:33,1);
     \addplot[only marks, mark=*, mark size=3pt, mark options={fill=black, draw=black}]
       table[x=rank, y=weight] {Figures/v3/f4_users.dat};
-    \addlegendentry{qua người dùng (\val{v3-kind-users-paths} meta-path)}
+    \addlegendentry{\,qua người dùng (\val{v3-kind-users-paths} meta-path)}
     \addplot[only marks, mark=square*, mark size=2.8pt,
         mark options={fill=white, draw=black, line width=0.6pt}]
       table[x=rank, y=weight] {Figures/v3/f4_empty.dat};
-    \addlegendentry{danh mục gần rỗng (\val{v3-kind-empty-paths})}
+    \addlegendentry{\,danh mục gần rỗng (\val{v3-kind-empty-paths})}
     \addplot[only marks, mark=triangle*, mark size=3.4pt, mark options={fill=black!40, draw=black!70}]
       table[x=rank, y=weight] {Figures/v3/f4_cat.dat};
-    \addlegendentry{danh mục dày đặc (\val{v3-kind-cat-paths})}
+    \addlegendentry{\,danh mục dày đặc (\val{v3-kind-cat-paths})}
     \addplot[only marks, mark=diamond*, mark size=3.4pt,
         mark options={fill=white, draw=black, line width=0.6pt}]
       table[x=rank, y=weight] {Figures/v3/f4_pp.dat};
-    \addlegendentry{chỉ sản phẩm (\val{v3-kind-pp-paths})}
+    \addlegendentry{\,chỉ sản phẩm (\val{v3-kind-pp-paths})}
     \addplot[only marks, mark=none, point meta=explicit symbolic,
         visualization depends on={value \thisrow{anchor}\as\labelanchor},
         nodes near coords, nodes near coords style={font=\normalsize\ttfamily, text=black,
-          anchor=\labelanchor, inner sep=2.5pt}]
+          anchor=\labelanchor, inner sep=4.5pt}]
       table[x=x, y=y, meta=label] {Figures/v3/f4_labels.dat};
   \end{axis}
 \end{tikzpicture}

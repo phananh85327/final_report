@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 87 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 2.6.3, 3.3, 4.2, 4.3 and 4.4.2).
+- **Now:** 85 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 2.6.3, 3.3, 4.2, 4.3 and 4.4).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## Pages outside the chapters
@@ -18,16 +18,16 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 1 table and 3 screenshots. Nothing is deleted. | 2 | 85 |
-| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 84 |
-| 3 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 83 |
+| 1 | Chapter 4 to a new Phụ lục | Move 1 table and 3 screenshots. Nothing is deleted. | 2 | 83 |
+| 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 82 |
+| 3 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 81 |
 
 - **Slightly too long:** step 1 is enough.
-- **To be comfortable:** steps 1 and 2 give 84 pages.
+- **To be comfortable:** steps 1 and 2 give 82 pages.
 - Keep this order, because step 2 saves a page only after step 1.
 - Step 3 comes last because Chapter 2 has already been reviewed.
 - No step changes a result, a formula or a conclusion. Steps 2 and 3 only leave out details and repeated text.
-- **Already done:** 2.3, 2.6.3, 3.3, 4.1, 4.2, 4.3, 4.4.2, 4.4.3, 4.4.7, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.1, 4.3.1 and 4.4.6 have no step any more, because the steps above are enough.
+- **Already done:** 2.3, 2.6.3, 3.3, 4.1 to 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.1 and 4.3.1 have no step any more, because the steps above are enough.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does
@@ -38,7 +38,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
 - **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the results) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its table and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 3 pages. The whole file then has 88 pages, and 87 after step 2.
+- The appendix has 3 pages. The whole file then has 86 pages, and 85 after step 2.
 
 ### Step 2. Chapter 3
 
@@ -60,9 +60,9 @@ Do the steps in this order and stop when the report is short enough. Each step w
 | 3.2.1 with Bảng 3.1, and 3.3 with Bảng 3.2 | They show what this project changed in LMSPS, HAN and metapath2vec. |
 | 4.2.1 with Bảng 4.2 | The duplicate editions and the data leakage. Without this part, the results are hard to trust. |
 | 4.3.1 with Bảng 4.4, and 4.3.3 | The 12 sets and how they are compared. |
-| 4.4.2 with Bảng 4.6 and 4.7, and 4.4.3 to 4.4.5 | The answer to the research question, the cost and the explanation of the gap. |
-| The GAT paragraph in 4.4.6 | GAT scores higher than every other model. Leaving this out would look like hiding it. |
-| The first paragraph of 4.4.7, and 5.2 | The weak points that the report names itself. |
+| 4.4.2 with Bảng 4.6 and 4.7, and 4.4.3 and 4.4.4 | The answer to the research question, the cost and the explanation of the gap. |
+| The GAT paragraph in 4.4.5 | GAT scores higher than every other model. Leaving this out would look like hiding it. |
+| The last paragraph of 4.4.4, and 5.2 | The weak points that the report names itself. |
 | Forms, declaration, Tóm tắt, Abstract, CV | Required by the guide. |
 
 Smaller letters, smaller margins or smaller line spacing in the main text are not an option either, because the guide fixes them.

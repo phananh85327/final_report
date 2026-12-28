@@ -1,4 +1,4 @@
-"""numbers_check.tex: the values of the control run in Mục 4.4.5, as \\setval lines (Vietnamese format).
+"""numbers_check.tex: the values of the control run in Mục 4.4.4, as \\setval lines (Vietnamese format).
 
 The control run was made on 12 Dec 2026, after the main results: in the searched set a1 of each size,
 PPCCPP is replaced by PCP, with the data, graphs, settings and seed 1 of the main runs. Its two training
@@ -149,7 +149,7 @@ put('chk-dense-p6', vi(100 * p6, 0), f'% of all 6-path draws with at least one (
 put('chk-rand-with', str(sum(any(q.strip(" '") in dense for q in d.split(',')) for d in draws)), 'of the 10 random draws in arch.py that contain one')
 
 head = ['% numbers_check.tex -- written by tools/make_check_vals.py; do not edit by hand, run the script again.',
-        '% The control run of Mục 4.4.5 (12 Dec 2026, after the main results): a1 with PCP in place of PPCCPP, seed 1.',
+        '% The control run of Mục 4.4.4 (12 Dec 2026, after the main results): a1 with PCP in place of PPCCPP, seed 1.',
         '% Sources: evidence/check_pcp/, numbers.tex, the HAN repo (results.csv, by_group.txt, arch.py), one LMSPS search record.']
 open(os.path.join(HERE, args.out), 'w', encoding='utf-8').write('\n'.join(head + out) + '\n')
 print('\n'.join(out))
