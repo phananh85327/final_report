@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 90 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 2.6.3, 3.3 and 4.2).
+- **Now:** 89 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 2.6.3, 3.3, 4.2 and 4.3).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## Pages outside the chapters
@@ -18,7 +18,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 4 | 86 |
+| 1 | Chapter 4 to a new Phụ lục | Move 2 tables and 3 screenshots. Nothing is deleted. | 3 | 86 |
 | 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 85 |
 | 3 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 84 |
 
@@ -26,19 +26,19 @@ Do the steps in this order and stop when the report is short enough. Each step w
 - **To be comfortable:** steps 1 and 2 give 85 pages.
 - Keep this order, because step 2 saves a page only after step 1.
 - Step 3 comes last because Chapter 2 has already been reviewed.
-- No step changes a main result, a formula or a conclusion. Steps 2 and 3 only leave out details and repeated text.
-- **Already done:** 2.3, 2.6.3, 3.3, 4.1, 4.2, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.1, 4.3.1 and 4.4.7 have no step any more, because the steps above are enough.
+- No step changes a result, a formula or a conclusion. Steps 2 and 3 only leave out details and repeated text.
+- **Already done:** 2.3, 2.6.3, 3.3, 4.1, 4.2, 4.3, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.1, 4.3.1 and 4.4.7 have no step any more, because the steps above are enough.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does
 
 ### Step 1. Move supporting tables and pictures to an appendix
 
-- **Move:** Bảng 4.5 (training settings), Bảng 4.8 (all 12 sets with metapath2vec), Bảng 4.11 (requests of the web service) and Hình 4.4, 4.6 and 4.7 (home page, product page, model page).
+- **Move:** Bảng 4.8 (all 12 sets with metapath2vec), Bảng 4.11 (requests of the web service) and Hình 4.4, 4.6 and 4.7 (home page, product page, model page).
 - **Why it is safe:** nothing is deleted. The guide allows supporting numbers and pictures in an appendix ("số liệu, biểu mẫu, tranh ảnh").
-- **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the main comparison) and Hình 4.5 (the main screen of the app).
+- **Keep the rest in Chapter 4**, above all Bảng 4.6 and 4.7 (the results) and Hình 4.5 (the main screen of the app).
 - **Watch:** the appendix goes between the references and the CV. Its tables and figures are numbered PL.1, PL.2 and so on. The numbers in the text change by themselves, but the two lists at the front need their lines moved to the end.
-- The appendix has 5 pages. The whole file then has 91 pages, and 90 after step 2.
+- The appendix has 3 pages. The whole file then has 89 pages, and 88 after step 2.
 
 ### Step 2. Chapter 3
 
@@ -83,7 +83,7 @@ These are the texts that were tested. Each entry gives the section and the first
 
 ### Texts for step 1
 
-Put this after the references (after `\endgroup` and `\clearpage`) and before the CV. Then move the six tables and figures here in this order: `tab:settings`, `tab:main_mtv`, `tab:api`, `fig:app_home`, `fig:app_product`, `fig:app_models`.
+Put this after the references (after `\endgroup` and `\clearpage`) and before the CV. Then move the five tables and figures here in this order: `tab:main_mtv`, `tab:api`, `fig:app_home`, `fig:app_product`, `fig:app_models`.
 
 ```latex
 \chapter*{PHỤ LỤC}
@@ -93,7 +93,7 @@ Put this after the references (after `\endgroup` and `\clearpage`) and before th
 
 Phụ lục gồm các bảng và hình hỗ trợ cho Chương 4.
 
-% the three tables and the three figures
+% the two tables and the three figures
 
 \clearpage
 ```
