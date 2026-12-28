@@ -1351,18 +1351,18 @@ Người dùng: Đặc trưng của mỗi người dùng là một vectơ nhị 
 \subsection*{4.2.3. Dựng đồ thị và chia dữ liệu}
 \addcontentsline{toc}{subsection}{4.2.3. Dựng đồ thị và chia dữ liệu}
 
-Liên kết danh mục: Mỗi sản phẩm chỉ được nối với các danh mục lá tương ứng. Nếu nối thêm mọi danh mục cha, sản phẩm trung vị sẽ có \val{cat-all-median} danh mục thay vì \val{after-leafcats-med} và \val{cat-all-largest-pct}\% số sản phẩm sẽ rơi vào cùng một danh mục. Khi đó các đường đi P--C--P sẽ dày đặc gấp khoảng \val{cat-pcp-ratio} lần. Với liên kết chỉ tới danh mục lá, chỉ \val{pcp-isolated} sản phẩm không có láng giềng nào theo meta-path PCP.
+Liên kết danh mục: Mỗi sản phẩm chỉ được nối với các danh mục lá tương ứng. Nếu nối thêm mọi danh mục cha, sản phẩm trung vị sẽ có \val{cat-all-median} danh mục thay vì \val{after-leafcats-med} và \val{cat-all-largest-pct}\% số sản phẩm sẽ rơi vào cùng một danh mục. Khi đó các đường đi P--C--P sẽ dày đặc gấp hơn \val{cat-pcp-ratio-min} lần. Chỉ với các danh mục lá, gần như mọi sản phẩm vẫn có láng giềng theo meta-path PCP.
 
 Các meta-path gần rỗng: Một bước đơn lẻ trên cây danh mục hiếm khi dẫn tới một sản phẩm khác. Theo meta-path PCCP, \val{pccp-reach-dvd-pct}\% số DVD và \val{pccp-reach-video-pct}\% số video có láng giềng là một sản phẩm khác. Tỷ lệ này chỉ là \val{pccp-reach-book-pct}\% với sách và \val{pccp-reach-music-pct}\% với nhạc. Đề án gọi sáu meta-path ứng viên có một bước như vậy là gần rỗng. Đó là PCCP, PCCPP, PCCPPP, PCCPCP, PCCPUP và PPCCPP. Trong các đồ thị của HAN, mỗi meta-path này để \val{empty-isolated-min-pct}--\val{empty-isolated-max-pct}\% số sản phẩm không có láng giềng nào. Ngược lại, PCCCP đi qua danh mục cha để tới các danh mục anh em nên mọi sản phẩm đều có láng giềng. Sách và nhạc chiếm \val{group-bookmusic-pct}\% số sản phẩm và \val{test-bookmusic-pct}\% số cạnh thử nghiệm nên các meta-path gần rỗng sẽ được nhắc lại khi phân tích kết quả ở Mục 4.4.
 
-Phép chia dữ liệu: Đề án chia ngẫu nhiên một lần \val{after-edges} cạnh người dùng--sản phẩm thành \val{split-train} cạnh huấn luyện, \val{split-val} cạnh xác thực và \val{split-test} cạnh thử nghiệm theo tỷ lệ 80/10/10 với seed của phép chia là \val{split-seed}. Mọi đồ thị và mọi bước đi ngẫu nhiên chỉ dùng các cạnh huấn luyện. Các cạnh xác thực dẫn dắt việc tìm kiếm tự động và mọi lựa chọn trong quá trình huấn luyện, còn các cạnh thử nghiệm chỉ dùng để báo cáo kết quả. Mỗi người dùng có trung vị \val{train-deg-med} cạnh huấn luyện, trung bình \val{train-deg-mean} và lớn nhất \val{train-deg-max}. Các cạnh người dùng--sản phẩm là các nhận xét tích cực có ngày từ năm \val{review-year-first} đến năm \val{review-year-last}, trong đó \val{review-bulk-pct}\% thuộc các năm \val{review-year-bulk-first}--\val{review-year-bulk-last}. Phép chia bỏ qua ngày nhận xét. Đây là một hạn chế sẽ được nói thêm ở Chương 5. Bảng \ref{tab:graph} tóm tắt đồ thị dùng trong thực nghiệm.
+Phép chia dữ liệu: Đề án chia ngẫu nhiên một lần \val{after-edges} cạnh người dùng--sản phẩm thành \val{split-train} cạnh huấn luyện, \val{split-val} cạnh xác thực và \val{split-test} cạnh thử nghiệm theo tỷ lệ 80/10/10 với seed của phép chia là \val{split-seed}. Mọi đồ thị và mọi bước đi ngẫu nhiên chỉ dùng các cạnh huấn luyện. Các cạnh xác thực dẫn dắt việc tìm kiếm tự động và mọi lựa chọn trong quá trình huấn luyện, còn các cạnh thử nghiệm chỉ dùng để báo cáo kết quả. Khoảng một nửa số người dùng có không quá \val{train-deg-med} cạnh huấn luyện. Các cạnh người dùng--sản phẩm là các nhận xét tích cực có ngày từ năm \val{review-year-first} đến năm \val{review-year-last}, trong đó \val{review-bulk-pct}\% thuộc các năm \val{review-year-bulk-first}--\val{review-year-bulk-last}. Phép chia bỏ qua ngày nhận xét. Đây là một hạn chế sẽ được nói thêm ở Chương 5. Bảng \ref{tab:graph} tóm tắt đồ thị cuối cùng.
 
 \begin{table}[!htb]
 \centering
 \caption{Đồ thị dùng trong thực nghiệm.}
 \label{tab:graph}
 {\setstretch{1}\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedleft\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedleft\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}X|}
     \hline
     \textbf{Loại nút} & \textbf{Số nút} & \textbf{Đặc trưng} \\
     \hline
@@ -1370,7 +1370,7 @@ Phép chia dữ liệu: Đề án chia ngẫu nhiên một lần \val{after-edge
     \hline
     Danh mục (C) & \val{after-categories} & Vectơ nhị phân \val{cat-vocab} chiều của các từ trong tên \\
     \hline
-    Người dùng (U) & \val{after-users} & Vectơ nhị phân \val{user-dim} chiều sinh từ mã khách hàng \\
+    Người dùng (U) & \val{after-users} & Vectơ nhị phân \val{user-dim} chiều từ mã khách hàng \\
     \hline
     \textbf{Loại quan hệ} & \textbf{Số cạnh} & \textbf{Ghi chú} \\
     \hline
@@ -1452,7 +1452,7 @@ So với bài báo gốc của HAN, đề án dùng tốc độ học nhỏ hơn
 
 Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá \val{han-set-min-delta} trong \val{han-set-patience} epoch, với metapath2vec là \val{mtv-set-patience} lần kiểm tra. Điểm lưu tốt nhất theo BPR xác thực được thử nghiệm một lần. Mọi lần chạy được báo cáo đều dừng sớm. HAN dừng ở epoch \val{v3-han-stop-min}--\val{v3-han-stop-max} trong tối đa \val{han-set-stage} epoch, GAT ở epoch \val{gat-stop-min}--\val{gat-stop-max} và metapath2vec sau \val{v3-mtv-stop-min}--\val{v3-mtv-stop-max} lượt qua các bước đi. Lần chạy GAT với seed \val{gat-rerun-seed} chạm mức trần \val{gat-cap} epoch nên được chạy lại với mức trần \val{gat-rerun-cap} và dừng ở epoch \val{gat-rerun-stop}.
 
-\begin{table}[!htbp]
+\begin{table}[!htb]
 \centering
 \caption{Thiết lập của phần tìm kiếm tự động và của các mô hình.}
 \label{tab:settings}

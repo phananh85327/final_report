@@ -3,7 +3,7 @@
 Use this plan only if the report gets too long during the review. The file itself changes nothing in the report.
 
 - **The rule:** at most 100 pages, not counting the appendix (HUIT, BM ThS-43).
-- **Now:** 91 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 2.6.3, 3.3 and 4.2).
+- **Now:** 90 pages, counting every page, covers and CV included (28 December 2026, with the shorter 2.3, 2.6.3, 3.3 and 4.2).
 - **Good target:** 95 pages or fewer, so nothing has to be cut yet. This leaves room for a "Danh mục các công trình khoa học" page if the paper is accepted.
 
 ## Pages outside the chapters
@@ -18,7 +18,7 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 | Step | Where | What | Saves | Pages left |
 |---|---|---|---|---|
-| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 4 | 87 |
+| 1 | Chapter 4 to a new Phụ lục | Move 3 tables and 3 screenshots. Nothing is deleted. | 3 | 87 |
 | 2 | Chapter 3 | Shorten 3.1, 3.3.1 and one paragraph of 3.2.2 | 1 | 86 |
 | 3 | Chapter 2 | Shorten the general background in 2.1 and the GAT part in 2.6 | 1 | 85 |
 
