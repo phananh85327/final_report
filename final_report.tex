@@ -1338,7 +1338,7 @@ Phép chia dữ liệu: Đề án chia ngẫu nhiên một lần \val{after-edge
 \section*{4.3. Cài đặt mô hình}
 \addcontentsline{toc}{section}{4.3. Cài đặt mô hình}
 
-Mục này trình bày các tập meta-path được so sánh, thiết lập của phần tìm kiếm tự động và của từng mô hình, cách dùng seed và kiểm định thống kê, cùng môi trường chạy thực nghiệm. Như đã nêu ở Mục 3.3, mỗi mô hình nhận bất kỳ tập meta-path nào nên các tập tự động và các tập thủ công đều được huấn luyện theo cùng một cách.
+Mục này trình bày các tập meta-path, thiết lập của phần tìm kiếm tự động và của từng mô hình, cách so sánh các tập cùng môi trường chạy thực nghiệm. Như đã nêu ở Mục 3.3, mỗi mô hình nhận bất kỳ tập meta-path nào nên các tập tự động và các tập thủ công đều được huấn luyện theo cùng một cách.
 
 \subsection*{4.3.1. Các tập meta-path}
 \addcontentsline{toc}{subsection}{4.3.1. Các tập meta-path}
@@ -1433,16 +1433,14 @@ So với bài báo gốc của HAN, đề án dùng tốc độ học nhỏ hơn
 
 Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá \val{han-set-min-delta} trong \val{han-set-patience} epoch, với metapath2vec là \val{mtv-set-patience} lần kiểm tra (\val{mtv-set-evals-per-epoch} lần mỗi lượt). Điểm lưu tốt nhất theo BPR xác thực được thử nghiệm một lần. Mọi lần chạy được báo cáo đều dừng sớm. HAN dừng ở epoch \val{v3-han-stop-min}--\val{v3-han-stop-max} trong tối đa \val{han-set-stage} epoch và metapath2vec sau \val{v3-mtv-stop-min}--\val{v3-mtv-stop-max} lượt qua các bước đi.
 
-\subsection*{4.3.3. Seed và kiểm định thống kê}
-\addcontentsline{toc}{subsection}{4.3.3. Seed và kiểm định thống kê}
-
-Phép chia được cố định nên seed chỉ thay đổi quá trình huấn luyện. Mỗi tập được huấn luyện trên HAN và metapath2vec với các seed từ 1 đến \val{v3-seeds}. Đề án báo cáo trung bình cùng độ lệch chuẩn qua các seed. Seed 2 và 3 của \val{v3-later-sets} tập được chạy sau khi đã có kết quả seed 1, với cùng mã nguồn và cấu hình. Qua các seed, Hit@10 thử nghiệm của HAN dao động nhiều nhất \valt{v3-han-hit-sd-max} theo độ lệch chuẩn, với trung vị \val{v3-han-hit-sd-med}.
+\subsection*{4.3.3. Cách so sánh các tập meta-path}
+\addcontentsline{toc}{subsection}{4.3.3. Cách so sánh các tập meta-path}
 
 Đề án có hai phép so sánh: HAN với HAN+LMSPS và metapath2vec với metapath2vec+LMSPS. Cả hai đều đặt mỗi tập tự động cạnh mỗi tập thủ công có cùng số meta-path: \val{v3-han-4-hit-pairs} cặp với $M = 4$ (M5, M7 và M8 so với \texttt{a1}, \texttt{a2} và \texttt{c}) và \val{v3-han-6-hit-pairs} cặp với $M = 6$ (M6 so với \texttt{a1}, \texttt{a2} và \texttt{c}).
 
-Mỗi cặp được so sánh bằng kiểm định $t$ hai phía của Welch trên ba seed của mỗi bên \cite{welch1947generalization}. Kiểm định này không giả định hai bên có cùng phương sai. Với chỉ ba seed, một cặp không có $p < 0,05$ chưa chắc là hai tập ngang nhau. Các giá trị $p$ cũng không được hiệu chỉnh cho việc thực hiện nhiều phép so sánh. Vì Hit@10 lấy mẫu là độ đo duy nhất được cố định từ trước, các độ đo khác và giá trị $p$ của chúng chỉ mang tính bổ trợ. Mức độ tương quan giữa các kết quả được đo bằng hệ số tương quan Spearman với giá trị $p$ hoán vị từ \val{perm-shuffles} lần xáo trộn.
+Mỗi tập được huấn luyện trên HAN và metapath2vec với các seed từ 1 đến \val{v3-seeds}. Phép chia dữ liệu được cố định nên seed chỉ thay đổi quá trình huấn luyện. Đề án báo cáo trung bình cùng độ lệch chuẩn qua các seed. Seed 2 và 3 của \val{v3-later-sets} tập được chạy sau khi đã có kết quả seed 1, với cùng mã nguồn và cấu hình.
 
-Với mỗi mô hình, tập chọn theo xác thực là tập có BPR xác thực trung bình thấp nhất trong \val{v3-nsets} tập. Đây là tập mà một người chỉ dựa vào dữ liệu xác thực sẽ chọn khi chưa biết kết quả thử nghiệm.
+Mỗi cặp được so sánh bằng kiểm định $t$ hai phía của Welch trên ba seed của mỗi bên \cite{welch1947generalization}. Kiểm định này không giả định hai bên có cùng phương sai. Với chỉ ba seed, một cặp không có $p < 0,05$ chưa chắc là hai tập ngang nhau. Các giá trị $p$ cũng không được hiệu chỉnh cho việc thực hiện nhiều phép so sánh.
 
 \subsection*{4.3.4. Môi trường thực nghiệm}
 \addcontentsline{toc}{subsection}{4.3.4. Môi trường thực nghiệm}
@@ -1560,7 +1558,7 @@ Số meta-path: Trong HAN, cả \val{v3-han-6-nsets} tập $M = 6$ đều cao h�
 \subsection*{4.4.3. Chọn theo xác thực}
 \addcontentsline{toc}{subsection}{4.4.3. Chọn theo xác thực}
 
-Mọi mô hình được xác thực bằng hàm mất mát BPR trên các cạnh xác thực (BPR xác thực). Lựa chọn này được cố định từ trước như độ đo chính. BPR xác thực cũng là một chỉ dẫn tốt cho độ đo chính. Trên \val{v3-nsets} tập, BPR xác thực trung bình và Hit@10 thử nghiệm có hệ số tương quan Spearman \val{v3-han-valtest-rho} trong HAN và \val{v3-mtv-valtest-rho} trong metapath2vec. Hệ số âm vì BPR càng thấp càng tốt. Với Hit@10 xếp hạng toàn bộ, các hệ số này yếu hơn (\valt{v3-han-valfull-rho} và \val{v3-mtv-valfull-rho}). Trong cả hai mô hình, tập chọn theo xác thực (Mục 4.3.3) là một tập thủ công: \val{v3-han-valpick-upper} trong HAN và \val{v3-mtv-valpick-upper} trong metapath2vec. Đó cũng là tập có Hit@10 lấy mẫu cao nhất của mỗi mô hình (\val{v3-han-valpick-hit} và \valt{v3-mtv-valpick-hit}). Như vậy, chỉ dựa vào BPR xác thực cũng đã chọn được tập có độ đo chính cao nhất của mỗi mô hình.
+Mọi mô hình được xác thực bằng hàm mất mát BPR trên các cạnh xác thực (BPR xác thực). Lựa chọn này được cố định từ trước như độ đo chính. BPR xác thực cũng là một chỉ dẫn tốt cho độ đo chính. Trên \val{v3-nsets} tập, BPR xác thực trung bình và Hit@10 thử nghiệm có hệ số tương quan Spearman \val{v3-han-valtest-rho} trong HAN và \val{v3-mtv-valtest-rho} trong metapath2vec. Hệ số âm vì BPR càng thấp càng tốt. Với Hit@10 xếp hạng toàn bộ, các hệ số này yếu hơn (\valt{v3-han-valfull-rho} và \val{v3-mtv-valfull-rho}). Tập chọn theo xác thực là tập có BPR xác thực trung bình thấp nhất trong \val{v3-nsets} tập. Trong cả hai mô hình, đó là một tập thủ công: \val{v3-han-valpick-upper} trong HAN và \val{v3-mtv-valpick-upper} trong metapath2vec. Đây cũng là tập có Hit@10 lấy mẫu cao nhất của mỗi mô hình (\val{v3-han-valpick-hit} và \valt{v3-mtv-valpick-hit}). Như vậy, chỉ dựa vào BPR xác thực cũng đã chọn được tập có độ đo chính cao nhất của mỗi mô hình.
 
 \subsection*{4.4.4. Chi phí so với hiệu quả}
 \addcontentsline{toc}{subsection}{4.4.4. Chi phí so với hiệu quả}
@@ -1613,7 +1611,7 @@ Các meta-path danh mục gần rỗng: Mỗi tập tự động chứa \val{sea
 
 Các meta-path danh mục dày đặc: Trong HAN, các meta-path này nhận được khoảng mức chia đều hoặc hơn, với trung vị \val{v3-kind-cat-weight}. Không tập tự động nào chứa một meta-path như vậy, trong khi \val{v3-man-dense-n} trên \val{v3-nsets-man} tập thủ công có (M3 chỉ dùng hành vi tiêu dùng). Ở cùng số meta-path, mọi tập thủ công đều có một meta-path danh mục dày đặc còn mọi tập tự động thì không. Vì vậy, phép so sánh này không tách được tác động của loại meta-path này khỏi các khác biệt khác giữa hai nhóm.
 
-Mức ưa thích và kết quả của HAN: Hạng $\alpha$ trung bình của các meta-path trong một tập cho biết mức tìm kiếm tự động ưa thích tập đó (càng thấp càng được ưa thích). Hạng này không có quan hệ rõ ràng với Hit@10 thử nghiệm của HAN: hệ số Spearman là \val{v3-pref-all-rho} trên cả \val{v3-pref-all-n} tập (\val{v3-pref-all-pt}) và \val{v3-pref-srch-rho} trên \val{v3-pref-srch-n} tập tự động (\val{v3-pref-srch-pt}).
+Mức ưa thích và kết quả của HAN: Hạng $\alpha$ trung bình của các meta-path trong một tập cho biết mức tìm kiếm tự động ưa thích tập đó (càng thấp càng được ưa thích). Hạng này không có quan hệ rõ ràng với Hit@10 thử nghiệm của HAN: hệ số Spearman là \val{v3-pref-all-rho} trên cả \val{v3-pref-all-n} tập (\val{v3-pref-all-pt}) và \val{v3-pref-srch-rho} trên \val{v3-pref-srch-n} tập tự động (\val{v3-pref-srch-pt}). Hai giá trị $p$ này được tính bằng phép hoán vị với \val{perm-shuffles} lần xáo trộn.
 
 Khoảng cách theo nhóm sản phẩm: Một bước đơn lẻ trên cây danh mục (PCCP) nối \val{bg-pccp-reach-products-pct}\% số sản phẩm với một sản phẩm khác. Các sản phẩm này phần lớn là DVD và video và chiếm \val{bg-pccp-reach-test-pct}\% số cạnh thử nghiệm. Với $M = 6$, trên các sản phẩm mà PCCP không đến được, Hit@10 lấy mẫu của các tập tự động thấp hơn của M6 trung bình \val{v3-bg-6-gapabs-no}. Trên các sản phẩm mà PCCP đến được, khoảng cách này là \val{v3-bg-6-gapabs-reach} (seed 1). Như vậy, khoảng cách với 6 meta-path chủ yếu nằm ở sách và nhạc. Đây là những sản phẩm mà các meta-path danh mục của các tập tự động hiếm khi đến được. Với $M = 4$, hai khoảng cách này gần nhau hơn (\val{v3-bg-4-gapabs-no} và \val{v3-bg-4-gapabs-reach}).
 
