@@ -1436,7 +1436,7 @@ Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá 
 \subsection*{4.3.3. Seed và kiểm định thống kê}
 \addcontentsline{toc}{subsection}{4.3.3. Seed và kiểm định thống kê}
 
-Phép chia được cố định nên seed chỉ thay đổi quá trình huấn luyện. Mỗi tập được huấn luyện trên HAN và metapath2vec với các seed từ 1 đến \val{v3-seeds}. Đề án báo cáo trung bình cùng độ lệch chuẩn qua các seed. Seed 2 và 3 của \val{v3-later-sets} tập được chạy sau khi đã có kết quả seed 1, với cùng mã nguồn và cấu hình (Mục 4.3.4). Qua các seed, Hit@10 thử nghiệm của HAN dao động nhiều nhất \valt{v3-han-hit-sd-max} theo độ lệch chuẩn, với trung vị \val{v3-han-hit-sd-med}.
+Phép chia được cố định nên seed chỉ thay đổi quá trình huấn luyện. Mỗi tập được huấn luyện trên HAN và metapath2vec với các seed từ 1 đến \val{v3-seeds}. Đề án báo cáo trung bình cùng độ lệch chuẩn qua các seed. Seed 2 và 3 của \val{v3-later-sets} tập được chạy sau khi đã có kết quả seed 1, với cùng mã nguồn và cấu hình. Qua các seed, Hit@10 thử nghiệm của HAN dao động nhiều nhất \valt{v3-han-hit-sd-max} theo độ lệch chuẩn, với trung vị \val{v3-han-hit-sd-med}.
 
 Đề án có hai phép so sánh: HAN với HAN+LMSPS và metapath2vec với metapath2vec+LMSPS. Cả hai đều đặt mỗi tập tự động cạnh mỗi tập thủ công có cùng số meta-path: \val{v3-han-4-hit-pairs} cặp với $M = 4$ (M5, M7 và M8 so với \texttt{a1}, \texttt{a2} và \texttt{c}) và \val{v3-han-6-hit-pairs} cặp với $M = 6$ (M6 so với \texttt{a1}, \texttt{a2} và \texttt{c}).
 
@@ -1449,7 +1449,7 @@ Với mỗi mô hình, tập chọn theo xác thực là tập có BPR xác th�
 
 Mọi lần chạy dùng một GPU NVIDIA \val{env-gpu} (\val{env-gpu-mem}~GB) chạy Windows với Python \val{env-python}, PyTorch \val{env-torch} cho CUDA \val{env-cuda} và NumPy \val{env-numpy}. Phần tìm kiếm tự động còn dùng thư viện Deep Graph Library \val{env-dgl} cho bước lan truyền đặc trưng, vốn chỉ chạy một lần và không dùng GPU. Mỗi bộ mã nguồn có các tệp lệnh \texttt{.bat} để chạy các giai đoạn theo thứ tự.
 
-Toàn bộ \val{v3-runs-total} lần chạy được báo cáo của HAN và metapath2vec mất khoảng \val{v3-models-hours} giờ GPU: \val{v3-han-hours} giờ cho \val{v3-han-runs} lần chạy HAN và \val{v3-mtv-hours} giờ cho \val{v3-mtv-runs} lần chạy metapath2vec. Các kết quả đến từ commit \texttt{\val{repo-lmsps-commit}} của bộ mã nguồn LMSPS và commit \texttt{\val{v3-repo-han-commit}} của bộ mã nguồn HAN. Mã huấn luyện của bộ mã nguồn HAN không đổi kể từ commit \texttt{\val{repo-han-commit}} của các lần chạy đầu tiên.
+Toàn bộ \val{v3-runs-total} lần chạy được báo cáo của HAN và metapath2vec mất khoảng \val{v3-models-hours} giờ GPU: \val{v3-han-hours} giờ cho \val{v3-han-runs} lần chạy HAN và \val{v3-mtv-hours} giờ cho \val{v3-mtv-runs} lần chạy metapath2vec.
 
 Phần tìm kiếm tự động chạy ở chế độ buộc các kernel GPU luôn cho cùng một kết quả với cùng một đầu vào nên seed quyết định hoàn toàn một lần chạy. Hai lần chạy thử với seed 1 cho kết quả trùng khớp. Việc huấn luyện HAN không lặp lại chính xác đến từng phần trên GPU nhưng khác biệt rất nhỏ. Một lần chạy lặp lại của HAN cho cùng BPR xác thực và cùng Hit@10 thử nghiệm.
 
