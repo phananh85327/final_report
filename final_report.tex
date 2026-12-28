@@ -1408,51 +1408,35 @@ Các tập thủ công được cố định trước khi có bất kỳ kết q
 
 Mỗi mô hình có một cấu hình duy nhất, cố định trước các lần chạy và dùng cho mọi tập meta-path. Không có thiết lập nào được tinh chỉnh theo từng tập hay theo kết quả thử nghiệm. Các thiết lập được chọn để vừa với một GPU \val{env-gpu-mem}~GB và để huấn luyện ổn định chứ không được dò tìm để đạt độ chính xác cao nhất. Bảng \ref{tab:settings} liệt kê các thiết lập chính. Những thiết lập đã nêu ở Mục 3.2 và 3.3 sẽ không được nhắc lại.
 
-So với bài báo gốc của HAN, đề án dùng tốc độ học nhỏ hơn (\val{han-set-lr} thay vì 0,005), không dùng suy giảm trọng số, dropout thấp hơn (\val{han-set-feat-drop} thay vì 0,6) và dừng sớm sau \val{han-set-patience} epoch thay vì 100. Vectơ nhúng của sản phẩm có \val{han-set-hidden} chiều gồm \val{han-set-num-heads} đầu chú ý \val{han-set-head-dim} chiều thay vì 8 đầu chú ý 8 chiều. Với metapath2vec, bài báo gốc dùng 1.000 bước đi dài 100 cho mỗi nút, cửa sổ 7 và vectơ nhúng 128 chiều. Đề án dùng \val{mtv-set-walks-per-node} bước đi dài \val{mtv-set-walk-length} cho mỗi sản phẩm và mỗi meta-path, cửa sổ \val{mtv-set-window} và vectơ nhúng \val{mtv-set-dim} chiều. Số bước đi nhỏ hơn để giảm chi phí, còn số chiều bằng với HAN để hai mô hình được so sánh trên cùng kích thước vectơ nhúng.
-
-Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá \val{han-set-min-delta} trong \val{han-set-patience} epoch, với metapath2vec là \val{mtv-set-patience} lần kiểm tra. Điểm lưu tốt nhất theo BPR xác thực được thử nghiệm một lần. Mọi lần chạy được báo cáo đều dừng sớm. HAN dừng ở epoch \val{v3-han-stop-min}--\val{v3-han-stop-max} trong tối đa \val{han-set-stage} epoch và metapath2vec sau \val{v3-mtv-stop-min}--\val{v3-mtv-stop-max} lượt qua các bước đi.
-
 \begin{table}[!htb]
 \centering
-\caption{Thiết lập của phần tìm kiếm tự động và của các mô hình.}
+\caption{Thiết lập của phần tìm kiếm tự động và của các mô hình. Tất cả đều dùng bộ tối ưu Adam và không dùng suy giảm trọng số.}
 \label{tab:settings}
 {\setstretch{1}\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.6cm}|>{\centering\arraybackslash}p{2.9cm}|>{\centering\arraybackslash}p{2.9cm}|}
     \hline
-    \textbf{Thiết lập} & \textbf{Giá trị} \\
+    \textbf{Thiết lập} & \textbf{Tìm kiếm tự động} & \textbf{HAN} & \textbf{metapath2vec} \\
     \hline
-    \multicolumn{2}{|l|}{Tìm kiếm tự động (LMSPS cho dự đoán liên kết)} \\
+    Chiều vectơ nhúng & \val{search-hidden} & \val{han-set-hidden} & \val{mtv-set-dim} \\
     \hline
-    Tập và nhóm ứng viên & $M = 4$ hoặc 6 meta-path. Nhóm ứng viên cuối gồm $V = \val{search-pool}$ meta-path nên cả \val{search-sets} tập được tính điểm \\
+    Dropout & \val{search-dropout} & \val{han-set-feat-drop} & -- \\
     \hline
-    Lịch huấn luyện & \val{search-epochs} epoch, trong đó \val{search-warmup} epoch đầu giữ toàn bộ nhóm ứng viên. Nhiệt độ $\tau$ giảm từ \val{search-tau-max} xuống \val{search-tau-min} \\
+    Tốc độ học & \val{search-lr} & \val{han-set-lr} & \val{mtv-set-lr} \\
     \hline
-    Mạng & Vectơ nhúng \val{search-hidden} chiều, dropout \val{search-dropout} \\
+    Kích thước lô & \val{search-batch} cạnh & \val{han-set-batch-size} cạnh & \val{mtv-set-batch-walks} bước đi \\
     \hline
-    Bộ tối ưu & Adam với tốc độ học \val{search-lr} cho trọng số và \val{search-alr} cho $\alpha$, không suy giảm trọng số. Lô gồm \val{search-batch} cạnh \\
+    Mẫu âm mỗi cặp & 1 & 1 & \val{mtv-set-negatives} \\
     \hline
-    \multicolumn{2}{|l|}{HAN} \\
+    Số epoch tối đa & \val{search-epochs} & \val{han-set-stage} & \val{mtv-set-epochs} lượt \\
     \hline
-    Bộ mã hóa & Đặc trưng sản phẩm \val{han-set-in-dim} chiều. Mỗi meta-path một tầng chú ý gồm \val{han-set-num-heads} đầu chú ý \val{han-set-head-dim} chiều \\
-    \hline
-    Chú ý cấp độ ngữ nghĩa & Vectơ chú ý \val{han-set-sem-dim} chiều. Trọng số giữ bằng nhau trong \val{han-set-beta-warmup} epoch đầu \\
-    \hline
-    Huấn luyện & Dropout \val{han-set-feat-drop} trên đặc trưng và \val{han-set-attn-drop} trên chú ý. Adam với tốc độ học \val{han-set-lr}, không suy giảm trọng số. Lô gồm \val{han-set-batch-size} cạnh huấn luyện, mỗi cạnh một mẫu âm mới \\
-    \hline
-    Dừng & Tối đa \val{han-set-stage} epoch. Dừng khi BPR xác thực không cải thiện quá \val{han-set-min-delta} trong \val{han-set-patience} epoch \\
-    \hline
-    \multicolumn{2}{|l|}{metapath2vec} \\
-    \hline
-    Bước đi & \val{mtv-set-walks-per-node} bước đi dài \val{mtv-set-walk-length} cho mỗi sản phẩm và mỗi meta-path \\
-    \hline
-    Skip-gram & Vectơ nhúng \val{mtv-set-dim} chiều, cửa sổ \val{mtv-set-window}, \val{mtv-set-negatives} mẫu âm cho mỗi cặp \\
-    \hline
-    Huấn luyện & Adam cho tham số thưa với tốc độ học \val{mtv-set-lr}. Lô gồm \val{mtv-set-batch-walks} bước đi \\
-    \hline
-    Dừng & Tối đa \val{mtv-set-epochs} lượt qua các bước đi. Kiểm tra BPR xác thực \val{mtv-set-evals-per-epoch} lần mỗi lượt và dừng sau \val{mtv-set-patience} lần không cải thiện quá \val{mtv-set-min-delta} \\
+    Dừng sớm sau & -- & \val{han-set-patience} epoch & \val{mtv-set-patience} lần kiểm tra \\
     \hline
 \end{tabularx}}
 \end{table}
+
+So với bài báo gốc của HAN, đề án dùng tốc độ học nhỏ hơn (\val{han-set-lr} thay vì 0,005), không dùng suy giảm trọng số, dropout thấp hơn (\val{han-set-feat-drop} thay vì 0,6) và dừng sớm sau \val{han-set-patience} epoch thay vì 100. Vectơ nhúng của sản phẩm có \val{han-set-hidden} chiều gồm \val{han-set-num-heads} đầu chú ý \val{han-set-head-dim} chiều thay vì 8 đầu chú ý 8 chiều. Với metapath2vec, bài báo gốc dùng 1.000 bước đi dài 100 cho mỗi nút, cửa sổ 7 và vectơ nhúng 128 chiều. Đề án dùng \val{mtv-set-walks-per-node} bước đi dài \val{mtv-set-walk-length} cho mỗi sản phẩm và mỗi meta-path, cửa sổ \val{mtv-set-window} và vectơ nhúng \val{mtv-set-dim} chiều. Số bước đi nhỏ hơn để giảm chi phí, còn số chiều bằng với HAN để hai mô hình được so sánh trên cùng kích thước vectơ nhúng.
+
+Việc huấn luyện dừng khi BPR xác thực không còn cải thiện quá \val{han-set-min-delta} trong \val{han-set-patience} epoch, với metapath2vec là \val{mtv-set-patience} lần kiểm tra (\val{mtv-set-evals-per-epoch} lần mỗi lượt). Điểm lưu tốt nhất theo BPR xác thực được thử nghiệm một lần. Mọi lần chạy được báo cáo đều dừng sớm. HAN dừng ở epoch \val{v3-han-stop-min}--\val{v3-han-stop-max} trong tối đa \val{han-set-stage} epoch và metapath2vec sau \val{v3-mtv-stop-min}--\val{v3-mtv-stop-max} lượt qua các bước đi.
 
 \subsection*{4.3.3. Seed và kiểm định thống kê}
 \addcontentsline{toc}{subsection}{4.3.3. Seed và kiểm định thống kê}
