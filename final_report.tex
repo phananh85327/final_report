@@ -170,6 +170,8 @@
 % Report-only: the Spearman value and the noise in Mục 3.2.2 use the pairs of runs that share at least
 % 10 scored sets (min_common in reselect_fleet.py): 302 of the 435 pairs for M = 4 and 119 for M = 6.
 \setval{search-min-common}{10}
+% Report-only: NDCG@10 of a product at place 10, 1/log2(11) = 0.2891, for Mục 4.4.1.
+\setval{ndcg-rank-10}{0,29}
 
 % Report-only numbers for the control run in Mục 4.4.4 (12 Dec 2026, after the main results):
 % numbers_check.tex, written by tools/make_check_vals.py from evidence/check_pcp/ (the two run logs and
@@ -235,6 +237,9 @@ end
 % The automatic sets against the manual sets of one size, in percent: \relrowfr{4|6}.
 \newcommand{\relrowfr}[1]{#1 meta-path & \val{v3-han-#1-hit-rel}\% & \val{v3-han-#1-fhit-rel}\%
   & \val{v3-mtv-#1-hit-rel}\% & \val{v3-mtv-#1-fhit-rel}\% \\ \hline}
+% The same for NDCG@10 (sampled ranking) and Recall@20 (full ranking): \relrowfrb{4|6}.
+\newcommand{\relrowfrb}[1]{#1 meta-path & \val{v3-han-#1-ndcg-rel}\% & \val{v3-han-#1-frec-rel}\%
+  & \val{v3-mtv-#1-ndcg-rel}\% & \val{v3-mtv-#1-frec-rel}\% \\ \hline}
 % One row of Bảng tab:groups: sampled and full Hit@10 over all test edges, then sampled by user group.
 \newcommand{\grouprowfr}[4]{#1 & \val{v3-#2-#3-hit-mean-#4} & \val{v3-#2-#3-fhit-mean-#4}
   & \val{v3-#2-#3-hit-d1-#4} & \val{v3-#2-#3-hit-d2-#4} & \val{v3-#2-#3-hit-d3-#4} \\ \hline}
@@ -1511,29 +1516,34 @@ Mục này trình bày các độ đo rồi trả lời câu hỏi nghiên cứu
 \subsection*{4.4.1. Độ đo đánh giá}
 \addcontentsline{toc}{subsection}{4.4.1. Độ đo đánh giá}
 
-Mỗi cạnh xác thực và thử nghiệm $(u, p)$ được xếp hạng so với \val{split-negatives} mẫu âm. Các mẫu âm được lấy một lần trong số các sản phẩm mà $u$ không có cạnh nối tới và được dùng chung cho mọi mô hình. Hạng $r$ của $p$ là số ứng viên có điểm cao hơn hoặc bằng điểm của $p$, tính cả chính $p$. Như vậy các trường hợp bằng điểm được tính bất lợi cho mô hình. Trên phép xếp hạng này, đề án dùng hai độ đo:
+Xếp hạng lấy mẫu: Với mỗi cạnh thử nghiệm $(u, p)$, sản phẩm $p$ được xếp hạng cùng \val{split-negatives} mẫu âm. Đây là các sản phẩm ngẫu nhiên mà $u$ không có cạnh nối tới, được lấy một lần và dùng chung cho mọi mô hình. Hạng $r$ của $p$ là số sản phẩm có điểm cao hơn hoặc bằng điểm của $p$, tính cả chính $p$. Hạng 1 là tốt nhất và khi bằng điểm thì $p$ bị xếp sau. Từ hạng này, đề án tính hai độ đo:
 \begin{equation}
   \mathrm{Hit@10} = [r \le 10], \qquad \mathrm{NDCG@10} = \frac{[r \le 10]}{\log_2(r + 1)}
   \label{eq:hit_ndcg}
 \end{equation}
-trong đó $[r \le 10]$ bằng 1 khi $r \le 10$ và bằng 0 trong trường hợp ngược lại. Hai độ đo được lấy trung bình trên \val{split-test} cạnh thử nghiệm. Hit@10 cho biết sản phẩm đúng có nằm trong mười sản phẩm đứng đầu hay không, còn NDCG@10 thưởng thêm cho các vị trí cao hơn. Mỗi lần xếp hạng chỉ có một sản phẩm liên quan nên Recall@10 bằng Hit@10 và Precision@10 bằng Hit@10 chia cho 10. Vì vậy hai độ đo này không được báo cáo riêng.
+trong đó $[r \le 10]$ bằng 1 khi $r \le 10$ và bằng 0 trong trường hợp ngược lại. Hai độ đo được lấy trung bình trên \val{split-test} cạnh thử nghiệm. Vì vậy Hit@10 là tỷ lệ cạnh thử nghiệm mà $p$ nằm trong mười sản phẩm đứng đầu. NDCG@10 còn xét vị trí của $p$: một cạnh được tính 1 ở hạng 1 và giảm dần còn \val{ndcg-rank-10} ở hạng 10. Mỗi lần xếp hạng chỉ có một sản phẩm đúng nên Recall@10 bằng Hit@10 và Precision@10 bằng Hit@10 chia cho 10. Hai độ đo này do đó không được báo cáo riêng.
 
-Hit@10 lấy mẫu là độ đo chính đã được cố định từ trước. Tuy nhiên, khi so với \val{split-negatives} sản phẩm ngẫu nhiên thì một sản phẩm phổ biến dễ đạt thứ hạng cao. Ngoài ra các độ đo lấy mẫu có thể xếp thứ tự các mô hình khác với phép xếp hạng toàn bộ \cite{krichene2022sampled}. Để kiểm tra, mỗi cạnh thử nghiệm còn được xếp hạng so với mọi sản phẩm mà người dùng của cạnh đó không có cạnh nối tới, tức gần như toàn bộ \val{after-products} sản phẩm. Trên phép xếp hạng toàn bộ này, đề án báo cáo Hit@10 theo cạnh và Recall@20 theo người dùng:
+Hit@10 lấy mẫu là độ đo chính, được cố định trước khi có kết quả trên dữ liệu đã làm sạch. Tuy nhiên với cách xếp hạng này, một sản phẩm phổ biến dễ đứng trên \val{split-negatives} sản phẩm ngẫu nhiên. Thứ tự của các mô hình cũng có thể khác với khi xếp hạng toàn bộ sản phẩm \cite{krichene2022sampled}.
 
+Xếp hạng toàn bộ: Để kiểm tra lại, $p$ còn được xếp hạng cùng mọi sản phẩm mà $u$ không có cạnh nối tới, tức gần như toàn bộ \val{after-products} sản phẩm. Với cách này, đề án báo cáo Hit@10 theo từng cạnh và Recall@20 theo từng người dùng:
 \begin{equation}
   \mathrm{Recall@20}(u) = \frac{|P_u \cap T_{20}(u)|}{|P_u|}
   \label{eq:recall}
 \end{equation}
-trong đó $P_u$ là tập sản phẩm thử nghiệm của người dùng $u$ và $T_{20}(u)$ là 20 sản phẩm có điểm cao nhất với $u$, không kể các sản phẩm thuộc cạnh huấn luyện và cạnh xác thực của $u$. Recall@20 được lấy trung bình trên \val{test-users} người dùng có cạnh thử nghiệm. Cuối cùng các cạnh thử nghiệm được chia thành ba nhóm theo số cạnh huấn luyện của người dùng là 1--5, 6--20 và từ 21 trở lên để xem kết quả thay đổi thế nào giữa người dùng ít và nhiều tương tác.
+trong đó $P_u$ là tập sản phẩm thử nghiệm của $u$ và $T_{20}(u)$ là 20 sản phẩm có điểm cao nhất với $u$, không kể các sản phẩm trong cạnh huấn luyện và cạnh xác thực của $u$. Nói cách khác, Recall@20 là tỷ lệ sản phẩm thử nghiệm của $u$ nằm trong 20 gợi ý đầu tiên. Độ đo này được lấy trung bình trên \val{test-users} người dùng có cạnh thử nghiệm. Khi xếp hạng toàn bộ, các giá trị nhỏ hơn nhiều vì $p$ được so với gần như mọi sản phẩm.
+
+Nhóm người dùng: Kết quả còn được tính riêng cho người dùng có 1--5, 6--20 và từ 21 cạnh huấn luyện trở lên để xem ảnh hưởng của số tương tác. Riêng \val{testdeg-d0} cạnh thử nghiệm không thuộc nhóm nào vì người dùng không có cạnh huấn luyện.
 
 \subsection*{4.4.2. Tập tự động so với tập thủ công}
 \addcontentsline{toc}{subsection}{4.4.2. Tập tự động so với tập thủ công}
 
-Mục này so sánh mỗi mô hình khi dùng tập thủ công với chính mô hình đó khi dùng tập tự động. HAN dùng một tập thủ công được gọi là HAN, còn HAN dùng một tập do LMSPS chọn được gọi là HAN+LMSPS. Cách gọi metapath2vec và metapath2vec+LMSPS cũng tương tự (Mục 3.3). Bảng \ref{tab:groups} đặt bốn phương án này cạnh nhau ở cùng số meta-path. Bảng này cũng có mô hình cơ sở GAT để tham khảo. Kết quả của từng tập nằm ở Bảng \ref{tab:main}.
+Ở cùng số meta-path, mục này so sánh HAN với HAN+LMSPS và metapath2vec với metapath2vec+LMSPS. Tên có LMSPS chỉ mô hình dùng tập tự động, tên không có LMSPS chỉ mô hình dùng tập thủ công (Mục 3.3). Bảng \ref{tab:groups} cho kết quả trung bình của bốn phương án, kèm GAT để tham khảo. Bảng \ref{tab:main} cho kết quả của từng tập.
+
+Nhìn chung, tập tự động thấp hơn tập thủ công vài phần trăm theo độ đo chính ở cả hai mô hình. Khi xếp hạng toàn bộ, hai cách chọn gần ngang nhau trong HAN, còn trong metapath2vec kết quả tùy vào số meta-path.
 
 \begin{table}[!htb]
 \centering
-\caption{So sánh bốn phương án ở cùng số meta-path: Hit@10 trên tập thử nghiệm, tính chung và theo số cạnh huấn luyện của người dùng. Mỗi dòng là trung bình của các tập cùng cách chọn và cùng số meta-path, mỗi tập trung bình qua \val{v3-seeds} seed. GAT là trung bình \val{v3-seeds} seed. Các cột theo nhóm người dùng là Hit@10 lấy mẫu. Số trong ngoặc là số cạnh thử nghiệm.}
+\caption{So sánh các phương án ở cùng số meta-path theo Hit@10 trên tập thử nghiệm. Trừ dòng GAT, mỗi dòng là trung bình của các tập cùng cách chọn và cùng số meta-path. Ba cột cuối là Hit@10 lấy mẫu theo số cạnh huấn luyện của người dùng, trong ngoặc là số cạnh thử nghiệm.}
 \label{tab:groups}
 {\setstretch{1}\renewcommand{\arraystretch}{1.3}
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.65cm}|>{\centering\arraybackslash}p{1.65cm}|>{\centering\arraybackslash}p{1.65cm}|>{\centering\arraybackslash}p{1.65cm}|>{\centering\arraybackslash}p{1.65cm}|}
@@ -1553,11 +1563,13 @@ Mục này so sánh mỗi mô hình khi dùng tập thủ công với chính mô
 \end{tabularx}}
 \end{table}
 
-Cùng số meta-path: Theo độ đo chính, HAN+LMSPS thấp hơn HAN \val{v3-han-4-hit-relabs}\% với 4 meta-path và \valt{v3-han-6-hit-relabs}\% với 6 meta-path. Tập thủ công cao hơn trong cả \val{v3-han-same-hit-pairs} cặp có cùng số meta-path, trong đó \val{v3-han-same-hit-sig-man} cặp có $p < 0,05$ (\val{v3-han-4-hit-sig-man} trên \val{v3-han-4-hit-pairs} cặp với $M = 4$ và cả \val{v3-han-6-hit-sig-man} cặp với $M = 6$). Với $M = 4$, trung bình của ba tập tự động là \val{v3-han-4-hit-mean-srch} so với \val{v3-han-4-hit-mean-man} của ba tập thủ công. Tập tự động cao nhất là \texttt{c} với \val{v3-han-4-hit-best-srch}, còn tập thủ công thấp nhất đạt \val{v3-han-4-hit-worst-man}. Với $M = 6$, cả ba tập tự động đều đạt \val{v3-han-6-hit-mean-srch} so với \val{v3-han-m6-hit-mean} của M6. Trong bốn phương án dùng meta-path, HAN+LMSPS đứng thứ hai sau HAN ở cả hai kích thước tập. GAT cao hơn cả bốn phương án (Mục 4.4.5). Ở mọi nhóm người dùng, HAN+LMSPS cũng thấp hơn HAN ở cùng số meta-path, với chênh lệch từ \val{v3-han-4-hit-d3-gap} đến \valt{v3-han-6-hit-d1-gap} và nhiều nhất với những người dùng có 1--5 cạnh huấn luyện. Trong metapath2vec, khoảng cách cũng lớn nhất ở nhóm ít cạnh nhất (\valt{v3-mtv-4-hit-d1-gap} với 4 meta-path và \val{v3-mtv-6-hit-d1-gap} với 6 meta-path).
+HAN, xếp hạng lấy mẫu: HAN+LMSPS thấp hơn HAN \val{v3-han-4-hit-relabs}\% với 4 meta-path (\val{v3-han-4-hit-mean-srch} so với \val{v3-han-4-hit-mean-man}) và \valt{v3-han-6-hit-relabs}\% với 6 meta-path (cả ba tập tự động đều đạt \val{v3-han-6-hit-mean-srch} so với \val{v3-han-m6-hit-mean} của M6). Tập thủ công cao hơn trong cả \val{v3-han-same-hit-pairs} cặp (Mục 4.3.3), trong đó \val{v3-han-same-hit-sig-man} cặp có $p < 0,05$ (\val{v3-han-4-hit-sig-man} trên \val{v3-han-4-hit-pairs} cặp với 4 meta-path và cả \val{v3-han-6-hit-sig-man} cặp với 6 meta-path). Với 4 meta-path, ngay cả tập tự động cao nhất là \texttt{c} (\val{v3-han-4-hit-best-srch}) cũng thấp hơn tập thủ công thấp nhất (\val{v3-han-4-hit-worst-man}). Trong bốn phương án dùng meta-path, HAN+LMSPS đứng thứ hai sau HAN ở cả hai kích thước tập. GAT cao hơn cả bốn phương án (Mục 4.4.5).
+
+Theo nhóm người dùng: HAN+LMSPS thấp hơn HAN ở cả ba nhóm, nhiều nhất ở nhóm có 1--5 cạnh huấn luyện (\val{v3-han-4-hit-d1-gap} với 4 meta-path và \valt{v3-han-6-hit-d1-gap} với 6 meta-path). Trong metapath2vec, khoảng cách cũng lớn nhất ở nhóm này (\valt{v3-mtv-4-hit-d1-gap} và \val{v3-mtv-6-hit-d1-gap}).
 
 \begin{table}[!htb]
 \centering
-\caption{Kết quả của cả \val{v3-nsets} tập trên HAN và metapath2vec: Hit@10 trên tập thử nghiệm, trung bình $\pm$ độ lệch chuẩn qua \val{v3-seeds} seed. Các tập M là tập thủ công còn \texttt{a1}, \texttt{a2} và \texttt{c} là tập tự động. Cặp có hai giá trị bằng nhau không được đếm cho nhóm nào.}
+\caption{Hit@10 thử nghiệm của cả \val{v3-nsets} tập trên HAN và metapath2vec, trung bình $\pm$ độ lệch chuẩn qua \val{v3-seeds} seed. Các tập M là tập thủ công còn \texttt{a1}, \texttt{a2} và \texttt{c} là tập tự động. Ở cột cuối, M7 và \texttt{a1} bằng nhau sau khi làm tròn nên cặp này không được đếm.}
 \label{tab:main}
 {\setstretch{1}\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{5pt}
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{3cm}|>{\centering\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{3cm}|}
@@ -1592,10 +1604,14 @@ Cùng số meta-path: Theo độ đo chính, HAN+LMSPS thấp hơn HAN \val{v3-h
     \hline
     \relrowfr{4}
     \relrowfr{6}
+    \multicolumn{5}{|l|}{Tương tự với NDCG@10 (cột lấy mẫu) và Recall@20 (cột toàn bộ)} \\
+    \hline
+    \relrowfrb{4}
+    \relrowfrb{6}
 \end{tabularx}}
 \end{table}
 
-Xếp hạng toàn bộ: Khi xếp hạng toàn bộ, kết quả khác nhau theo số meta-path. Với $M = 4$, trung bình của các tập tự động cao hơn của các tập thủ công \val{v3-han-4-fhit-relabs}\% (\val{v3-han-4-fhit-mean-srch} so với \val{v3-han-4-fhit-mean-man}). Trong đó, \texttt{c} và \texttt{a2} cao hơn mọi tập thủ công có cùng số meta-path còn \texttt{a1} thấp nhất trong \val{v3-han-4-nsets} tập (Hình \ref{fig:sets_hit}). Chỉ \val{v3-han-4-fhit-sig-srch} trên \val{v3-han-4-fhit-pairs} cặp có $p < 0,05$ và tập tự động cao hơn ở cả hai cặp này. Với $M = 6$, hai nhóm gần như bằng nhau (\val{v3-han-6-fhit-rel}\%, không cặp nào có $p < 0,05$).
+HAN, xếp hạng toàn bộ: Với 4 meta-path, HAN+LMSPS cao hơn HAN \val{v3-han-4-fhit-relabs}\% (\val{v3-han-4-fhit-mean-srch} so với \val{v3-han-4-fhit-mean-man}). Tập \texttt{c} và \texttt{a2} cao hơn cả ba tập thủ công, còn \texttt{a1} thấp hơn cả ba (Hình~\ref{fig:sets_hit}). Chỉ \val{v3-han-4-fhit-sig-srch} trên \val{v3-han-4-fhit-pairs} cặp có $p < 0,05$, đều nghiêng về tập tự động. Với 6 meta-path, hai cách chọn gần ngang nhau (\val{v3-han-6-fhit-rel}\%) và không cặp nào có $p < 0,05$.
 
 \begin{figure}[!htb]
   \centering
@@ -1604,13 +1620,13 @@ Xếp hạng toàn bộ: Khi xếp hạng toàn bộ, kết quả khác nhau the
   \label{fig:sets_hit}
 \end{figure}
 
-metapath2vec: Kết quả của metapath2vec+LMSPS theo độ đo chính thấp hơn của metapath2vec \val{v3-mtv-4-hit-relabs}\% với $M = 4$ và \valt{v3-mtv-6-hit-relabs}\% với $M = 6$ (Bảng \ref{tab:main}). Tập thủ công cao hơn trong \val{v3-mtv-same-hit-wins-man} trên \val{v3-mtv-same-hit-pairs} cặp có cùng số meta-path và cả \val{v3-mtv-same-hit-sig-man} cặp này đều có $p < 0,05$. Ở cặp còn lại, \texttt{c} cao hơn M8 với $p < 0,05$. Khi xếp hạng toàn bộ, hai kích thước tập cho kết quả ngược nhau. Với $M = 4$, các tập tự động cao hơn \val{v3-mtv-4-fhit-relabs}\% và cao hơn với $p < 0,05$ trong \val{v3-mtv-4-fhit-sig-srch} trên \val{v3-mtv-4-fhit-pairs} cặp. Với $M = 6$, các tập tự động thấp hơn \val{v3-mtv-6-fhit-relabs}\% và M6 cao hơn với $p < 0,05$ trong cả \val{v3-mtv-6-fhit-sig-man} cặp. Mục 4.4.5 sẽ đưa ra một cách giải thích.
+metapath2vec: Theo độ đo chính, metapath2vec+LMSPS thấp hơn metapath2vec \val{v3-mtv-4-hit-relabs}\% với 4 meta-path và \valt{v3-mtv-6-hit-relabs}\% với 6 meta-path. Tập thủ công cao hơn trong \val{v3-mtv-same-hit-wins-man} trên \val{v3-mtv-same-hit-pairs} cặp, còn ở cặp kia thì \texttt{c} cao hơn M8. Cả \val{v3-mtv-same-hit-pairs} cặp đều có $p < 0,05$. Khi xếp hạng toàn bộ, hai kích thước tập cho kết quả ngược nhau. Với 4 meta-path, metapath2vec+LMSPS cao hơn \val{v3-mtv-4-fhit-relabs}\%. Tập tự động cao hơn với $p < 0,05$ trong \val{v3-mtv-4-fhit-sig-srch} trên \val{v3-mtv-4-fhit-pairs} cặp. Với 6 meta-path, metapath2vec+LMSPS thấp hơn \val{v3-mtv-6-fhit-relabs}\% và cả \val{v3-mtv-6-fhit-sig-man} cặp đều có $p < 0,05$. Mục 4.4.5 đưa ra một cách giải thích.
 
-NDCG@10 và Recall@20: NDCG@10 cho cùng kết luận với Hit@10 lấy mẫu. HAN+LMSPS thấp hơn HAN \val{v3-han-4-ndcg-relabs}\% với 4 meta-path và \val{v3-han-6-ndcg-relabs}\% với 6 meta-path, còn metapath2vec+LMSPS thấp hơn metapath2vec \val{v3-mtv-4-ndcg-relabs}\% và \val{v3-mtv-6-ndcg-relabs}\%. Recall@20 cho cùng kết luận với Hit@10 xếp hạng toàn bộ. HAN+LMSPS cao hơn HAN \val{v3-han-4-frec-relabs}\% với 4 meta-path và gần như bằng HAN với 6 meta-path (\val{v3-han-6-frec-rel}\%). metapath2vec+LMSPS cao hơn metapath2vec \val{v3-mtv-4-frec-relabs}\% với 4 meta-path và thấp hơn \valt{v3-mtv-6-frec-relabs}\% với 6 meta-path.
+NDCG@10 và Recall@20: Hai độ đo này cho kết quả tương tự Hit@10 ở cùng cách xếp hạng (hai dòng cuối của Bảng \ref{tab:main}). Riêng trong HAN với 4 meta-path, khoảng cách theo NDCG@10 kém rõ hơn vì chỉ \val{v3-han-4-ndcg-sig-man} trên \val{v3-han-4-ndcg-pairs} cặp có $p < 0,05$.
 
-Số meta-path: Trong HAN, cả \val{v3-han-6-nsets} tập $M = 6$ đều cao hơn mọi tập còn lại (Hình \ref{fig:sets_hit}). Trong metapath2vec, các tập tự động có 6 meta-path lại thấp hơn các tập tự động có 4 meta-path (\val{v3-mtv-6-hit-mean-srch} so với \valt{v3-mtv-4-hit-mean-srch}). Vì số meta-path ảnh hưởng đến kết quả, đề án chỉ so sánh các tập có cùng số meta-path.
+Số meta-path: Trong HAN, cả \val{v3-han-6-nsets} tập có 6 meta-path đều cao hơn mọi tập còn lại (Hình \ref{fig:sets_hit}). Trong metapath2vec, các tập tự động có 6 meta-path lại thấp hơn các tập tự động có 4 meta-path (\val{v3-mtv-6-hit-mean-srch} so với \valt{v3-mtv-4-hit-mean-srch}). Vì số meta-path ảnh hưởng đến kết quả, đề án chỉ so sánh các tập có cùng số meta-path.
 
-Kết quả xác thực: Mọi mô hình đều dừng huấn luyện theo BPR xác thực (Mục 4.3.2), còn kết quả được báo cáo bằng Hit@10. Trên \val{v3-nsets} tập, BPR xác thực là một chỉ dẫn tốt cho Hit@10 lấy mẫu: hệ số tương quan Spearman là \val{v3-han-valtest-rho} trong HAN và \val{v3-mtv-valtest-rho} trong metapath2vec. Hệ số âm vì BPR càng thấp càng tốt. Với Hit@10 xếp hạng toàn bộ, các hệ số này yếu hơn (\valt{v3-han-valfull-rho} và \val{v3-mtv-valfull-rho}). Tập có BPR xác thực thấp nhất cũng có Hit@10 lấy mẫu cao nhất: \val{v3-han-valpick-upper} trong HAN và \val{v3-mtv-valpick-upper} trong metapath2vec.
+BPR xác thực và Hit@10: Mọi mô hình đều dừng huấn luyện theo BPR xác thực (Mục 4.3.2), trong khi kết quả được báo cáo bằng Hit@10. Trên \val{v3-nsets} tập, BPR xác thực càng thấp thì Hit@10 lấy mẫu thường càng cao: hệ số tương quan Spearman là \val{v3-han-valtest-rho} trong HAN và \val{v3-mtv-valtest-rho} trong metapath2vec. Tập có BPR xác thực thấp nhất cũng có Hit@10 lấy mẫu cao nhất, đó là \val{v3-han-valpick-upper} trong HAN và \val{v3-mtv-valpick-upper} trong metapath2vec. Với Hit@10 xếp hạng toàn bộ, mối liên hệ này yếu hơn (\valt{v3-han-valfull-rho} và \val{v3-mtv-valfull-rho}).
 
 \subsection*{4.4.3. Chi phí so với hiệu quả}
 \addcontentsline{toc}{subsection}{4.4.3. Chi phí so với hiệu quả}
