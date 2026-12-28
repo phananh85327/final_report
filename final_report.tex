@@ -853,12 +853,10 @@ trong đó $\mathcal{L}_{\mathrm{train}}$ và $\mathcal{L}_{\mathrm{val}}$ là h
 
 Khi quá trình lấy mẫu lũy tiến kết thúc, nhóm ứng viên cuối còn $V$ meta-path. Vì các meta-path có thể trùng lặp thông tin hoặc gây nhiễu cho nhau nên $M$ meta-path có độ mạnh lớn nhất chưa chắc tạo thành tập tốt nhất. Do đó LMSPS đánh giá từng tập thay vì từng meta-path. Phương pháp này lấy mẫu 200 tập gồm $M$ meta-path từ nhóm ứng viên cuối với xác suất theo độ mạnh rồi chọn tập có hàm mất mát xác thực nhỏ nhất \cite{li2024longrange}. Trong công bố gốc, mạng của LMSPS sau đó được huấn luyện lại với tập này.
 
-\subsection*{2.3.2. Hạn chế và cách sử dụng trong đề án}
-\addcontentsline{toc}{subsection}{2.3.2. Hạn chế và cách sử dụng trong đề án}
+\subsection*{2.3.2. Hạn chế của super-net}
+\addcontentsline{toc}{subsection}{2.3.2. Hạn chế của super-net}
 
 LMSPS đánh giá các tập bằng super-net chứ không phải bằng mô hình sẽ dùng chúng. Cách này giúp giảm chi phí nhưng super-net có thể đánh giá chưa đúng các ứng viên, một vấn đề đã biết trong lĩnh vực tìm kiếm kiến trúc mạng nơ-ron \cite{chu2021fairnas}. Ngoài ra, thực nghiệm của Ning và cộng sự cho thấy tập meta-path tốt nhất cho một mô hình gợi ý có thể không phù hợp với một mô hình khác \cite{ning2022automatic}. Vì vậy các tập do LMSPS chọn cần được kiểm chứng bằng chính mô hình sẽ dùng chúng.
-
-Trong đề án, LMSPS được điều chỉnh từ bài toán phân loại nút sang bài toán dự đoán liên kết giữa người dùng và sản phẩm (Mục 3.2). Các tập được chọn sau đó được chuyển cho HAN và metapath2vec (Mục 3.3).
 
 \section*{2.4. Mô hình HAN}
 \addcontentsline{toc}{section}{2.4. Mô hình HAN}
@@ -984,12 +982,7 @@ Việc tính mẫu số trên toàn bộ tập nút rất tốn kém nên metapa
 \end{equation}
 trong đó $\sigma(x) = 1/(1 + e^{-x})$ và $P(u)$ là phân phối dùng để rút các nút âm. metapath2vec phân biệt loại của các nút ngữ cảnh khi xây dựng $N_t(v)$ nhưng bỏ qua loại nút trong hàm softmax và rút các nút âm không phân biệt loại. Phiên bản mở rộng metapath2vec++ chuẩn hóa hàm softmax theo loại của nút ngữ cảnh $c_t$, tức là thay tập $V$ ở mẫu số bằng tập $V_t$ các nút cùng loại với $c_t$ và cũng rút các nút âm trong cùng loại đó \cite{dong2017metapath2vec}.
 
-\subsection*{2.5.4. Hạn chế và cách sử dụng trong đề án}
-\addcontentsline{toc}{subsection}{2.5.4. Hạn chế và cách sử dụng trong đề án}
-
-Theo Wang và cộng sự, metapath2vec chỉ dùng được một meta-path và có thể bỏ qua một số thông tin hữu ích \cite{wang2019heterogeneous}. Ngoài ra mỗi nút ứng với một hàng của ma trận $\mathbf{X}$ được học trực tiếp nên mô hình không tạo được vectơ cho những nút không có trong dữ liệu huấn luyện.
-
-Trong đề án, metapath2vec là mô hình thứ hai dùng cùng các tập meta-path với HAN. Để so sánh trên cùng một tập meta-path, bước đi ngẫu nhiên bắt đầu từ mọi sản phẩm và đi theo mọi meta-path trong tập. Mỗi meta-path được lặp lại như một khuôn mẫu, chẳng hạn PUP cho chuỗi P, U, P, U. Các nút âm được rút trong cùng loại với nút ngữ cảnh. Vì người dùng chỉ xuất hiện trong các chuỗi khi meta-path đi qua nút người dùng, một tập meta-path không chứa nút người dùng sẽ không học được vectơ cho người dùng. Sau khi huấn luyện, vectơ của người dùng và sản phẩm được giữ cố định và dùng để tính điểm cho bài toán gợi ý. Chi tiết sẽ được trình bày rõ hơn ở Chương 3.
+metapath2vec có hai hạn chế. Theo Wang và cộng sự, mô hình chỉ dùng được một meta-path và có thể bỏ qua một số thông tin hữu ích \cite{wang2019heterogeneous}. Ngoài ra mỗi nút ứng với một hàng của ma trận $\mathbf{X}$ được học trực tiếp nên mô hình không tạo được vectơ cho những nút không có trong dữ liệu huấn luyện.
 
 \section*{2.6. Mô hình GAT}
 \addcontentsline{toc}{section}{2.6. Mô hình GAT}
@@ -1009,7 +1002,7 @@ cho biết mức độ quan trọng của đặc trưng nút $j$ đối với n�
                      {\sum_{k \in \mathcal{N}_i} \exp\bigl(\mathrm{LeakyReLU}(\mathbf{a}^{\top} [\mathbf{W}\mathbf{h}_i \,\Vert\, \mathbf{W}\mathbf{h}_k])\bigr)}
 \end{equation}
 
-Đặc trưng đầu ra của nút $i$ là tổ hợp tuyến tính của đặc trưng đã biến đổi của các láng giềng theo các hệ số chú ý sau khi qua một hàm phi tuyến $\sigma$ (Hình \ref{fig:gat_arch}):
+Nhờ các hệ số này, GAT có thể gán mức độ quan trọng khác nhau cho các nút trong cùng một tập láng giềng \cite{velickovic2018graph}. Đặc trưng đầu ra của nút $i$ là tổ hợp tuyến tính của đặc trưng đã biến đổi của các láng giềng theo các hệ số chú ý sau khi qua một hàm phi tuyến $\sigma$ (Hình \ref{fig:gat_arch}):
 \begin{equation}
   \mathbf{h}'_i = \sigma\Bigl(\sum_{j \in \mathcal{N}_i} \alpha_{ij} \mathbf{W}\mathbf{h}_j\Bigr)
   \label{eq:gat_out}
@@ -1035,13 +1028,6 @@ trong đó $\alpha^{k}_{ij}$ là hệ số chú ý của cơ chế thứ $k$ và
 \begin{equation}
   \mathbf{h}'_i = \sigma\Bigl(\frac{1}{K} \sum_{k=1}^{K} \sum_{j \in \mathcal{N}_i} \alpha^{k}_{ij} \mathbf{W}^{k} \mathbf{h}_j\Bigr)
 \end{equation}
-
-\subsection*{2.6.3. Đặc điểm và cách sử dụng trong đề án}
-\addcontentsline{toc}{subsection}{2.6.3. Đặc điểm và cách sử dụng trong đề án}
-
-Các tác giả nêu ba ưu điểm chính của tầng chú ý đồ thị \cite{velickovic2018graph}. Phép chú ý có thể được tính song song trên mọi cạnh. GAT có thể gán mức độ quan trọng khác nhau cho các nút trong cùng một tập láng giềng. Mô hình cũng áp dụng được cho những đồ thị chưa xuất hiện khi huấn luyện.
-
-Trong đề án, GAT là mô hình cơ sở không dùng meta-path. Mô hình chạy trên một đồ thị gồm mọi quan hệ của HIN: mua kèm, sản phẩm thuộc danh mục lá, cha và con giữa các danh mục, cùng các nhận xét tích cực trong tập huấn luyện. Mô hình bỏ qua loại nút, ngoại trừ một phép chiếu đặc trưng đầu vào riêng cho từng loại nút. Vectơ của người dùng và của sản phẩm cùng được tạo ra từ mạng này và được huấn luyện bằng hàm mất mát BPR \cite{rendle2009bpr}. Cách dùng này khác với thực nghiệm trong bài báo gốc của HAN, nơi GAT được chạy trên đồ thị của từng meta-path và kết quả tốt nhất được báo cáo \cite{wang2019heterogeneous}. Kết quả của GAT cho biết một mô hình học trực tiếp trên toàn bộ đồ thị đạt được đến đâu khi không dùng meta-path. Chi tiết sẽ được trình bày rõ hơn ở Chương 3.
 
 \clearpage
 
@@ -1229,14 +1215,16 @@ Cài đặt: Đề án tự cài đặt HAN bằng PyTorch. Chú ý cấp độ 
 \subsection*{3.3.3. Tích hợp meta-path vào metapath2vec}
 \addcontentsline{toc}{subsection}{3.3.3. Tích hợp meta-path vào metapath2vec}
 
-Như đã nêu ở Mục 2.5.4, metapath2vec dùng cùng các tập meta-path với HAN và thực hiện các bước đi ngẫu nhiên trên mọi meta-path của một tập cùng nhau. Ở mỗi bước đi, nút tiếp theo được chọn đều trong các láng giềng thuộc loại kế tiếp của meta-path. Quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện nên các cạnh xác thực và thử nghiệm không bao giờ xuất hiện trong các chuỗi. Mô hình skip-gram được huấn luyện với các mẫu âm rút đều trong cùng loại với nút ngữ cảnh như metapath2vec++ \cite{dong2017metapath2vec} để mô hình không thể chỉ học cách phân biệt các loại nút. Sau khi huấn luyện, các vectơ nhúng được giữ cố định và một cặp người dùng và sản phẩm được tính điểm bằng công thức \eqref{eq:score}.
+metapath2vec dùng cùng các tập meta-path với HAN. Với mỗi tập, các bước đi ngẫu nhiên bắt đầu từ mọi sản phẩm và đi theo mọi meta-path của tập đó. Ở mỗi bước đi, nút tiếp theo được chọn đều trong các láng giềng thuộc loại kế tiếp của meta-path. Quan hệ người dùng--sản phẩm chỉ gồm các cạnh huấn luyện nên các cạnh xác thực và thử nghiệm không bao giờ xuất hiện trong các chuỗi. Mô hình skip-gram được huấn luyện với các mẫu âm rút đều trong cùng loại với nút ngữ cảnh như metapath2vec++ \cite{dong2017metapath2vec} để mô hình không thể chỉ học cách phân biệt các loại nút. Sau khi huấn luyện, các vectơ nhúng được giữ cố định và một cặp người dùng và sản phẩm được tính điểm bằng công thức \eqref{eq:score}.
 
 Đề án tự cài đặt metapath2vec vì lớp có sẵn của thư viện PyTorch Geometric chỉ được thiết kế cho một meta-path, trong khi mỗi tập có nhiều meta-path. Nhờ vậy mô hình cũng dùng chung dữ liệu đầu vào, phép chia và phần đánh giá với HAN.
 
 \subsection*{3.3.4. Mô hình cơ sở}
 \addcontentsline{toc}{subsection}{3.3.4. Mô hình cơ sở}
 
-GAT: Như đã nêu ở Mục 2.6.3, GAT chạy trên đồ thị gồm mọi quan hệ của HIN và không dùng meta-path. Vì đồ thị chứa mọi cạnh huấn luyện nên khi tính điểm một cạnh huấn luyện $(u, p)$, GAT có thể dựa vào chính cạnh đó. Trong khi đó một cạnh thử nghiệm không bao giờ nằm trong đồ thị. Để điều kiện huấn luyện giống với khi thử nghiệm, mỗi bước huấn luyện tạm bỏ các cạnh đang được tính điểm khỏi đồ thị. Trong HAN, các cạnh này vẫn nằm trong đồ thị (Mục 3.3.2). Phần xác thực và thử nghiệm dùng toàn bộ đồ thị huấn luyện. Khác với GAT gốc, tầng cuối nối các đầu chú ý và không có hàm phi tuyến vì đầu ra là vectơ nhúng dùng để tính điểm chứ không phải để phân loại.
+GAT là mô hình cơ sở không dùng meta-path. Kết quả của GAT cho biết một mô hình học trực tiếp trên toàn bộ đồ thị đạt được đến đâu. Mô hình chạy trên một đồ thị gồm mọi quan hệ của HIN (Mục 2.2) và bỏ qua loại nút, ngoại trừ một phép chiếu đặc trưng đầu vào riêng cho từng loại nút. Vectơ của người dùng và của sản phẩm cùng được tạo ra từ mạng này và được huấn luyện bằng hàm mất mát BPR. Cách dùng này khác với thực nghiệm trong bài báo gốc của HAN, nơi GAT được chạy trên đồ thị của từng meta-path và kết quả tốt nhất được báo cáo \cite{wang2019heterogeneous}.
+
+Vì đồ thị chứa mọi cạnh huấn luyện nên khi tính điểm một cạnh huấn luyện $(u, p)$, GAT có thể dựa vào chính cạnh đó. Trong khi đó một cạnh thử nghiệm không bao giờ nằm trong đồ thị. Để điều kiện huấn luyện giống với khi thử nghiệm, mỗi bước huấn luyện tạm bỏ các cạnh đang được tính điểm khỏi đồ thị. Trong HAN, các cạnh này vẫn nằm trong đồ thị (Mục 3.3.2). Phần xác thực và thử nghiệm dùng toàn bộ đồ thị huấn luyện. Khác với GAT gốc, tầng cuối nối các đầu chú ý và không có hàm phi tuyến vì đầu ra là vectơ nhúng dùng để tính điểm chứ không phải để phân loại.
 
 \clearpage
 
