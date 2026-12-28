@@ -24,10 +24,10 @@ Do the steps in this order and stop when the report is short enough. Each step w
 
 - **Slightly too long:** step 1 is enough.
 - **To be comfortable:** steps 1 and 2 give 86 pages.
-- The steps don't depend on each other. Each one saves the same when it is used alone.
+- Keep this order, because step 2 saves a page only after step 1.
 - Step 3 comes last because Chapter 2 has already been reviewed.
 - No step changes a main result, a formula or a conclusion. Steps 2 and 3 only leave out details and repeated text.
-- **Already done:** 2.3, 2.6.3, 3.3, 4.1, 4.2, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.1, 4.3.1 and 4.4.7 have no step any more, because small cuts there no longer save a page.
+- **Already done:** 2.3, 2.6.3, 3.3, 4.1, 4.2, 4.3.4, 4.4.4, 4.4.8, 4.5 and 5.1 are shorter. Chapters 1 and 5 and the text of 4.1, 4.3.1 and 4.4.7 have no step any more, because the steps above are enough.
 - Later edits can move these counts by a page. Count again after each step.
 
 ## What each step does

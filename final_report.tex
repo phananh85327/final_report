@@ -1317,30 +1317,24 @@ Tác động: Bảng \ref{tab:clean_effect} so sánh dữ liệu khi không gộ
 
 \begin{table}[!htb]
 \centering
-\caption{Dữ liệu trước và sau khi gộp ấn bản và loại tài khoản (seed phép chia là \val{split-seed}).}
+\caption{Dữ liệu trước và sau khi gộp ấn bản và loại tài khoản.}
 \label{tab:clean_effect}
 {\setstretch{1}\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedleft\arraybackslash}p{3.3cm}|>{\raggedleft\arraybackslash}p{3.3cm}|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedleft\arraybackslash}p{1.9cm}|>{\raggedleft\arraybackslash}p{1.9cm}|}
     \hline
     \textbf{Chỉ số} & \textbf{Trước} & \textbf{Sau} \\
     \hline
     Sản phẩm & \val{before-products} & \val{after-products} \\
     \hline
-    Danh mục & \val{before-categories} & \val{after-categories} \\
-    \hline
     Người dùng & \val{before-users} & \val{after-users} \\
     \hline
     Cạnh người dùng--sản phẩm & \val{before-edges} & \val{after-edges} \\
     \hline
-    Bậc lớn nhất của người dùng & \val{before-maxdeg} & \val{after-maxdeg} \\
+    Số cạnh nhiều nhất của một người dùng & \val{before-maxdeg} & \val{after-maxdeg} \\
     \hline
-    Cụm ấn bản trùng lặp (số sản phẩm trong các cụm) & \val{before-clusters} (\val{before-clustered}) & \val{after-clusters} (\val{after-clustered}) \\
+    Cạnh thử nghiệm có bản sao trong tập huấn luyện & \valt{before-testleak-pct}\% & \valt{after-testleak-pct}\% \\
     \hline
-    Cạnh lặp lại tương tác của người dùng với một ấn bản khác & \val{before-copyedges-pct}\% & \val{after-copyedges-pct}\% \\
-    \hline
-    Cạnh xác thực / thử nghiệm có bản sao trong tập huấn luyện & \val{before-valleak-pct}\% / \val{before-testleak-pct}\% & \val{after-valleak-pct}\% / \val{after-testleak-pct}\% \\
-    \hline
-    Cạnh xác thực / thử nghiệm mà người dùng có cạnh huấn luyện tới một sản phẩm cùng tiêu đề (cận trên của số bản trùng còn lại) & \val{before-valtitle-pct}\% / \val{before-testtitle-pct}\% & \val{after-valtitle-pct}\% / \val{after-testtitle-pct}\% \\
+    Cạnh thử nghiệm mà người dùng có cạnh huấn luyện tới sản phẩm cùng tiêu đề (kể cả sách và phim cùng tên) & \valt{before-testtitle-pct}\% & \valt{after-testtitle-pct}\% \\
     \hline
 \end{tabularx}}
 \end{table}
@@ -1348,11 +1342,11 @@ Tác động: Bảng \ref{tab:clean_effect} so sánh dữ liệu khi không gộ
 \subsection*{4.2.2. Xây dựng đặc trưng}
 \addcontentsline{toc}{subsection}{4.2.2. Xây dựng đặc trưng}
 
-Sản phẩm: Mỗi tiêu đề được biểu diễn bằng một vectơ TF-IDF (term frequency--inverse document frequency) trên bộ từ vựng gồm \val{title-vocab} từ. Mỗi từ trong tiêu đề chỉ được tính một lần. Từ xuất hiện trong càng nhiều tiêu đề thì trọng số càng thấp. Vectơ này được giảm còn \val{title-dim} chiều bằng phân tích giá trị suy biến rút gọn theo cách của phân tích ngữ nghĩa tiềm ẩn. Vectơ tiêu đề khác 0 với \val{title-coverage-pct}\% số sản phẩm. Các tiêu đề còn lại không có từ nào trong bộ từ vựng. Đặc trưng của sản phẩm gồm vectơ tiêu đề này và một vectơ chỉ nhóm sản phẩm. Sau tiền xử lý, sách chiếm \val{group-book-pct}\% số sản phẩm và nhạc chiếm \val{group-music-pct}\%. DVD và video đều chiếm \val{group-dvd-pct}\%. Điểm đánh giá trung bình không được dùng làm đặc trưng vì điểm này được tính từ mọi nhận xét, kể cả những nhận xét được giữ lại để xác thực và thử nghiệm.
+Sản phẩm: Mỗi tiêu đề được biểu diễn bằng một vectơ TF-IDF (term frequency--inverse document frequency) trên bộ từ vựng gồm \val{title-vocab} từ. Mỗi từ trong tiêu đề chỉ được tính một lần. Từ xuất hiện trong càng nhiều tiêu đề thì trọng số càng thấp. Vectơ này được giảm còn \val{title-dim} chiều bằng phân tích giá trị suy biến rút gọn theo cách của phân tích ngữ nghĩa tiềm ẩn. Đặc trưng của sản phẩm gồm vectơ tiêu đề này và một vectơ chỉ nhóm sản phẩm. Sau tiền xử lý, sách chiếm \val{group-book-pct}\% số sản phẩm và nhạc chiếm \val{group-music-pct}\%. DVD và video đều chiếm \val{group-dvd-pct}\%. Điểm đánh giá trung bình không được dùng làm đặc trưng vì điểm này được tính từ mọi nhận xét, kể cả những nhận xét được giữ lại để xác thực và thử nghiệm.
 
-Danh mục: Mỗi danh mục có một vectơ nhị phân \val{cat-vocab} chiều. Mỗi chiều cho biết tên của danh mục có chứa một trong \val{cat-vocab} từ phổ biến nhất trong tên các danh mục hay không. Vectơ này bằng 0 với \val{after-zerocat-pct}\% số danh mục vì tên của chúng không chứa từ nào trong số này.
+Danh mục: Mỗi danh mục có một vectơ nhị phân \val{cat-vocab} chiều. Mỗi chiều ứng với một trong \val{cat-vocab} từ phổ biến nhất trong tên các danh mục và bằng 1 khi tên của danh mục chứa từ đó. Chỉ GAT dùng đặc trưng này.
 
-Người dùng: Đặc trưng của mỗi người dùng là một vectơ nhị phân \val{user-dim} chiều sinh từ mã khách hàng bằng hàm băm. Vectơ này không được dựng từ các nhận xét của người dùng vì chính các nhận xét đó là các cạnh cần dự đoán. Phần tìm kiếm tự động cùng hai mô hình HAN và metapath2vec biểu diễn mỗi người dùng bằng một vectơ nhúng được học trực tiếp (Mục 3.2 và 3.3) nên chỉ GAT dùng đặc trưng này.
+Người dùng: Đặc trưng của mỗi người dùng là một vectơ nhị phân \val{user-dim} chiều sinh từ mã khách hàng bằng hàm băm. Vectơ này không được dựng từ các nhận xét của người dùng vì chính các nhận xét đó là các cạnh cần dự đoán. Phần tìm kiếm tự động cùng hai mô hình HAN và metapath2vec biểu diễn mỗi người dùng bằng một vectơ nhúng được học trực tiếp (Mục 3.2 và 3.3) nên cũng chỉ GAT dùng đặc trưng này.
 
 \subsection*{4.2.3. Dựng đồ thị và chia dữ liệu}
 \addcontentsline{toc}{subsection}{4.2.3. Dựng đồ thị và chia dữ liệu}
