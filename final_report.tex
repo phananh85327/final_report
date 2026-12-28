@@ -1313,7 +1313,7 @@ Chọn các tương tác tích cực: Một nhận xét từ \val{rule-pos-ratin
 
 Lọc $k$-core: Cuối cùng đề án lọc $k$-core với $k = \val{rule-kcore}$, tức chỉ giữ lại những người dùng và sản phẩm có ít nhất \val{rule-kcore} tương tác. Việc lọc được lặp lại cho đến khi không còn nút nào bị loại, sau \val{kcore-iterations} vòng. Mục đích là giúp đồ thị cuối cùng bớt thưa.
 
-Tác động: Bảng \ref{tab:clean_effect} so sánh dữ liệu khi không gộp ấn bản và không loại tài khoản (trước) với dữ liệu dùng trong đề án (sau). Cả hai phiên bản đều qua các bước còn lại. Hai bước này thu nhỏ đồ thị từ \val{before-edges} xuống \val{after-edges} cạnh người dùng--sản phẩm và giảm tỷ lệ cạnh thử nghiệm có bản sao trong tập huấn luyện từ \valt{before-testleak-pct}\% xuống \valt{after-testleak-pct}\%. Một phép kiểm tra khác dựa trên tập người nhận xét chỉ tìm thấy \val{twin-test} cạnh như vậy. Bỏ các cạnh này không làm Hit@10 của lần chạy nào thay đổi quá \val{twin-maxdiff}.
+Tác động: Bảng \ref{tab:clean_effect} so sánh dữ liệu khi không gộp ấn bản và không loại tài khoản (trước) với dữ liệu dùng trong đề án (sau). Cả hai phiên bản đều qua các bước còn lại. Hai bước này thu nhỏ đồ thị từ \val{before-edges} xuống \val{after-edges} cạnh người dùng--sản phẩm và giảm tỷ lệ cạnh thử nghiệm có bản sao trong tập huấn luyện từ \valt{before-testleak-pct}\% xuống \valt{after-testleak-pct}\%.
 
 \begin{table}[!htb]
 \centering
