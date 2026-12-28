@@ -1752,13 +1752,6 @@ Trang Mô hình (Hình \ref{fig:app_models}) liệt kê các kết quả đang �
 
 Như vậy ứng dụng hiển thị tên sản phẩm, mô tả danh mục, chỉ số đánh giá trung bình và danh sách sản phẩm gợi ý. Ngoài ra người xem có thể so sánh trực tiếp các tập tự động với các tập thủ công trên cùng một người dùng hay một sản phẩm.
 
-\subsection*{4.5.3. Hạn chế của ứng dụng}
-\addcontentsline{toc}{subsection}{4.5.3. Hạn chế của ứng dụng}
-
-Ứng dụng phục vụ kết quả của một lần huấn luyện trên một bản dữ liệu cố định (Mục 4.2.3). Vì chỉ có một vectơ cố định cho mỗi người dùng và mỗi sản phẩm nên ứng dụng chỉ gợi ý được cho những người dùng và sản phẩm có trong bản dữ liệu đó. Cách vận hành phù hợp là huấn luyện lại định kỳ theo từng lô trên các nhận xét trong một khoảng thời gian gần nhất, giống như cách đánh giá theo dòng thời gian \cite{ji2023leakage, meng2020splitting}. Đề án mới đề xuất chứ chưa cài đặt quy trình này.
-
-Ngoài ra ứng dụng được xây dựng để xem và so sánh kết quả của các mô hình chứ chưa phải một hệ thống gợi ý vận hành thực tế. Ứng dụng chạy trên một máy, không có tài khoản người dùng và không ghi nhận các tương tác mới.
-
 \clearpage
 
 % ----------------------------
@@ -1803,8 +1796,6 @@ Các kết luận trên có những giới hạn sau:
     \item Thiết kế phép so sánh: Đề án chỉ so sánh tìm kiếm tự động với thiết kế thủ công nên những cách chọn tập khác có thể cho kết quả tương đương. Tìm kiếm tự động chỉ được chạy ở hai kích thước tập nên phép so sánh ở cùng số meta-path chỉ có $M = 4$ và $M = 6$. Với 6 meta-path, nhóm thủ công chỉ có một tập là M6 nên kết quả ở kích thước này phụ thuộc nhiều vào tập đó. Các tập và độ đo chính được cố định từ trước, nhưng phép so sánh được thu hẹp còn \val{v3-nsets} tập sau khi đã có kết quả seed 1 (Mục \ifmx 4.3.1 và \fi 4.3.3). Mọi tập thủ công có 4 hoặc 6 meta-path đều được giữ lại.
 
     \item Tìm kiếm tự động và các tập thủ công: Mỗi lần chạy tìm kiếm nhỏ hơn so với thiết lập trong công bố gốc của LMSPS (Bảng \ref{tab:lmsps_changes}). Các lần chạy đồng thuận với nhau hơn mức ngẫu nhiên nhưng không nhiều (Mục 3.2.2) nên một phép tìm kiếm lớn hơn có thể chọn các tập khác. Sản phẩm cũng chỉ được nối với các danh mục lá (Mục 4.2.3). Nếu nối thêm các danh mục cha ở mọi cấp thì các đồ thị meta-path và lựa chọn của tìm kiếm có thể khác. Phần lớn các tập thủ công được thiết kế theo các nguyên tắc nhằm mô phỏng một chuyên gia, nhưng một chuyên gia thực sự có thể chọn các tập khác. Các tập này cũng được thiết kế sau khi đã có một số kết quả trên dữ liệu chưa làm sạch (Mục 4.3.1).
-
-    \item Ứng dụng: Ứng dụng phục vụ kết quả của một lần huấn luyện trên bản dữ liệu từ năm \val{review-year-first} đến năm \val{review-year-last} nên chỉ gợi ý được cho những người dùng và sản phẩm có trong bản dữ liệu đó. Đề án có đề xuất huấn luyện lại định kỳ theo từng lô mới trên các nhận xét của một khoảng thời gian gần nhất để đưa người dùng, sản phẩm và nhận xét mới vào. Quy trình này chưa được cài đặt (Mục 4.5.3).
 \end{itemize}
 
 \section*{5.3. Hướng phát triển}
@@ -1822,7 +1813,7 @@ HAN+LMSPS và metapath2vec+LMSPS là một mốc tham chiếu cho các phương 
 
     \item Dữ liệu và cách đánh giá: Tìm kiếm tự động có thể có lợi thế trên các lược đồ có nhiều loại nút và quan hệ hơn, nơi thiết kế thủ công khó hơn. Vì vậy, phép so sánh nên được lặp lại trên các lược đồ lớn hơn và các bộ dữ liệu khác. Dữ liệu cũng có thể được chia theo ngày nhận xét để mô hình chỉ học từ các tương tác trước thời điểm cần dự đoán \cite{ji2023leakage}. Xếp hạng toàn bộ cũng có thể là độ đo chính \cite{krichene2022sampled}.
 
-    \item Hoàn thiện ứng dụng: Với người dùng mới, vectơ có thể được học từ các tương tác đầu tiên trong khi các vectơ sản phẩm được giữ nguyên \cite{rendle2009bpr}. Với sản phẩm mới, vectơ có thể được tính từ đặc trưng và các láng giềng của sản phẩm đó bằng trọng số đã huấn luyện của HAN. Quy trình huấn luyện lại định kỳ ở Mục 4.5.3 cũng cần được cài đặt.
+    \item Hoàn thiện ứng dụng: Với người dùng mới, vectơ có thể được học từ các tương tác đầu tiên trong khi các vectơ sản phẩm được giữ nguyên \cite{rendle2009bpr}. Với sản phẩm mới, vectơ có thể được tính từ đặc trưng và các láng giềng của sản phẩm đó bằng trọng số đã huấn luyện của HAN. Các mô hình cũng có thể được huấn luyện lại định kỳ trên các nhận xét mới.
 \end{itemize}
 
 \clearpage
